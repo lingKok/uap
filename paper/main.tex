@@ -911,7 +911,11 @@ table/figure generators (\texttt{make\_tables.py}, \texttt{make\_figures.py})
 that reproduce every number in this paper directly from those JSONs, with no
 hand transcription.
 \textbf{Anonymized repository.} For double-blind review the artifact is
-available at: \todo{insert anonymous.4open.science link before submission}.
+available at \url{https://anonymous.4open.science/r/hello-D265/}.
+Verification is cheap: \texttt{make\_tables.py} and \texttt{make\_figures.py}
+require only \texttt{numpy} and \texttt{matplotlib}, run in seconds on CPU, and
+reproduce the eleven tables of this paper byte-for-byte from the shipped
+JSONs, so no GPU and no dataset download are needed to audit every number.
 \textbf{Datasets and models.} All experiments use only publicly available
 datasets (ImageNet-mini, CIFAR-10) and off-the-shelf pretrained weights from
 \texttt{torchvision}; no proprietary or human-subject data is involved.
