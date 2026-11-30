@@ -9,7 +9,7 @@
 
 # 与能跑通的 X1 并行脚本一致的环境初始化（关键：先 source .bashrc 加载 conda）
 cd $SLURM_SUBMIT_DIR
-source /HOME/scz0bqb/.bashrc 2>/dev/null || true
+source ${HOME}/.bashrc 2>/dev/null || true
 conda activate meta_uap
 
 echo "=== 实验 (A) LWS 复用部署 — 4 模型各占 1 卡并行 ==="

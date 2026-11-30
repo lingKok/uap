@@ -8,7 +8,7 @@
 #SBATCH --time=12:00:00
 
 cd $SLURM_SUBMIT_DIR
-source /HOME/scz0bqb/.bashrc 2>/dev/null || true
+source ${HOME}/.bashrc 2>/dev/null || true
 conda activate meta_uap
 
 echo "=== Few-shot UAP 方法化对比 — 每 surrogate 1 卡并行（4 卡）==="

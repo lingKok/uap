@@ -12,7 +12,7 @@
 
 # ===== 环境初始化（对齐既有 launcher）=====
 cd $SLURM_SUBMIT_DIR
-source /HOME/scz0bqb/.bashrc 2>/dev/null || true
+source ${HOME}/.bashrc 2>/dev/null || true
 conda activate meta_uap
 
 # ===== 预检 1：依赖文件齐备 =====

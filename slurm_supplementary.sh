@@ -8,7 +8,7 @@
 
 # 补充实验四合一（串行，单卡）。旋钮均可用环境变量前缀覆盖：
 #   EXPS="epsw bsweep" sbatch slurm_supplementary.sh
-source /HOME/scz0bqb/.bashrc
+source ${HOME}/.bashrc
 conda activate meta_uap
 cd $SLURM_SUBMIT_DIR
 

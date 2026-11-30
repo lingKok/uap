@@ -8,7 +8,7 @@
 
 # P2: 现代架构评估目标扩容（ConvNeXt-T / Swin-T / EffNet-B0）
 # resnet50 surrogate x 3 seeds x 4 方法（reuse_lws/reuse_tsc/direct/tsc）。
-source /HOME/scz0bqb/.bashrc
+source ${HOME}/.bashrc
 conda activate meta_uap
 cd $SLURM_SUBMIT_DIR
 

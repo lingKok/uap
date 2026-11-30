@@ -8,7 +8,7 @@
 
 # P1: singular-vector baseline（Khrulkov-Babu SVD-UAP，零优化 budget-agnostic 竞争者）
 # 单卡串行；无训练循环，成本以评估为主（4 配置 x 3 eps x 3 seeds）。
-source /HOME/scz0bqb/.bashrc
+source ${HOME}/.bashrc
 conda activate meta_uap
 cd $SLURM_SUBMIT_DIR
 

@@ -8,7 +8,7 @@
 #SBATCH --time=10:00:00
 
 cd $SLURM_SUBMIT_DIR
-source /HOME/scz0bqb/.bashrc 2>/dev/null || true
+source ${HOME}/.bashrc 2>/dev/null || true
 conda activate meta_uap
 
 echo "=== X1 ImageNet 跨预算反转可行性实验 ==="

@@ -32,7 +32,7 @@ DISPLAY = {
     "direct_lr0.05": "Direct (lr 0.05)",
     "uap2017": "UAP~\\cite{moosavi2017universal}",
     "ffa": "FFA~\\cite{mopuri2017ffa}",
-    "ssa_energy": "SSA~\\cite{mopuri2019generalizable}",
+    "ssa_energy": "GDUAP~\\cite{mopuri2019generalizable}",
     "tsc": "TSC-UAP~\\cite{huang2024texture}",
     "dmuap": "DM-UAP~\\cite{zhang2025dmuap}",
     "ceiling": "Ceiling (2000-shot)",
@@ -166,7 +166,10 @@ def t2_clipdown(runs_sota, runs_cd, outdir):
         " Entries with $|\\Delta|\\lesssim1.2$\\,pp fall inside the cross-job"
         " reproducibility floor (Sec.~\\ref{sec:limits}) and are read as"
         " ties; the mechanism claim rests on the between-optimizer contrast, not"
-        " on any single small entry.}",
+        " on any single small entry. The $t$ statistics are computed over the"
+        " nine runs for comparability with the other tables; the inferential"
+        " unit here is the surrogate ($n{=}3$), for which the smallest"
+        " attainable two-tailed exact sign-flip $p$ is $0.25$.}",
         "\\label{tab:clipdown}",
         "\\small",
         "\\begin{tabular}{llccc}",
@@ -400,11 +403,14 @@ def t6_suppl(outdir):
                " $\\epsilon_w$ matters only when the warm-start budget itself"
                " enters the undersaturated training regime"
                " ($\\epsilon_w{=}0.1$, $\\sat_w{=}0.53$); any"
-               " sufficiently small $\\epsilon_w$ works.}",
+               " sufficiently small $\\epsilon_w$ works. Each row trains"
+               " \\emph{once} at the warm-start budget and rescales to every"
+               " evaluation budget, so these are scale-up cells, not per-budget"
+               " retraining.}",
                "\\label{tab:epsw}",
                "\\begin{tabular}{llcccc}"
                "\\toprule",
-               "Optimizer & $\\epsilon_w$ & $\\sat_w$ &"
+               "Warm-start optimizer & $\\epsilon_w$ & $\\sat_w$ &"
                " $\\epsilon{=}0.1$ & $0.2$ & $0.3$ \\\\",
                "\\midrule"]
         for base in ["direct", "tsc"]:
@@ -415,7 +421,9 @@ def t6_suppl(outdir):
                 for e in ["0.1", "0.2", "0.3"]:
                     v = [bb(j, f"{base}@eps_w={w}->eps={e}") for j in J]
                     cells.append(np.mean(v))
-                tex.append(f"{base} & {w} & {satw:.2f} & "
+                label = {"direct": "Scale-up (SGD)",
+                         "tsc": "Scale-up (TSC)"}[base]
+                tex.append(f"{label} & {w} & {satw:.2f} & "
                            f"{cells[0]:.3f} & {cells[1]:.3f} & {cells[2]:.3f} \\\\")
             if base == "direct":
                 tex.append("\\midrule")
@@ -463,7 +471,8 @@ def t6_suppl(outdir):
                " surrogate, black-box mean over 3 seeds; per-seed patterns"
                " are identical). For each $k$ and $\\epsilon$: direct-training"
                " fooling rate, its saturated-coordinate fraction $\\sat$, and"
-               " the gap $\\Delta$ to scale-up. The intervention predicted by"
+               " the gap $\\Delta$ (TSC-scale-up minus SGD-direct). The intervention"
+               " predicted by"
                " the two-factor criterion: as $k$ grows, $\\sat$ rises"
                " ($0.53\\to0.91$ at $\\epsilon{=}0.1$) and the scale-up"
                " advantage collapses from $+34$--$41$\\,pp to $\\approx 1$\\,pp.}",

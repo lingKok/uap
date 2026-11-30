@@ -72,10 +72,11 @@ matches or exceeds per-budget retraining of the strongest modern baselines
 (TSC-UAP, TIFS'24; DM-UAP, AAAI'25) at $\eps\ge 0.2$---and trails the best of
 seven baselines spanning 2017--2025 by at most $1.4$\,pp at $\eps{=}0.1$---while
 using $3.0\times$--$9.7\times$ less training compute; against DM-UAP---which we
-deliberately grant $3.3\times$ more wall-clock per run---it matches or beats
-DM-UAP at every budget: statistical parity at $\eps{=}0.1$
-($-1.4$\,pp, n.s.) and a modest but significant advantage at $\eps\ge 0.2$
-($+5.3$ and $+3.5$\,pp; $t{=}2.70$ and $4.04$). We
+deliberately grant $3.3\times$ more wall-clock per run---it is at parity at
+$\eps{=}0.1$ ($-1.4$\,pp) and ahead at $\eps\ge 0.2$ ($+5.3$ and $+3.5$\,pp)
+on the surrogate average. That average mixes signs: the gain comes from the
+two ResNets ($+9.8$ and $+8.6$ at $\eps{=}0.2$) and reverses on ViT-B/16
+($-2.4$ there, $-16.2$ at $\eps{=}0.1$). We
 further give a
 mechanistic account of \emph{when} budget-coupled training fails:
 (i) under few-shot data, high-$\eps$ direct training yields poorly-structured
@@ -87,7 +88,7 @@ control on CIFAR-10, where every method, budget, and deployment strategy is
 pinned to the same irreducible fooling-rate ceiling ($\approx$91\%), confirms
 the advantage is conditioned on the ceiling being unbinding and vanishes in
 the ceiling-bound regime. We position these results as a deployment primitive
-and a diagnostic, and delineate five explicit boundaries of the claims.
+and a diagnostic, and delineate six explicit boundaries of the claims.
 \end{abstract}
 
 % --- ACM metadata (required by the CFP: retain CCS concepts / keywords) -----
@@ -127,9 +128,10 @@ low-budget training is naturally saturated, and scaling preserves the shape.
 Under the same 200-shot protocol, scale-up-TSC covers all three budgets with
 $1/3$ the compute of per-budget TSC retraining and $1/10$ of DM-UAP's
 (DM-UAP receives $3.3\times$ more wall-clock per run): statistically equivalent to
-TSC at all three budgets, parity with DM-UAP at $\eps{=}0.1$
-($-1.4$\,pp, $t{=}-0.38$, n.s.), and a modest but significant advantage at
-$\eps\ge 0.2$ ($+5.3$\,pp, $t{=}2.70$; $+3.5$\,pp, $t{=}4.04$).
+TSC at all three budgets; against DM-UAP it is at parity on average at
+$\eps{=}0.1$ ($-1.4$\,pp) and ahead at $\eps\ge 0.2$ ($+5.3$\,pp and
+$+3.5$\,pp), though both aggregates mix a ResNet gain with a ViT-B/16 loss
+(Sec.~\ref{sec:limits}).
 
 \textbf{P4 --- Two mechanisms, two quantities.}
 $\sat$ (fraction of saturated coordinates) explains why budget-coupled
@@ -302,13 +304,17 @@ $12/15$).
 \medskip
 \noindent\textbf{Interventional confirmation.}
 Table~\ref{tab:ksweep} manipulates the proposed cause directly: holding the
-optimizer, budget, and protocol fixed and enlarging the few-shot pool from
-$k{=}200$ to $k{=}500$ restores direct training's saturation (at
-$\epsilon{=}0.1$, $\sat$: $0.53\to0.91$) and collapses the scale-up
-advantage from $+34$--$41$\,pp to ${\approx}1$\,pp; at $k{=}1000$ it is
-indistinguishable from zero (all three seeds agree). The advantage is thus
-an artifact of the named training regime, not of the deployment primitive:
-remove the regime and the effect disappears, as the criterion predicts.
+protocol fixed and enlarging the few-shot pool from $k{=}200$ to $k{=}500$
+restores direct training's saturation (at $\epsilon{=}0.1$, $\sat$:
+$0.53\to0.91$). What collapses is the gap between TSC-scale-up and
+SGD-direct: $+34$--$41$\,pp at $k{=}200$, about $1$\,pp at $k{=}500$, and
+indistinguishable from zero at $k{=}1000$ (all three seeds agree). That gap
+pools a deployment term (one run vs.\ per-budget) with an optimizer term
+(TSC vs.\ SGD), so we do not read its collapse as a property of the primitive
+alone. What the sweep does establish is where the gap lives: TSC-scale-up is
+flat in $k$ ($83.1/82.9/83.0$ at $\epsilon{=}0.1$) while SGD-direct rises
+from $48.6$ to $81.8$, so the gap closes because the baseline saturates, not
+because the primitive degrades.
 \input{tables/suppl_ksweep.tex}
 
 \medskip
@@ -424,7 +430,10 @@ compresses all differences; with one run, scale-up-TSC reaches
 $96.1\%$/$99.4\%$/$100.3\%$ of the 2000-shot reference ceiling at
 $\eps{=}0.1/0.2/0.3$. (This reference is itself a 2000-shot attack, not a
 theoretical bound; at $\eps{=}0.3$ the two are within half a point, so the
-ordering there is not meaningful.)
+ordering there is not meaningful.) Paired $t$ statistics quoted above are
+computed over the nine runs for comparability with the other tables; runs
+sharing a surrogate are not independent, so wherever an aggregate supports a
+claim we also report the per-surrogate values (Sec.~\ref{sec:limits}).
 \input{tables/main_imagenet.tex}
 
 \subsection{The clip-down counterfactual}
@@ -495,7 +504,7 @@ Table~\ref{tab:bsweep} extends the
 coverage sweep to $B{=}6$ budgets: scale-up (one run) dominates per-$\eps$
 retraining ($B$ runs) at every budget, with the gap growing from $+27$ to
 $+41$\,pp---supporting the linear-in-$B$ savings account of
-\S\ref{sec:exp} with direct evidence.
+\S\ref{sec:exp}.
 \input{tables/suppl_epsw.tex}
 \input{tables/suppl_bsweep.tex}
 
@@ -601,7 +610,13 @@ Six boundaries, stated plainly (reviewers will probe each):
         conditioned;
   \item \textbf{Surrogate dependence}: the effect is determined by the
         surrogate family, not the target (vgg/mobilenet surrogates hit the
-        FR ceiling);
+        FR ceiling), and it is not uniformly signed across architectures:
+        against DM-UAP at $\eps{=}0.2$ scale-up-TSC is $+9.8$ on
+        ResNet-101 and $+8.6$ on ResNet-50 but $-2.4$ on ViT-B/16, and
+        against TSC-UAP it is $-3.3$ to $-3.7$ on ViT-B/16 at
+        $\eps\le0.2$ while positive on both ResNets. Aggregates over the
+        surrogate grid therefore understate the spread, and every headline
+        claim in this paper is an aggregate claim;
   \item \textbf{Loses at a single budget to free hyperparameter tuning}:
         direct training with lr${=}0.05$ is uniformly stronger at one budget;
         the primitive pays off only in multi-budget deployment;

@@ -9,7 +9,7 @@
 
 # ===== 环境初始化（对齐 X1：先 source .bashrc 才能用 conda）=====
 cd $SLURM_SUBMIT_DIR
-source /HOME/scz0bqb/.bashrc 2>/dev/null || true
+source ${HOME}/.bashrc 2>/dev/null || true
 conda activate meta_uap
 
 # ===== 预检：5 个评估模型权重缓存是否齐全（计算节点离线，缺失则秒退）=====
