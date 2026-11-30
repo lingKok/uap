@@ -147,7 +147,7 @@ On CIFAR-10 all four optimizers, budgets, and deployment strategies are
 pinned to the same irreducible FR ceiling ($\approx$91\%); there the advantage
 disappears ($|\Delta|\le 0.07$\,pp) even though an undersaturation gap is
 still measurable---showing \emph{both} factors must hold, and the claims are
-conditioned, not universal. Five explicit boundaries in \S\ref{sec:limits}.
+conditioned, not universal. Six explicit boundaries in \S\ref{sec:limits}.
 
 \medskip
 \noindent\textbf{Contributions.}
@@ -414,12 +414,13 @@ Metric & FR $=\Pr[f(x+\delta)\neq f(x)]$, black-box mean over targets \\
 \end{table*}
 
 \subsection{Main comparison (ImageNet, 200-shot)}
-Table~\ref{tab:main-imagenet}. Three readings. (1) Scale-up-TSC is the best
-method at $\eps{=}0.3$ (99.2, ahead of every per-budget run) and statistically
+Table~\ref{tab:main-imagenet}. Three readings. (1) Scale-up-TSC is at the top of
+the grid at $\eps{=}0.3$ (99.2, $0.1$\,pp ahead of TSC-UAP) and
 indistinguishable from the best at $\eps{=}0.2$ (94.3 vs.\ TSC-UAP's 94.4,
-$0.1$\,pp, far inside seed noise)---despite one training run; at $\eps{=}0.3$
-it nominally edges out its own per-budget retraining (99.2 vs.\ 99.1,
-$t{=}0.93$, n.s.). (2) At
+$0.1$\,pp)---gaps well inside the $1.2$\,pp reproducibility floor of
+\S\ref{sec:limits}, so we read them as ties rather than as an ordering---all
+from one training run; at $\eps{=}0.3$ it nominally edges out its own
+per-budget retraining (99.2 vs.\ 99.1). (2) At
 $\eps{=}0.1$ DM-UAP leads; we state plainly that scale-up-SGD trails badly
 there ($-16.5$\,pp, $t{=}-19.2$, $0\%$ positive), while scale-up-TSC is at
 parity ($-1.4$\,pp, $t{=}-0.4$, n.s.). The $\eps{=}0.1$ regime is precisely where the
@@ -501,10 +502,14 @@ leave a well-formed direction. The practical rule is therefore two-sided: the
 warm-start budget must saturate \emph{and} be large enough to train a
 structured direction---$0.05$ satisfies both for every optimizer we test.
 Table~\ref{tab:bsweep} extends the
-coverage sweep to $B{=}6$ budgets: scale-up (one run) dominates per-$\eps$
-retraining ($B$ runs) at every budget, with the gap growing from $+27$ to
-$+41$\,pp---supporting the linear-in-$B$ savings account of
-\S\ref{sec:exp}.
+coverage sweep to $B{=}6$ budgets: one scale-up run covers all six at one sixth
+of the training compute of per-budget retraining, which is the linear-in-$B$
+savings account of \S\ref{sec:exp}. The FR gap over per-budget SGD retraining
+($+27$ to $+41$\,pp) is \emph{not} a deployment-only effect: at
+$\eps{=}0.05$ rescaling is the identity and the gap is already $+27.4$\,pp, so
+the plotted difference is dominated by the TSC-versus-SGD optimizer
+difference. We therefore read this table as a cost account, not as evidence
+about the primitive.
 \input{tables/suppl_epsw.tex}
 \input{tables/suppl_bsweep.tex}
 
@@ -617,9 +622,12 @@ Six boundaries, stated plainly (reviewers will probe each):
         $\eps\le0.2$ while positive on both ResNets. Aggregates over the
         surrogate grid therefore understate the spread, and every headline
         claim in this paper is an aggregate claim;
-  \item \textbf{Loses at a single budget to free hyperparameter tuning}:
-        direct training with lr${=}0.05$ is uniformly stronger at one budget;
-        the primitive pays off only in multi-budget deployment;
+  \item \textbf{Loses to free hyperparameter tuning}: direct training with
+        lr${=}0.05$ beats scale-up-SGD at \emph{every} budget we test
+        ($-9.2$, $-5.4$, $-2.4$\,pp at $\eps{=}0.1/0.2/0.3$), because tuned
+        direct training escapes the undersaturated regime on its own. The
+        primitive pays off in multi-budget deployment, not in beating a tuned
+        single-budget baseline;
   \item \textbf{Norm scope}: all headline results are $L_\infty$. An
         $L_2$ spot-check (Table~\ref{tab:l2}) finds direct-$L_2$ and
         scale-up-$L_2$ at parity at every tested radius ($|\Delta|\le1$\,pp),
