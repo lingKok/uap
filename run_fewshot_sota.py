@@ -76,6 +76,55 @@ def get_data(is_imagenet, many, few_k, device, eval_n=2000, eval_batch=0):
             eval_imgs.to(device), eval_lbls.to(device), eb)
 
 
+def build_trainers(a, model, few_imgs, few_lbls, shape, device):
+    """优化器名 → 「在给定 ε 上训练一次」的函数。
+
+    scale-up 臂与逐预算重训臂共用这一张表，因此两者的唯一差别是**训几次**，
+    而不是换了个实现。这样 --scaleup_opt 才能把「原语」与「优化器」分开：
+    对角元 scale-up(O) − per-eps(O) 里只剩下部署策略这一项。
+
+    说明：`lws` 与 `direct` 是同一个 uap_sgd，名字分开只为与论文术语对应；
+    `tsc` 返回的是小纹理块 v（不是整幅 δ），由 scale_from_w 负责缩放+平铺。
+    """
+    t = {
+        "lws": lambda eps: uap_sgd(model, few_imgs, few_lbls, eps, steps=a.steps, lr=a.lr),
+        "direct": lambda eps: uap_sgd(model, few_imgs, few_lbls, eps, steps=a.steps, lr=a.lr),
+        "direct_lr0.05": lambda eps: uap_sgd(model, few_imgs, few_lbls, eps,
+                                             steps=a.steps, lr=0.05),
+        "uap2017": lambda eps: uap2017_md(model, few_imgs, few_lbls, eps, steps=a.steps,
+                                          lr=a.lr_uap2017, batch_size=a.batch_size),
+        "ffa": lambda eps: ffa(model, shape, eps, steps=a.steps, lr=a.lr_df,
+                               n_layers=a.df_layers, batch=a.batch_df, device=device),
+        "ssa_energy": lambda eps: ssa(model, shape, eps, steps=a.steps, lr=a.lr_df,
+                                      n_layers=a.df_layers, batch=a.batch_df, device=device),
+        "tsc": lambda eps: tsc_patch(model, few_imgs, few_lbls, eps, alpha=a.tsc_alpha,
+                                     steps=a.steps, lr=a.lr),
+    }
+    if not a.skip_modern:
+        t["dmuap"] = lambda eps: dmuap(
+            model, few_imgs, eps, steps=a.dm_steps, batch_size=a.dm_batch,
+            beta=a.dm_beta, step_decay=a.dm_step_decay, rho=a.dm_rho, aa=a.dm_aa,
+            cc=a.dm_cc, theta_steps=a.dm_theta_steps, smooth_rate=a.dm_smooth,
+            momentum=a.dm_momentum, cross_loss=a.dm_cross_loss)
+    return t
+
+
+def meta_stem(name):
+    """meta 键前缀：lws 沿用旧键名 reuse_*（既有分析与表格按名读取），其余加后缀。"""
+    return "reuse" if name == "lws" else f"reuse_{name}"
+
+
+def scale_from_w(name, delta_w, tgt, a):
+    """把 ε_w 上训好的解放大到目标预算（原语本体：一次乘法 + 一次投影）。
+
+    TSC 的 ε_w 解是小纹理块，必须先缩放再平铺，因此走 tsc_assemble；
+    其余优化器返回整幅 δ，直接线性放大后投影回 ε 球。
+    """
+    if name == "tsc":
+        return tsc_assemble(delta_w, tgt, a.tsc_alpha, eps_in=a.eps_w)
+    return clamp_uap(delta_w * (tgt / a.eps_w), tgt)
+
+
 def run_seed(a, surrogate, seed, device, all_names):
     set_seed(seed)
     models = load_models(a.dataset == "imagenet", all_names, device)
@@ -89,76 +138,82 @@ def run_seed(a, surrogate, seed, device, all_names):
     result = {"surrogate": surrogate, "seed": seed, "config": vars(a),
               "methods": {}, "ceiling": {}, "meta": {}}
 
-    # ---- 1) reuse_lws：训 1 次 ε_w，缩放到全部目标 ε ----
-    t0 = time.time()
-    uap_w = uap_sgd(model, few_imgs, few_lbls, a.eps_w, steps=a.steps, lr=a.lr)
-    result["meta"]["reuse_train_time_w"] = time.time() - t0
-    result["meta"]["reuse_n_train_runs"] = 1
-    result["methods"]["reuse_lws"] = {}
-    for tgt in targets:
-        uap_t = clamp_uap(uap_w * (tgt / a.eps_w), tgt)
-        print(f"  [{surrogate}] seed{seed} reuse_lws ε={tgt:.2f} 评估中 ...", flush=True)
-        result["methods"]["reuse_lws"][str(tgt)] = eval_on_models(
-            uap_t, tgt, models, eval_imgs, eval_lbls, eb)
-        print(f"  [{surrogate}] seed{seed} reuse_lws ε={tgt:.2f} "
-              f"白盒FR={result['methods']['reuse_lws'][str(tgt)][surrogate]['fr_all']:.3f}", flush=True)
-
-    # ---- 1b) reuse_tsc：本方法 × TSC（TIFS'24）组合，仍只训 1 次 ----
-    t0 = time.time()
-    v_w = tsc_patch(model, few_imgs, few_lbls, a.eps_w, alpha=a.tsc_alpha,
-                    steps=a.steps, lr=a.lr)
-    result["meta"]["reuse_tsc_train_time_w"] = time.time() - t0
-    result["meta"]["reuse_tsc_n_train_runs"] = 1
-    result["methods"]["reuse_tsc"] = {}
-    for tgt in targets:
-        uap_t = tsc_assemble(v_w, tgt, a.tsc_alpha, eps_in=a.eps_w)
-        print(f"  [{surrogate}] seed{seed} reuse_tsc ε={tgt:.2f} 评估中 ...", flush=True)
-        result["methods"]["reuse_tsc"][str(tgt)] = eval_on_models(
-            uap_t, tgt, models, eval_imgs, eval_lbls, eb)
-        print(f"  [{surrogate}] seed{seed} reuse_tsc ε={tgt:.2f} "
-              f"白盒FR={result['methods']['reuse_tsc'][str(tgt)][surrogate]['fr_all']:.3f}", flush=True)
+    # ---- 1) 预算解耦（scale-up）臂：每个优化器只在 ε_w 训 1 次，再线性放大 ----
+    # 与旧版的唯一语义差别：臂的清单来自 --scaleup_opt 而不是硬编码两格。
+    # 默认值 "lws,tsc" 复现旧版逐字节相同的两格（reuse_lws / reuse_tsc）。
+    trainers = build_trainers(a, model, few_imgs, few_lbls, shape, device)
+    scale_names = [s.strip() for s in a.scaleup_opt.split(",") if s.strip()]
+    for name in scale_names:
+        if name not in trainers:
+            raise SystemExit(f"--scaleup_opt 含未知优化器 {name!r}；可用：{sorted(trainers)}")
+        if a.reseed_per_method:
+            set_seed(seed)
+        key = f"reuse_{name}"
+        stem = meta_stem(name)
+        t0 = time.time()
+        delta_w = trainers[name](a.eps_w)
+        result["meta"][f"{stem}_train_time_w"] = time.time() - t0
+        result["meta"][f"{stem}_n_train_runs"] = 1
+        result["methods"][key] = {}
+        for tgt in targets:
+            uap_t = scale_from_w(name, delta_w, tgt, a)
+            print(f"  [{surrogate}] seed{seed} {key} ε={tgt:.2f} 评估中 ...", flush=True)
+            result["methods"][key][str(tgt)] = eval_on_models(
+                uap_t, tgt, models, eval_imgs, eval_lbls, eb)
+            print(f"  [{surrogate}] seed{seed} {key} ε={tgt:.2f} "
+                  f"白盒FR={result['methods'][key][str(tgt)][surrogate]['fr_all']:.3f} "
+                  f"sat={result['methods'][key][str(tgt)][surrogate]['sat_frac']:.3f}", flush=True)
 
     # ---- 2) 需要按 ε 重训的基线 ----
-    per_eps = {
-        "direct":        lambda tgt: uap_sgd(model, few_imgs, few_lbls, tgt, steps=a.steps, lr=a.lr),
-        "direct_lr0.05": lambda tgt: uap_sgd(model, few_imgs, few_lbls, tgt, steps=a.steps, lr=0.05),
-        "uap2017":       lambda tgt: uap2017_md(model, few_imgs, few_lbls, tgt, steps=a.steps,
-                                                lr=a.lr_uap2017, batch_size=a.batch_size),
-        "ffa":           lambda tgt: ffa(model, shape, tgt, steps=a.steps, lr=a.lr_df,
-                                         n_layers=a.df_layers, batch=a.batch_df, device=device),
-        "ssa_energy":    lambda tgt: ssa(model, shape, tgt, steps=a.steps, lr=a.lr_df,
-                                         n_layers=a.df_layers, batch=a.batch_df, device=device),
-        "tsc":           lambda tgt: tsc_uap(model, few_imgs, few_lbls, tgt, alpha=a.tsc_alpha,
-                                             steps=a.steps, lr=a.lr, batch_size=a.batch_size),
-    }
-    if not a.skip_modern:
-        per_eps["dmuap"] = lambda tgt: dmuap(
-            model, few_imgs, tgt, steps=a.dm_steps, batch_size=a.dm_batch,
-            beta=a.dm_beta, step_decay=a.dm_step_decay, rho=a.dm_rho, aa=a.dm_aa,
-            cc=a.dm_cc, theta_steps=a.dm_theta_steps, smooth_rate=a.dm_smooth,
-            momentum=a.dm_momentum, cross_loss=a.dm_cross_loss)
-    for m_name, fn in per_eps.items():
-        result["methods"][m_name] = {}
-        t_total = 0.0
-        for tgt in targets:
-            t0 = time.time()
-            uap = fn(tgt)
-            t_total += time.time() - t0
-            print(f"  [{surrogate}] seed{seed} {m_name} ε={tgt:.2f} 训练完成({t_total:.0f}s)，"
-                  f"评估 5 模型 × {len(eval_imgs)} 图 ...", flush=True)
-            result["methods"][m_name][str(tgt)] = eval_on_models(
-                uap, tgt, models, eval_imgs, eval_lbls, eb)
-            print(f"  [{surrogate}] seed{seed} {m_name} ε={tgt:.2f} "
-                  f"白盒FR={result['methods'][m_name][str(tgt)][surrogate]['fr_all']:.3f}", flush=True)
-        result["meta"][f"{m_name}_train_time_total"] = t_total
-        result["meta"][f"{m_name}_n_train_runs"] = len(targets)
+    if not a.skip_per_eps:
+        per_eps_names = ["direct", "direct_lr0.05", "uap2017", "ffa", "ssa_energy", "tsc"]
+        if not a.skip_modern:
+            per_eps_names.append("dmuap")
+        for m_name in per_eps_names:
+            if a.reseed_per_method:
+                set_seed(seed)
+            result["methods"][m_name] = {}
+            t_total = 0.0
+            for tgt in targets:
+                t0 = time.time()
+                uap = trainers[m_name](tgt)
+                t_total += time.time() - t0
+                print(f"  [{surrogate}] seed{seed} {m_name} ε={tgt:.2f} 训练完成({t_total:.0f}s)，"
+                      f"评估 5 模型 × {len(eval_imgs)} 图 ...", flush=True)
+                result["methods"][m_name][str(tgt)] = eval_on_models(
+                    uap, tgt, models, eval_imgs, eval_lbls, eb)
+                print(f"  [{surrogate}] seed{seed} {m_name} ε={tgt:.2f} "
+                      f"白盒FR={result['methods'][m_name][str(tgt)][surrogate]['fr_all']:.3f}", flush=True)
+            result["meta"][f"{m_name}_train_time_total"] = t_total
+            result["meta"][f"{m_name}_n_train_runs"] = len(targets)
+
+    # ---- 2b) 同进程噪声对照 ----
+    # Δ 对角元是「新跑的 scale-up 臂 − 归档的逐预算臂」，两者 RNG 位置不同。
+    # 这里把指定优化器的逐预算臂在同 seed 下重跑一遍存在 control 下，
+    # 用来把 run-to-run 噪声从 Δ 里估出来（判据仍是 1.2pp 跨任务地板）。
+    if a.control_opt:
+        result["control"] = {}
+        for name in [s.strip() for s in a.control_opt.split(",") if s.strip()]:
+            if name not in trainers:
+                raise SystemExit(f"--control_opt 含未知优化器 {name!r}")
+            if a.reseed_per_method:
+                set_seed(seed)
+            result["control"][name] = {}
+            for tgt in targets:
+                uap = trainers[name](tgt)
+                result["control"][name][str(tgt)] = eval_on_models(
+                    uap, tgt, models, eval_imgs, eval_lbls, eb)
+                print(f"  [{surrogate}] seed{seed} control:{name} ε={tgt:.2f} "
+                      f"白盒FR={result['control'][name][str(tgt)][surrogate]['fr_all']:.3f}",
+                      flush=True)
 
     # ---- 3) ceiling ----
-    for tgt in targets:
-        uap_c = uap_sgd(model, many_imgs, many_lbls, tgt, steps=a.steps_ceiling, lr=a.lr)
-        result["ceiling"][str(tgt)] = eval_on_models(uap_c, tgt, models, eval_imgs, eval_lbls, eb)
-        print(f"  [{surrogate}] seed{seed} ceiling ε={tgt:.2f} "
-              f"白盒FR={result['ceiling'][str(tgt)][surrogate]['fr_all']:.3f}", flush=True)
+    if not a.skip_ceiling:
+        for tgt in targets:
+            uap_c = uap_sgd(model, many_imgs, many_lbls, tgt, steps=a.steps_ceiling, lr=a.lr)
+            result["ceiling"][str(tgt)] = eval_on_models(uap_c, tgt, models, eval_imgs, eval_lbls, eb)
+            print(f"  [{surrogate}] seed{seed} ceiling ε={tgt:.2f} "
+                  f"白盒FR={result['ceiling'][str(tgt)][surrogate]['fr_all']:.3f}", flush=True)
 
     model.cpu(); torch.cuda.empty_cache()
     return result
@@ -198,6 +253,18 @@ def main():
     p.add_argument("--dm_momentum", type=int, default=0, help="官方 Momentum=0")
     p.add_argument("--dm_cross_loss", type=int, default=1, help="官方 cross_loss=1")
     p.add_argument("--seeds", default="42,1342,2342")
+    # ---- 预算解耦（scale-up）× 优化器 的实验开关 ----
+    p.add_argument("--scaleup_opt", default="lws,tsc",
+                   help="哪些优化器做 scale-up（只在 ε_w 训 1 次再缩放）。可选："
+                        "lws,tsc,uap2017,ffa,ssa_energy,dmuap。默认复现既有两格。")
+    p.add_argument("--skip_per_eps", action="store_true",
+                   help="跳过逐预算重训基线（逐预算臂已归档时用，省 3× 训练与评估）")
+    p.add_argument("--skip_ceiling", action="store_true", help="跳过 2000-shot 天花板")
+    p.add_argument("--control_opt", default="",
+                   help="把这些优化器的逐预算重训在同 seed 下重跑一遍，存 result['control']，"
+                        "用于估计「新臂 − 归档臂」里混入的 run-to-run 噪声")
+    p.add_argument("--reseed_per_method", action="store_true",
+                   help="每个方法训练前重置 RNG。只跑臂子集时必须开，否则会继承被跳过方法的 RNG 状态")
     p.add_argument("--eval_n", type=int, default=2000,
                    help="评估集大小（评估是主要耗时来源；冒烟可设 64，正式实验保持 2000）")
     p.add_argument("--eval_batch", type=int, default=0,

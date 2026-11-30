@@ -302,8 +302,10 @@ def t4_cost(runs_sota, outdir):
         " \\emph{per run} by its official settings. The two cheaper entries are not"
         " FR-comparable to the scale-up instance we quote: UAP~\\cite{moosavi2017universal}"
         " ($1.8\\times$) trails it by $26.7$--$34.2$\\,pp and per-$\\epsilon$ SGD"
-        " retraining ($2.9\\times$) by $22.7$--$29.3$\\,pp at every budget, so the"
-        " $3.0\\times$--$9.7\\times$ range is restricted to FR-competitive baselines.}",
+        " retraining ($2.9\\times$) by $22.7$--$29.3$\\,pp at every budget. The"
+        " ratio $764/78=9.7\\times$ additionally folds in DM-UAP's own per-run"
+        " cost ($3.3\\times$), so we quote $3.0\\times$ as the measured"
+        " deployment saving at $B{=}3$ and do not claim $9.7\\times$.}",
         "\\label{tab:cost}",
         "\\small",
         "\\begin{tabular}{lccr}",
@@ -361,6 +363,10 @@ def t5_permodel(runs_sota, outdir):
             for t in IMAGENET_MODELS:
                 acc = []
                 for j in runs_sota.values():
+                    # 单模型矩阵只报【迁移】FR：target 恰好是该 run 的 surrogate 时，
+                    # 该格是白盒数字，必须排除，否则列均值把白盒混进黑盒列。
+                    if t == j["surrogate"]:
+                        continue
                     src = j["methods"].get(m)
                     if src and str(e) in src and t in src[str(e)]:
                         acc.append(src[str(e)][t]["fr_all"])
