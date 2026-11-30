@@ -73,17 +73,21 @@ $+19.2$ and $+26.6$\,pp. The sign follows saturation. On ResNet-50 the
 baseline's saturated-coordinate fraction $\sat$ falls from $0.53$ at
 $\eps{=}0.1$ to $0.03$ at $\eps{=}0.3$, while the rescaled perturbation holds
 the $0.87$ it had at $\eps_w$; rescaling the step size instead keeps the
-baseline between $0.91$ and $0.99$ and turns the gap to $-9.2$, $-5.4$ and
-$-2.4$\,pp. A positive gap requires both a saturation deficit and an unbinding
-fooling-rate ceiling; in a pre-registered CIFAR-10 control, where every method is
-pinned to the same ceiling ($\approx91\%$), it vanishes. We are explicit about
-what this costs. The protocol is a deployment convenience, not a better attack:
-against a single-budget baseline whose step size has been tuned, the TSC pairing
-leads by $5.9$, $1.2$ and $0.3$\,pp and the SGD pairing trails by $9.2$, $5.4$
-and $2.4$\,pp, and its margin over published methods changes sign per surrogate,
-by $2.4$\,pp on ViT-B/16 at $\eps{=}0.2$. We therefore report the primitive's own
-effect, scale-up minus per-budget retraining at a fixed optimizer, as the quantity
-that decides when one run is enough.
+baseline between $0.91$ and $0.99$ and reverses the sign of the comparison. A
+positive gap requires both a saturation deficit and an unbinding fooling-rate
+ceiling; in a pre-registered CIFAR-10 control, where every method is pinned to
+the same ceiling ($\approx91\%$), it vanishes, and the one cell that breaks this
+reading (TSC at $\eps{=}0.3$, $+0.1$\,pp against a headroom of $-0.2$\,pp) is
+inside our $1.2$\,pp reproducibility floor. We are explicit about what this
+costs. The protocol is a deployment convenience, not a better attack: against a
+per-budget SGD baseline with a tuned step size, the SGD instance trails it by
+$9.2$, $5.4$ and $2.4$\,pp at $\eps{=}0.1,0.2,0.3$, and the TSC instance leads
+the same baseline by $5.9$, $1.2$ and $0.3$\,pp, which is the optimizer rather
+than the protocol. Its margin over DM-UAP changes sign per surrogate, from
+$-16.2$ to $+9.8$\,pp, reversing at $\eps{=}0.2$ on the ViT-B/16 surrogate. We
+therefore report the primitive's own effect, scale-up minus per-budget
+retraining at a fixed optimizer, as the quantity that decides when one run is
+enough.
 \end{abstract}
 
 % --- ACM metadata (required by the CFP: retain CCS concepts / keywords) -----
@@ -132,12 +136,14 @@ diagnostic rather than descriptive.
 Under the same 200-shot protocol, scale-up-TSC covers all three budgets with
 $3.0\times$ less compute than per-budget TSC retraining, and DM-UAP's per-run
 cost is $3.3\times$ ours, so the like-for-like saving against it is the same
-$3.0\times$. Its FR is within $0.3$\,pp of per-budget TSC at every budget. The
-$+5.3$/$+3.5$\,pp it shows over DM-UAP is therefore a property of the TSC
-optimizer and not of the deployment step: per-budget TSC retraining shows the
-same $+5.4$\,pp at $\eps{=}0.2$. Both aggregates mix a ResNet gain with a
-ViT-B/16 loss (Sec.~\ref{sec:limits}), so we report them per surrogate rather
-than as a headline margin.
+$3.0\times$. Its FR is within $0.3$\,pp of per-budget TSC at every budget.
+Against DM-UAP the same pairing gives $-1.4$, $+5.3$ and $+3.5$\,pp at
+$\eps{=}0.1/0.2/0.3$, so the sign is budget-dependent as well as
+surrogate-dependent, and per-budget TSC retraining reproduces the $\eps{=}0.2$
+figure ($+5.4$\,pp). The margin is therefore a property of the TSC optimizer and
+not of the deployment step. Both aggregates mix a ResNet gain with a ViT-B/16
+loss (Sec.~\ref{sec:limits}), so we report them per surrogate rather than as a
+headline margin.
 
 \textbf{P4 --- Two mechanisms, two quantities.}
 $\sat$ (fraction of saturated coordinates) explains why budget-coupled
@@ -588,9 +594,9 @@ persists in all three blocks of the cross-architecture matrix (CNN$\times$CNN,
 CNN$\to$ViT, ViT$\to$CNN) at all budgets. Two asymmetries are worth noting.
 First, ViT as \emph{surrogate} benefits most: white-box FR at $\eps{=}0.2$
 reaches $0.952$ vs.\ $0.607$ for direct training ($+34.5$\,pp). Second,
-CNN$\to$ViT absolute transfer is inherently weak (best FR $\le 0.87$ among the
-SGD-family arms of this run; the texture-guided instance reaches $0.97$ in the
-main grid, Table~\ref{tab:permodel}), but
+CNN$\to$ViT absolute transfer is inherently weak---$0.33$ for direct training
+at $\eps{=}0.3$ in Table~\ref{tab:permodel}, against $0.97$ for the
+texture-guided instance---but
 scale-up still recovers $81$--$94\%$ of the achievable ceiling---e.g.,
 $94.1\%$ ceiling attainment vs.\ $62.0\%$ for direct at $\eps{=}0.3$---while
 ViT$\to$CNN transfers strongly ($0.73$--$0.99$). These gains, too, are
