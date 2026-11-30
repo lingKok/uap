@@ -1,5 +1,5 @@
 % ============================================================================
-% Budget-Agnostic UAP Deployment -- ACM ASIACCS 2027 (Cycle 2) submission
+% Step-Size and Budget Mismatch in Few-Shot UAP Training -- ACM ASIACCS 2027 (Cycle 2)
 % Format: ACM Primary Article Template, sigconf, double-column, double-blind.
 % Compile on Overleaf: pdfLaTeX, run twice. Requires the acmart class
 % (Overleaf: Menu -> Settings -> TeX Live version 2023+ ships acmart).
@@ -50,8 +50,8 @@
 
 \begin{document}
 
-\title{Train Once, Deploy at Any Budget: Budget-Agnostic Deployment of
-Universal Adversarial Perturbations}
+\title{Step-Size and Budget Mismatch in Few-Shot Universal Adversarial
+Training: A Diagnosis and a One-Run Deployment Protocol}
 
 \author{Anonymous Author(s)}
 \affiliation{%
@@ -62,33 +62,28 @@ Universal Adversarial Perturbations}
 
 % ----------------------------------------------------------------------------
 \begin{abstract}
-Universal adversarial perturbations (UAPs) are typically trained and evaluated
-at a single perturbation budget $\eps$. We show that this coupling is an
-artifact of common practice, not a requirement: a UAP trained once at a small
-budget $\eps_w$ can be \emph{linearly rescaled} to any larger budget with no
-loss of fidelity, covering the entire budget range at a fraction of the
-training cost. On ImageNet with 200 training images, our scale-up deployment
-matches or exceeds per-budget retraining of the strongest modern baselines
-(TSC-UAP, TIFS'24; DM-UAP, AAAI'25) at $\eps\ge 0.2$---and trails the best of
-seven baselines spanning 2017--2025 by at most $1.4$\,pp at $\eps{=}0.1$---while
-using $3.0\times$--$9.7\times$ less training compute; against DM-UAP---which we
-deliberately grant $3.3\times$ more wall-clock per run---it is at parity at
-$\eps{=}0.1$ ($-1.4$\,pp) and ahead at $\eps\ge 0.2$ ($+5.3$ and $+3.5$\,pp)
-on the surrogate average. That average mixes signs: the gain comes from the
-two ResNets ($+9.8$ and $+8.6$ at $\eps{=}0.2$) and reverses on ViT-B/16
-($-2.4$ there, $-16.2$ at $\eps{=}0.1$). We
-further give a
-mechanistic account of \emph{when} budget-coupled training fails:
-(i) under few-shot data, high-$\eps$ direct training yields poorly-structured
-directions (\emph{undersaturation}), predicted by the saturation fraction
-$\sat$; and (ii) the folklore alternative of training once at the largest
-budget and \emph{clipping down} degrades fooling rate in proportion to the
-quality of the underlying direction, not the amount clipped. A pre-registered
-control on CIFAR-10, where every method, budget, and deployment strategy is
-pinned to the same irreducible fooling-rate ceiling ($\approx$91\%), confirms
-the advantage is conditioned on the ceiling being unbinding and vanishes in
-the ceiling-bound regime. We position these results as a deployment primitive
-and a diagnostic, and delineate six explicit boundaries of the claims.
+Universal adversarial perturbations (UAPs) are normally trained at the budget
+they will be deployed at. We study a protocol that decouples the two: train once
+at a small warm-start budget $\eps_w$, then rescale the perturbation by
+$\eps/\eps_w$. Its effect is not a constant, and we measure it as a single
+quantity---the gap to per-budget retraining with the \emph{same} optimizer.
+Under TSC, on ImageNet with a 200-image training pool, that gap is $-0.2$,
+$-0.1$ and $+0.1$\,pp at $\eps{=}0.1,0.2,0.3$; under plain SGD it is $+7.6$,
+$+19.2$ and $+26.6$\,pp. The sign follows saturation. On ResNet-50 the
+baseline's saturated-coordinate fraction $\sat$ falls from $0.53$ at
+$\eps{=}0.1$ to $0.03$ at $\eps{=}0.3$, while the rescaled perturbation holds
+the $0.87$ it had at $\eps_w$; rescaling the step size instead keeps the
+baseline between $0.91$ and $0.99$ and turns the gap to $-9.2$, $-5.4$ and
+$-2.4$\,pp. A positive gap requires both a saturation deficit and an unbinding
+fooling-rate ceiling; in a pre-registered CIFAR-10 control, where every method is
+pinned to the same ceiling ($\approx91\%$), it vanishes. We are explicit about
+what this costs. The protocol is a deployment convenience, not a better attack:
+against a single-budget baseline whose step size has been tuned, the TSC pairing
+leads by $5.9$, $1.2$ and $0.3$\,pp and the SGD pairing trails by $9.2$, $5.4$
+and $2.4$\,pp, and its margin over published methods changes sign per surrogate,
+by $2.4$\,pp on ViT-B/16 at $\eps{=}0.2$. We therefore report the primitive's own
+effect, scale-up minus per-budget retraining at a fixed optimizer, as the quantity
+that decides when one run is enough.
 \end{abstract}
 
 % --- ACM metadata (required by the CFP: retain CCS concepts / keywords) -----
@@ -96,7 +91,7 @@ and a diagnostic, and delineate six explicit boundaries of the claims.
 \ccsdesc[300]{Computing methodologies~Machine learning}
 \ccsdesc[100]{Theory of computation~Design and analysis of algorithms}
 
-\keywords{universal adversarial perturbations, budget-agnostic deployment,
+\keywords{universal adversarial perturbations, budget-decoupled deployment,
 transferability, few-shot adversarial optimization, evaluation protocol}
 
 \maketitle
@@ -104,34 +99,45 @@ transferability, few-shot adversarial optimization, evaluation protocol}
 % ----------------------------------------------------------------------------
 \section{Introduction}
 
-\textbf{P1 --- The coupling is convention, not necessity.}
+\textbf{P1 --- The coupling is convention; whether decoupling is free is a
+measurable question.}
 Universal adversarial perturbations
 (UAPs)~\cite{moosavi2017universal}---single perturbations that fool a
 classifier on most inputs, in the broader family of adversarial
 examples~\cite{szegedy2014intriguing,goodfellow2015fgsm,carlini2017cw}---are
-trained one perturbation per budget in the entire literature. We propose
-\emph{budget-agnostic deployment}: train once, deploy at any budget. The key
-technical fact is that low-budget training followed by linear rescaling
-(scale-up) is shape-preserving and lossless: the per-coordinate saturation
-profile is invariant under scaling, and no projection is involved.
+trained one perturbation per budget in the entire literature. We study
+\emph{budget-decoupled deployment}: one training run at a small warm-start
+budget, rescaled at deployment. The technical fact that makes it possible is
+that low-budget training followed by linear rescaling (scale-up) is
+shape-preserving: the per-coordinate saturation profile is invariant under
+scaling, and no projection is involved. The technical question is whether the
+rescaled perturbation is as good as one trained at the deployed budget, and the
+answer is not uniform. We therefore report, for every optimizer, the gap to
+per-budget retraining with the \emph{same} optimizer; it ranges from $-0.2$ to
+$+26.6$\,pp across the optimizers in this paper.
 
-\textbf{P2 --- A counterintuitive empirical reversal.}
-Under few-shot data ($k{=}200$), direct training at the target budget
-(budget-coupled) is beaten badly by scale-up on ImageNet:
-$+7.6$/$+19.2$/$+26.6$\,pp FR at $\eps{=}0.1/0.2/0.3$ (black-box mean over
-three surrogates). The mechanism:
-high-$\eps$ few-shot training is \emph{undersaturated}
-($\sat$ drops $0.53 \to 0.03$), producing poorly-structured directions;
-low-budget training is naturally saturated, and scaling preserves the shape.
+\textbf{P2 --- Why the gap is not uniform: undersaturation.}
+Under few-shot data ($k{=}200$) and a fixed step size, direct training at the
+target budget is beaten by scale-up on ImageNet by
+$+7.6$/$+19.2$/$+26.6$\,pp at $\eps{=}0.1/0.2/0.3$ (black-box mean over three
+surrogates). This is the SGD instance, and the mechanism is visible in one
+number: high-$\eps$ few-shot training is \emph{undersaturated}
+($\sat$ drops $0.53 \to 0.03$), producing poorly-structured directions, while
+low-budget training is naturally saturated and scaling preserves the shape.
+Rescaling the step size instead removes the deficit and the same gap turns
+negative ($-9.2$/$-5.4$/$-2.4$\,pp), which is what makes the quantity
+diagnostic rather than descriptive.
 
-\textbf{P3 --- Compute-aligned comparison against modern baselines.}
+\textbf{P3 --- Cost-aligned comparison against modern baselines.}
 Under the same 200-shot protocol, scale-up-TSC covers all three budgets with
-$1/3$ the compute of per-budget TSC retraining and $1/10$ of DM-UAP's
-(DM-UAP receives $3.3\times$ more wall-clock per run): statistically equivalent to
-TSC at all three budgets; against DM-UAP it is at parity on average at
-$\eps{=}0.1$ ($-1.4$\,pp) and ahead at $\eps\ge 0.2$ ($+5.3$\,pp and
-$+3.5$\,pp), though both aggregates mix a ResNet gain with a ViT-B/16 loss
-(Sec.~\ref{sec:limits}).
+$3.0\times$ less compute than per-budget TSC retraining, and DM-UAP's per-run
+cost is $3.3\times$ ours, so the like-for-like saving against it is the same
+$3.0\times$. Its FR is within $0.3$\,pp of per-budget TSC at every budget. The
+$+5.3$/$+3.5$\,pp it shows over DM-UAP is therefore a property of the TSC
+optimizer and not of the deployment step: per-budget TSC retraining shows the
+same $+5.4$\,pp at $\eps{=}0.2$. Both aggregates mix a ResNet gain with a
+ViT-B/16 loss (Sec.~\ref{sec:limits}), so we report them per surrogate rather
+than as a headline margin.
 
 \textbf{P4 --- Two mechanisms, two quantities.}
 $\sat$ (fraction of saturated coordinates) explains why budget-coupled
@@ -152,11 +158,12 @@ conditioned, not universal. Six explicit boundaries in \S\ref{sec:limits}.
 \medskip
 \noindent\textbf{Contributions.}
 \begin{enumerate}
-  \item A budget-agnostic deployment primitive: one training covers any
-        budget at $3.0\times$--$9.7\times$ less compute than the baselines it
-        matches, with black-box FR no
-        worse than the TIFS'24 / AAAI'25 baselines at $\eps\ge 0.2$
-        (conditioned claim);
+  \item A budget-decoupled deployment protocol: one training run at $\eps_w$
+        covers every larger budget by a single rescaling, so covering $B$
+        budgets costs $1$ run instead of $B$. Measured against per-budget
+        retraining of the \emph{same} optimizer, its own effect ranges from
+        $-0.2$ to $+26.6$\,pp across the optimizers we test, and we report that
+        decomposition instead of a single average;
   \item Two mechanistic quantities, $\sat$ and $\mathrm{clip\text{-}frac}$,
         that respectively explain budget-coupled failure and the
         optimizer-dependence of clip-down cost;
@@ -250,7 +257,7 @@ MobileNet-V2\}, targets = all non-surrogate models; identical train/eval
 splits, seeds, and budgets.
 
 % ----------------------------------------------------------------------------
-\section{Budget-Agnostic Deployment}\label{sec:method}
+\section{Budget-Decoupled Deployment}\label{sec:method}
 \textbf{Scale-up primitive.} Train once at a warm-start budget
 $\eps_w < \eps$: $\delta_w = \textsc{TrainOpt}(f, D_k, \eps_w)$; deploy
 $\delta(\eps) = (\eps/\eps_w)\,\delta_w$ (Algorithm~\ref{alg:scaleup}).
@@ -266,7 +273,7 @@ Empirically the invariance in (i) is visible in the CIFAR-10 control
 % The `algorithm` package provides no starred (full-width) float, so the
 % pseudocode is written to fit a single 3.3in column of the sigconf layout.
 \begin{algorithm}[t]
-\caption{Budget-agnostic deployment (scale-up). One training run covers all
+\caption{Budget-decoupled deployment (scale-up). One training run covers all
 $B$ budgets; every deployed $\delta^{(j)}$ satisfies
 $\|\delta^{(j)}\|_\infty=\eps^{(j)}$ by construction.}\label{alg:scaleup}
 \begin{algorithmic}[1]
@@ -291,7 +298,7 @@ $\sat(\delta;\eps)=\Pr[|\delta_i|\approx\eps]$ collapsing in $\eps$
 (ResNet: $0.53\to0.03$); directions are ill-structured. Low-budget training is
 naturally saturated and scaling preserves the profile. Two-factor criterion:
 a positive gap $\Delta = \text{scale-up} - \text{direct}$ \emph{requires}
-\emph{(a)} direct to be undersaturated (significant $\sat$ gap) \emph{and}
+\emph{(a)} direct to be undersaturated (an undersaturation gap in $\sat$) \emph{and}
 \emph{(b)} the FR ceiling not to be binding; when both hold we observe
 $\Delta>0$ in $12/15$ dataset--pair cells, the three exceptions being exactly
 the ceiling-hit models. Evidence: ImageNet (both factors)
@@ -443,7 +450,7 @@ strictly aligned (one each), clip-down is systematically inferior to
 scale-up on undersaturated optimizers ($-13.8 \sim -25.7$\,pp for SGD,
 $0\%$ positive) and unresolved on well-structured ones (TSC, aggregate
 $|\Delta|\le1.5$\,pp but ranging from $-5.6$ on ResNet to $+6.1$ on ViT).
-Budget-agnostic deployment is therefore not ``any perturbation can be
+Budget-decoupled deployment is therefore not ``any perturbation can be
 clipped''---scale-up's shape preservation is a necessary ingredient.
 Figure~\ref{fig:clipfrac} makes the mechanism visible: at $77$--$89\%$
 clipped, TSC loses at most $1.7$\,pp while DM-UAP loses up to $16$\,pp; at only
@@ -467,7 +474,7 @@ compares it head-to-head with clip-down.}
 \end{figure*}
 \input{tables/clipdown_delta.tex}
 
-Figure~\ref{fig:deploy} places the two budget-agnostic deployment strategies
+Figure~\ref{fig:deploy} places the two budget-decoupled deployment strategies
 in one plane, both trained once and evaluated against the same per-$\epsilon$
 retraining reference. On the undersaturated SGD optimizer, clip-down is worse
 than retraining at $\eps{=}0.1$ and $0.2$ ($-6.2$/$-2.8$\,pp, Table~\ref{tab:clipdown})
@@ -480,7 +487,7 @@ retraining, and it does so with the same single training run as clip-down.
 \begin{figure*}[t]
 \centering
 \includegraphics[width=.85\linewidth]{figs/deploy_vs_retrain.pdf}
-\caption{$\Delta$FR of each budget-agnostic deployment strategy relative to
+\caption{$\Delta$FR of each budget-decoupled deployment strategy relative to
 per-$\epsilon$ retraining (mean $\pm$ sd over $3$ surrogates $\times$ $3$
 seeds; positive = higher fooling rate = better than retraining, matching the
 $\Delta$ convention of Table~\ref{tab:clipdown}). Both strategies use a single
@@ -513,8 +520,8 @@ about the primitive.
 \input{tables/suppl_epsw.tex}
 \input{tables/suppl_bsweep.tex}
 
-\subsection{Zero-optimization directions: is budget-agnostic deployment trivial?}
-A natural objection: any fixed direction is budget-agnostic by construction,
+\subsection{Zero-optimization directions: is budget-decoupled deployment trivial?}
+A natural objection: any fixed direction is budget-decoupled by construction,
 so why train at all? The singular-vector UAP of~\cite{khrulkov2018art} is the
 sharpest version of this objection---from as few as 64 images, with
 \emph{zero} optimization, it extracts the top right singular vector of the
@@ -531,7 +538,7 @@ direct retraining beats it by $20$--$28$\,pp. The mechanism contrast is
 equally stark: the SVD direction has $\sat<10^{-5}$ (a dense direction with
 essentially no coordinates on the $L_\infty$ boundary, versus $0.03$--$0.93$
 boundary occupancy for direct training across our sweeps), so the advantage is
-not explained by boundary saturation either. Budget-agnostic deployment is therefore
+not explained by boundary saturation either. Budget-decoupled deployment is therefore
 necessary but not sufficient: the optimization-derived direction, not the
 scaling convention, carries the transfer advantage.
 \input{tables/svd_baseline.tex}
@@ -559,12 +566,20 @@ our claims survives its strongest attempted falsification.
 
 \subsection{Cost accounting}
 Table~\ref{tab:cost} reports measured GPU-seconds. Covering all three budgets
-takes $78$\,s with scale-up versus $231$\,s for per-budget SGD retraining
-($2.9\times$), $232$\,s for TSC ($3.0\times$), and $764$\,s for DM-UAP
-($9.7\times$)---and even DM-UAP's single run costs $3.3\times$ a scale-up run
-(measured wall-clock, Table~\ref{tab:cost}). The savings grow linearly in the
-number of deployed budgets $B$; Table~\ref{tab:bsweep} verifies this directly
-at $B{=}6$ ($83\%$ saved, with scale-up also stronger at every budget).
+takes $78$\,s once for scale-up, against $231$\,s ($2.9\times$) and $232$\,s
+($3.0\times$) for per-budget SGD and TSC retraining of the same perturbation
+family. The saving itself is arithmetic in the number of deployed budgets $B$:
+covering $B$ budgets takes one run instead of $B$, i.e.\ $(B-1)/B$, and it is
+independent of the method. DM-UAP makes the distinction visible. One DM-UAP run
+costs $255$\,s, which is $3.3\times$ a scale-up run; deploying DM-UAP through the
+same primitive would therefore cost $255$\,s instead of $764$\,s, the same
+$3.0\times$. The ratio $764/78=9.7\times$ compares DM-UAP's three runs with a
+single run of a cheaper optimizer, so it mixes the deployment saving with the
+optimizer's own cost; we report it only to say that we do not claim it.
+Table~\ref{tab:bsweep} sweeps $B$ and shows the deployment saving following
+$(B-1)/B$. Its FR column is a separate matter and we read it as such: at
+$\eps{=}0.05$ no rescaling takes place at all ($\eps/\eps_w=1$) and the gap is
+already $+27.4$\,pp, so that column measures the optimizer, not the primitive.
 \input{tables/cost_accounting.tex}
 
 \subsection{Cross-architecture transfer (ViT)}
@@ -595,11 +610,11 @@ advantage is $+7.6/+31.7/+49.9$pp at $\eps{=}0.1/0.2/0.3$
 of direct training is \emph{more severe} on the newer targets (new-mean
 34--43\% vs.\ 49--59\% on the original pool). (ii)~No modern-architecture
 immunity appears: absolute transferable FR on the new targets spans the same
-range as the original pool, and the TSC-family budget-agnostic deployment
-again matches its per-budget retraining counterpart
-($|\Delta|\leq0.9$pp, all n.s.). As a protocol check, the retrained
-old-pool measurements reproduce the ResNet-50 rows of
-Table~\ref{tab:main-imagenet} within $0.7$pp at every budget.
+range as the original pool, and the TSC-family budget-decoupled deployment
+again reproduces its per-budget retraining counterpart
+($|\Delta|\leq0.9$pp, inside the $1.2$\,pp floor). As a protocol check, the
+retrained old-pool measurements reproduce the ResNet-50 rows of
+Table~\ref{tab:main-imagenet} within $1$pp at every budget.
 \input{tables/p2_targets.tex}
 
 % ----------------------------------------------------------------------------
@@ -924,7 +939,7 @@ We fully support the Open Science policy of ACM ASIACCS.
 \textbf{Artifacts.} The complete artifact is prepared and will be released
 publicly upon acceptance. It contains: (i) every training and evaluation
 driver (\texttt{run\_*.py}), including the few-shot UAP optimizer, the
-budget-agnostic deployment procedures, the clip-down counterfactual driver,
+budget-decoupled deployment procedures, the clip-down counterfactual driver,
 the singular-vector baseline, and the cross-dataset and cross-architecture
 controls; (ii) the vendored official implementation of the DM-UAP baseline
 (mechanical adaptations only, algorithm unchanged) together with our
@@ -959,10 +974,10 @@ perturbation can be rescaled to larger budgets, which means that
 \emph{defenders} who evaluate robustness only at the budgets they happen to
 train against may underestimate exposure at other radii; and (ii) it
 identifies two measurable quantities (\emph{saturation fraction} and
-\emph{clip fraction}) plus a minimal model that predict \emph{when}
-few-shot budget-coupled training fails, which supports cheap robustness
-auditing. The compute saving we report ($3.0\times$--$9.7\times$, against the
-FR-competitive baselines) lowers the cost
+\emph{clip fraction}) that indicate \emph{when} a single few-shot training run
+can be rescaled instead of retrained per budget, which supports cheap robustness
+auditing. The compute saving is structural (one run instead of $B$, i.e.\
+$3.0\times$ at $B{=}3$ in our measurements) and lowers the cost
 of constructing transferable perturbations, but it does not change the threat
 model of existing transfer attacks: the perturbations remain
 $L_\infty$-bounded, white-box-transfer, and 200-image few-shot; they are not
