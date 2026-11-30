@@ -697,66 +697,96 @@ def t9_diagonal(runs_sota, outdir):
     """对角元表：scale-up(O) − per-eps(O)，同优化器同预算，只差部署方式。
 
     这张表是全文唯一把「原语」与「优化器」分开的证据：Δ 里不含优化器差。
-    数据 = results_scaleup_opt/{uap2017,ffa,ssa_energy,dmuap} 的 scale-up 臂
-         + results_fewshot_sota 的 reuse_lws / reuse_tsc 两臂。
+
+    三处数据源，surrogate 互不重叠，直接取并集：
+      results_fewshot_sota/  老的 3 个 surrogate，全部逐预算臂 + reuse_lws/reuse_tsc
+      results_scaleup_opt/   老的 3 个 surrogate，4 个新优化器的 scale-up 臂
+      results_surr6/         新增 3 个 surrogate（vgg16_bn / mobilenet_v2 /
+                             convnext_tiny），两臂齐全
+    没有 results_surr6/ 时自动退回 3 个 surrogate，表与旧版一致。
     """
-    load_scaleup = lambda: {k: v for k, v in (
-        ((j["surrogate"], j["seed"]), j) for j in
-        (json.load(open(f)) for f in glob.glob("results_scaleup_opt/*.json"))
-        if j.get("surrogate") in SURR and j.get("seed") in SEEDS)}
-    runs_new = load_scaleup()
-    if not runs_new:
-        print("[跳过] tab:diagonal（results_scaleup_opt/ 为空）")
+    def load(d):
+        out = {}
+        for f in glob.glob(os.path.join(d, "*.json")):
+            try:
+                j = json.load(open(f))
+            except Exception:
+                continue
+            if j.get("seed") not in SEEDS:
+                continue
+            out[(j["surrogate"], j["seed"])] = j
+        return out
+
+    su, pb = {}, {}
+    for d in ("results_fewshot_sota", "results_scaleup_opt", "results_surr6"):
+        for k, j in load(d).items():
+            su.setdefault(k, {"surrogate": j["surrogate"], "methods": {}})
+            for m, v in j.get("methods", {}).items():
+                su[k]["methods"].setdefault(m, v)
+            if d != "results_scaleup_opt":
+                pb[k] = j
+    if not any(m.startswith("reuse_uap2017") for k in su.values()
+               for m in k.get("methods", {})):
+        print("[跳过] tab:diagonal（没有 scale-up × 优化器的数据）")
         return
-    # (scale-up 键所在 runs, 优化器名, per-eps 方法名, 行标签)
-    specs = [("new", "uap2017", "uap2017", "UAP'17 (CVPR'17)"),
-             ("new", "ffa", "ffa", "FFA (BMVC'17)"),
-             ("new", "ssa_energy", "ssa_energy", "GDUAP (TPAMI'19)"),
-             ("new", "dmuap", "dmuap", "DM-UAP (AAAI'25)"),
-             ("sota", "lws", "direct", "SGD, lr $0.01$"),
-             ("sota", "lws", "direct_lr0.05", "SGD, lr $0.05$"),
-             ("sota", "tsc", "tsc", "TSC-UAP (TIFS'24)")]
-    rows, all_d = [], []
-    for src, opt, pb, label in specs:
-        A = runs_new if src == "new" else runs_sota
-        drow, srow, hrow = [], [], []
+
+    def bb(blk, surr):
+        """黑盒均值：用该 run 自己的 target 集合，排除 surrogate 自身。
+
+        这样 5 模型池（老 surrogate，4 个 target）与 convnext_tiny 的 6 模型
+        列表（5 个 target）都能正确求均值，不需要另立常量。
+        """
+        vals = [blk[t]["fr_all"] for t in blk if t != surr]
+        return float(np.mean(vals)) * 100 if vals else float("nan")
+
+    specs = [("uap2017", "uap2017", "UAP'17 (CVPR'17)"),
+             ("ffa", "ffa", "FFA (BMVC'17)"),
+             ("ssa_energy", "ssa_energy", "GDUAP (TPAMI'19)"),
+             ("dmuap", "dmuap", "DM-UAP (AAAI'25)"),
+             ("lws", "direct", "SGD, lr $0.01$"),
+             ("lws", "direct_lr0.05", "SGD, lr $0.05$"),
+             ("tsc", "tsc", "TSC-UAP (TIFS'24)")]
+    rows, all_d, surrs = [], [], set()
+    for opt, pbm, label in specs:
+        drow, srow = [], []
         for e in EPS:
             ds, ss = [], []
-            for k in sorted(set(A) & set(runs_sota)):
-                a, b = A[k], runs_sota[k]
-                sa = a["methods"][f"reuse_{opt}"][str(e)]
-                sb = b["methods"][pb][str(e)]
-                fa = float(np.mean([sa[t]["fr_all"] for t in IMAGENET_MODELS if t != k[0]]))
-                fb = float(np.mean([sb[t]["fr_all"] for t in IMAGENET_MODELS if t != k[0]]))
-                ds.append((fa - fb) * 100)
+            for k in sorted(set(su) & set(pb)):
+                a, b = su[k], pb[k]
+                sa = a["methods"].get(f"reuse_{opt}", {}).get(str(e))
+                sb = b["methods"].get(pbm, {}).get(str(e))
+                if not sa or not sb:
+                    continue
+                ds.append(bb(sa, k[0]) - bb(sb, k[0]))
                 ss.append(sa[k[0]]["sat_frac"] - sb[k[0]]["sat_frac"])
-            drow.append(float(np.mean(ds)))
-            srow.append(float(np.mean(ss)))
-            hrow.append(float(np.mean([
-                np.mean([b["ceiling"][str(e)][t]["fr_all"]
-                         for t in IMAGENET_MODELS if t != k[0]]) * 100
-                - np.mean([b["methods"][pb][str(e)][t]["fr_all"]
-                           for t in IMAGENET_MODELS if t != k[0]]) * 100
-                for k, b in runs_sota.items()])))
+                surrs.add(k[0])
+            drow.append(float(np.mean(ds)) if ds else float("nan"))
+            srow.append(float(np.mean(ss)) if ss else float("nan"))
             all_d += ds
-        rows.append((label, srow, drow, hrow))
+        rows.append((label, srow, drow))
 
-    cell = lambda v, bold=False: (f"\\textbf{{{v:+.1f}}}" if bold else f"{v:+.1f}")
+    n_su = len(surrs)
+    n_pairs = len(all_d) // max(len(EPS) * len(rows), 1)
+    multi = any(len(pb[k]["methods"][pbm][str(EPS[0])]) > len(IMAGENET_MODELS)
+                for k in pb for opt, pbm, _ in specs
+                if pbm in pb[k]["methods"] and str(EPS[0]) in pb[k]["methods"][pbm])
+    cell = lambda v: f"\\textbf{{{v:+.1f}}}" if abs(v) > 1.2 else f"{v:+.1f}"
     tex = [
         "% AUTO-GENERATED by make_tables.py -- DO NOT EDIT BY HAND",
         "\\begin{table*}[t]",
         "\\centering",
-        "\\caption{The primitive's own effect, one row per optimizer."
-        " $\\Delta = $ scale-up minus per-budget retraining of the"
-        " \\emph{same} optimizer, so the optimizer cancels and only the"
-        " deployment step remains (black-box mean over 3 surrogates $\\times$"
-        " 3 seeds). The deficit is the $\\eps_w$ solution's saturation minus the"
-        " per-budget arm's;"
-        " a positive $\\Delta$ occurs only where the per-budget arm is less"
-        " saturated than the $\\eps_w$ solution, and its size tracks that deficit"
-        " except where the fooling-rate headroom caps it (TSC-UAP). The"
-        " same-process rerun of the UAP'17 per-budget arm moves by at most"
-        " $0.7$\\,pp, so entries below the $1.2$\\,pp floor are ties.}",
+        f"\\caption{{The primitive's own effect, one row per optimizer."
+        f" $\\Delta = $ scale-up minus per-budget retraining of the"
+        f" \\emph{{same}} optimizer, so the optimizer cancels and only the"
+        f" deployment step remains. Mean over {n_su} surrogates $\\times$ 3 seeds"
+        f" ({n_pairs} paired cells per budget), black-box targets only."
+        + (" One surrogate (ConvNeXt-T) is not part of the five-model transfer"
+           " pool and therefore averages over five targets rather than four."
+           if multi else "")
+        + " The deficit column is the $\\eps_w$ solution's saturation minus the"
+        " per-budget arm's; a positive $\\Delta$ occurs only where that deficit is"
+        " positive. Entries beyond the $1.2$\\,pp reproducibility floor are"
+        " boldface.}",
         "\\label{tab:diagonal}",
         "\\small",
         "\\begin{tabular}{lcccccc}",
@@ -768,19 +798,19 @@ def t9_diagonal(runs_sota, outdir):
         " $0.2$ & $0.3$ \\\\",
         "\\midrule",
     ]
-    for label, srow, drow, _ in rows:
-        tex.append(f"{label} & " + " & ".join(f"{s:.2f}" for s in srow) + " & "
-                   + " & ".join(cell(d, abs(d) > 1.2) for d in drow) + " \\\\")
-    pos = sum(1 for r in rows for d in r[2] if d > 1.2)
-    neg = sum(1 for r in rows for d in r[2] if d < -1.2)
-    tie = 21 - pos - neg
+    for label, srow, drow in rows:
+        tex.append(f"{label} & " + " & ".join(f"{v:.2f}" for v in srow) + " & "
+                   + " & ".join(cell(v) for v in drow) + " \\\\")
+    pos = sum(1 for r in rows for v in r[2] if v > 1.2)
+    neg = sum(1 for r in rows for v in r[2] if v < -1.2)
     tex += ["\\midrule",
-            f"\\multicolumn{{7}}{{l}}{{\\footnotesize $\\Delta>1.2$\\,pp: {pos} cells;"
-            f" $\\Delta<-1.2$\\,pp: {neg} cells; ties: {tie} of 21.}} \\\\",
+            f"\\multicolumn{{7}}{{l}}{{\\footnotesize $\\Delta>1.2$\\,pp: {pos}"
+            f" cells; $\\Delta<-1.2$\\,pp: {neg} cells; ties:"
+            f" {21 - pos - neg} of 21.}} \\\\",
             "\\bottomrule", "\\end{tabular}", "\\end{table*}", ""]
     _write(outdir, "diagonal.tex", tex)
-
-    print(f"  diagonal: >1.2pp {pos}, <-1.2pp {neg}, ties {tie}, "
+    print(f"  diagonal: surrogates {n_su}, pairs/budget {n_pairs}, "
+          f">1.2pp {pos}, <-1.2pp {neg}, ties {21 - pos - neg}, "
           f"range {min(all_d):+.1f}..{max(all_d):+.1f}")
 
 
