@@ -69,7 +69,9 @@ $\eps/\eps_w$. Its effect is not a constant, and we measure it as a single
 quantity---the gap to per-budget retraining with the \emph{same} optimizer.
 Under TSC, on ImageNet with a 200-image training pool, that gap is $-0.2$,
 $-0.1$ and $+0.1$\,pp at $\eps{=}0.1,0.2,0.3$; under plain SGD it is $+7.6$,
-$+19.2$ and $+26.6$\,pp. The sign follows saturation. On ResNet-50 the
+$+19.2$ and $+26.6$\,pp; across the seven optimizers we test it spans $-9.2$ to
+$+27.2$\,pp, with $17$ of $21$ cells outside our $1.2$\,pp reproducibility
+floor. The sign follows saturation. On ResNet-50 the
 baseline's saturated-coordinate fraction $\sat$ falls from $0.53$ at
 $\eps{=}0.1$ to $0.03$ at $\eps{=}0.3$, while the rescaled perturbation holds
 the $0.87$ it had at $\eps_w$; rescaling the step size instead keeps the
@@ -117,8 +119,9 @@ shape-preserving: the per-coordinate saturation profile is invariant under
 scaling, and no projection is involved. The technical question is whether the
 rescaled perturbation is as good as one trained at the deployed budget, and the
 answer is not uniform. We therefore report, for every optimizer, the gap to
-per-budget retraining with the \emph{same} optimizer; it ranges from $-0.2$ to
-$+26.6$\,pp across the optimizers in this paper.
+per-budget retraining with the \emph{same} optimizer; over the seven optimizers
+in this paper it ranges from $-9.2$ to $+27.2$\,pp, and its sign is set by
+whether that optimizer undersaturates at the deployed budget.
 
 \textbf{P2 --- Why the gap is not uniform: undersaturation.}
 Under few-shot data ($k{=}200$) and a fixed step size, direct training at the
@@ -159,7 +162,7 @@ On CIFAR-10 all four optimizers, budgets, and deployment strategies are
 pinned to the same irreducible FR ceiling ($\approx$91\%); there the advantage
 disappears ($|\Delta|\le 0.07$\,pp) even though an undersaturation gap is
 still measurable---showing \emph{both} factors must hold, and the claims are
-conditioned, not universal. Six explicit boundaries in \S\ref{sec:limits}.
+conditioned, not universal. Seven explicit boundaries in \S\ref{sec:limits}.
 
 \medskip
 \noindent\textbf{Contributions.}
@@ -329,6 +332,45 @@ flat in $k$ ($83.1/82.9/83.0$ at $\epsilon{=}0.1$) while SGD-direct rises
 from $48.6$ to $81.8$, so the gap closes because the baseline saturates, not
 because the primitive degrades.
 \input{tables/suppl_ksweep.tex}
+
+\medskip
+\noindent\textbf{The primitive's own effect, one optimizer at a time.}
+The $k$-sweep can remove the optimizer confound only by holding both arms at one
+optimizer, which leaves the paper with two such arms. Table~\ref{tab:diagonal}
+widens that to seven: for each optimizer we train once at $\eps_w$ and rescale,
+retrain per budget, and report the difference. Because the optimizer is fixed
+inside a row, $\Delta$ is the deployment step and nothing else. The result is
+neither constant nor small. Across $21$ cells ($7$ optimizers $\times$ $3$
+budgets) $\Delta$ spans $-9.2$ to $+27.2$\,pp, and $17$ of the $21$ lie outside
+the $1.2$\,pp floor ($9$ positive, $8$ negative). A same-process rerun of the
+UAP'17 per-budget arm moves by at most $0.7$\,pp, so this spread is not run
+noise.
+
+The deficit is necessary; it is not sufficient to set the size. No cell whose
+per-budget arm is at least as saturated as its $\eps_w$ solution (deficit
+$\le 0.02$) shows a positive gap: GDUAP ($\sat\approx1.00$ at every budget) and
+FFA ($0.999/0.993/0.983$) lose $1$--$4.6$\,pp, and SGD at lr $0.05$, which
+over-saturates ($0.995/0.963/0.906$), loses the most ($-9.2$\,pp). Conversely no
+cell with a deficit above $0.02$ is negative by more than the floor. But the
+magnitude is not a function of the deficit alone: UAP'17 (deficit $0.16$) gains
+$27.2$\,pp at $\eps{=}0.3$ while DM-UAP (deficit $0.55$) gains $3.8$\,pp,
+because DM-UAP has $3.1$\,pp of headroom under the $2000$-shot reference and
+UAP'17 has $34$. The deficit says whether the primitive pays; the headroom says
+how much it can pay. For the four rows added after the criterion was written
+down, all twelve predicted signs were correct while the predicted magnitude
+bands, which were derived from the deficit alone, were too tight in seven of
+twelve cells; the bands ship as stated with the artefact rather than refitted
+here.
+
+What this costs the framing: the protocol is not budget-agnostic, it is a bet on
+the optimizer undersaturating. Three of the seven rows lose by more than the
+floor, and the headline instance of \S\ref{sec:exp} (TSC-UAP) is a tie rather
+than a win. The row that repeats the SGD ladder without being SGD is UAP'17,
+$+5.8/+20.0/+27.2$ against $+7.6/+19.2/+26.6$ for Adam at lr $0.01$: two
+optimizers that share nothing but the undersaturation produce the same curve,
+which is the strongest evidence in this paper that the mechanism, and not the
+optimizer identity, sets the sign.
+\input{tables/diagonal.tex}
 
 \medskip
 \noindent\textbf{Why undersaturation arises: a step-size--budget mismatch.}
@@ -625,7 +667,7 @@ Table~\ref{tab:main-imagenet} within $1$pp at every budget.
 
 % ----------------------------------------------------------------------------
 \section{Limitations and Scope}\label{sec:limits}
-Six boundaries, stated plainly (reviewers will probe each):
+Seven boundaries, stated plainly (reviewers will probe each):
 \begin{enumerate}
   \item \textbf{No accuracy advantage over saturated SOTA}: at $\eps{=}0.1$
         DM-UAP leads; our claim is the budget-coverage compute account, not
@@ -663,6 +705,12 @@ Six boundaries, stated plainly (reviewers will probe each):
         which makes the sub-floor entries of Table~\ref{tab:clipdown} ties; the
         same-process control of Table~\ref{tab:cifar}, which shares one
         evaluation pass, is unaffected.
+  \item \textbf{Not budget-agnostic}: across the seven optimizers of
+        Table~\ref{tab:diagonal} the primitive's own effect spans $-9.2$ to
+        $+27.2$\,pp, and three rows lose by more than the floor. The saving is
+        structural (one run instead of $B$); the accuracy is conditional on the
+        optimizer undersaturating at the deployed budget. We report the
+        condition rather than average over it.
 \end{enumerate}
 \input{tables/suppl_l2.tex}
 

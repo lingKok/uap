@@ -65,7 +65,7 @@ Expected output: 11 table files plus `figs/clipfrac_scatter.pdf` and
 the minimal model of Proposition 1 with the parameters stated in its caption
 (20,000 coordinates, lognormal drifts, T = 200), and it is a schematic, not a
 reported measurement. **This was verified on the
-shipped JSON: the 11 regenerated tables are byte-identical to the shipped ones**
+shipped JSON: the 12 regenerated tables are byte-identical to the shipped ones**
 (`md5sum paper/tables/*.tex` before and after the run shows no change). The PDFs
 for the figures regenerate with identical content but different embedded
 timestamps, so byte comparison of PDFs will differ; compare the PNGs or the plots
