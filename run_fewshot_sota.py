@@ -109,6 +109,19 @@ def build_trainers(a, model, few_imgs, few_lbls, shape, device):
     return t
 
 
+def per_eps_call(name, eps, a, trainers):
+    """逐预算臂的调用：TSC 必须把纹理块平铺成整幅，其余优化器直接返回整幅 δ。
+
+    `trainers["tsc"]` 返回的是 (C, H/α, W/α) 的小纹理块——scale-up 需要的是它
+    （先缩放再平铺，见 scale_from_w），但逐预算评估需要整幅张量。这一层把两种
+    需求分开，等价于旧版直接调 tsc_uap()。
+    """
+    delta = trainers[name](eps)
+    if name == "tsc":
+        return tsc_assemble(delta, eps, a.tsc_alpha)
+    return delta
+
+
 def meta_stem(name):
     """meta 键前缀：lws 沿用旧键名 reuse_*（既有分析与表格按名读取），其余加后缀。"""
     return "reuse" if name == "lws" else f"reuse_{name}"
@@ -136,7 +149,7 @@ def run_seed(a, surrogate, seed, device, all_names):
     shape = tuple(few_imgs[0].shape)
 
     result = {"surrogate": surrogate, "seed": seed, "config": vars(a),
-              "methods": {}, "ceiling": {}, "meta": {}}
+              "methods": {}, "ceiling": {}, "meta": {}, "errors": {}}
 
     # ---- 1) 预算解耦（scale-up）臂：每个优化器只在 ε_w 训 1 次，再线性放大 ----
     # 与旧版的唯一语义差别：臂的清单来自 --scaleup_opt 而不是硬编码两格。
@@ -151,18 +164,27 @@ def run_seed(a, surrogate, seed, device, all_names):
         key = f"reuse_{name}"
         stem = meta_stem(name)
         t0 = time.time()
-        delta_w = trainers[name](a.eps_w)
+        try:
+            delta_w = trainers[name](a.eps_w)
+        except Exception as exc:                      # 单臂失败不再毁掉整个 seed
+            result["errors"][key] = f"{type(exc).__name__}: {exc}"
+            print(f"!! [{surrogate}] seed{seed} {key} 训练失败，跳过：{exc}", flush=True)
+            continue
         result["meta"][f"{stem}_train_time_w"] = time.time() - t0
         result["meta"][f"{stem}_n_train_runs"] = 1
         result["methods"][key] = {}
         for tgt in targets:
-            uap_t = scale_from_w(name, delta_w, tgt, a)
-            print(f"  [{surrogate}] seed{seed} {key} ε={tgt:.2f} 评估中 ...", flush=True)
-            result["methods"][key][str(tgt)] = eval_on_models(
-                uap_t, tgt, models, eval_imgs, eval_lbls, eb)
-            print(f"  [{surrogate}] seed{seed} {key} ε={tgt:.2f} "
-                  f"白盒FR={result['methods'][key][str(tgt)][surrogate]['fr_all']:.3f} "
-                  f"sat={result['methods'][key][str(tgt)][surrogate]['sat_frac']:.3f}", flush=True)
+            try:
+                uap_t = scale_from_w(name, delta_w, tgt, a)
+                print(f"  [{surrogate}] seed{seed} {key} ε={tgt:.2f} 评估中 ...", flush=True)
+                result["methods"][key][str(tgt)] = eval_on_models(
+                    uap_t, tgt, models, eval_imgs, eval_lbls, eb)
+                print(f"  [{surrogate}] seed{seed} {key} ε={tgt:.2f} "
+                      f"白盒FR={result['methods'][key][str(tgt)][surrogate]['fr_all']:.3f} "
+                      f"sat={result['methods'][key][str(tgt)][surrogate]['sat_frac']:.3f}", flush=True)
+            except Exception as exc:
+                result["errors"][f"{key}@{tgt}"] = f"{type(exc).__name__}: {exc}"
+                print(f"!! [{surrogate}] seed{seed} {key} ε={tgt:.2f} 评估失败：{exc}", flush=True)
 
     # ---- 2) 需要按 ε 重训的基线 ----
     if not a.skip_per_eps:
@@ -176,14 +198,26 @@ def run_seed(a, surrogate, seed, device, all_names):
             t_total = 0.0
             for tgt in targets:
                 t0 = time.time()
-                uap = trainers[m_name](tgt)
+                try:
+                    uap = per_eps_call(m_name, tgt, a, trainers)
+                except Exception as exc:              # 单臂失败不再毁掉整个 seed
+                    result["errors"][f"{m_name}@{tgt}"] = f"train {type(exc).__name__}: {exc}"
+                    print(f"!! [{surrogate}] seed{seed} {m_name} ε={tgt:.2f} "
+                          f"训练失败，跳过：{exc}", flush=True)
+                    continue
                 t_total += time.time() - t0
                 print(f"  [{surrogate}] seed{seed} {m_name} ε={tgt:.2f} 训练完成({t_total:.0f}s)，"
-                      f"评估 5 模型 × {len(eval_imgs)} 图 ...", flush=True)
-                result["methods"][m_name][str(tgt)] = eval_on_models(
-                    uap, tgt, models, eval_imgs, eval_lbls, eb)
-                print(f"  [{surrogate}] seed{seed} {m_name} ε={tgt:.2f} "
-                      f"白盒FR={result['methods'][m_name][str(tgt)][surrogate]['fr_all']:.3f}", flush=True)
+                      f"评估 {len(models)} 模型 × {len(eval_imgs)} 图 ...", flush=True)
+                try:
+                    result["methods"][m_name][str(tgt)] = eval_on_models(
+                        uap, tgt, models, eval_imgs, eval_lbls, eb)
+                    print(f"  [{surrogate}] seed{seed} {m_name} ε={tgt:.2f} "
+                          f"白盒FR={result['methods'][m_name][str(tgt)][surrogate]['fr_all']:.3f}",
+                          flush=True)
+                except Exception as exc:
+                    result["errors"][f"{m_name}@{tgt}"] = f"eval {type(exc).__name__}: {exc}"
+                    print(f"!! [{surrogate}] seed{seed} {m_name} ε={tgt:.2f} "
+                          f"评估失败：{exc}", flush=True)
             result["meta"][f"{m_name}_train_time_total"] = t_total
             result["meta"][f"{m_name}_n_train_runs"] = len(targets)
 
@@ -200,7 +234,7 @@ def run_seed(a, surrogate, seed, device, all_names):
                 set_seed(seed)
             result["control"][name] = {}
             for tgt in targets:
-                uap = trainers[name](tgt)
+                uap = per_eps_call(name, tgt, a, trainers)
                 result["control"][name][str(tgt)] = eval_on_models(
                     uap, tgt, models, eval_imgs, eval_lbls, eb)
                 print(f"  [{surrogate}] seed{seed} control:{name} ε={tgt:.2f} "
@@ -210,11 +244,19 @@ def run_seed(a, surrogate, seed, device, all_names):
     # ---- 3) ceiling ----
     if not a.skip_ceiling:
         for tgt in targets:
-            uap_c = uap_sgd(model, many_imgs, many_lbls, tgt, steps=a.steps_ceiling, lr=a.lr)
-            result["ceiling"][str(tgt)] = eval_on_models(uap_c, tgt, models, eval_imgs, eval_lbls, eb)
-            print(f"  [{surrogate}] seed{seed} ceiling ε={tgt:.2f} "
-                  f"白盒FR={result['ceiling'][str(tgt)][surrogate]['fr_all']:.3f}", flush=True)
+            try:
+                uap_c = uap_sgd(model, many_imgs, many_lbls, tgt, steps=a.steps_ceiling, lr=a.lr)
+                result["ceiling"][str(tgt)] = eval_on_models(
+                    uap_c, tgt, models, eval_imgs, eval_lbls, eb)
+                print(f"  [{surrogate}] seed{seed} ceiling ε={tgt:.2f} "
+                      f"白盒FR={result['ceiling'][str(tgt)][surrogate]['fr_all']:.3f}", flush=True)
+            except Exception as exc:
+                result["errors"][f"ceiling@{tgt}"] = f"{type(exc).__name__}: {exc}"
+                print(f"!! [{surrogate}] seed{seed} ceiling ε={tgt:.2f} 失败：{exc}", flush=True)
 
+    if result["errors"]:
+        print(f"!! [{surrogate}] seed{seed} 有 {len(result['errors'])} 处失败，"
+              f"已写入 json 的 errors 字段：{sorted(result['errors'])}", flush=True)
     model.cpu(); torch.cuda.empty_cache()
     return result
 

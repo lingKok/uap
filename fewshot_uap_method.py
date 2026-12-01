@@ -60,6 +60,13 @@ def eval_on_models(uap, eps_t, models, eval_imgs, eval_lbls, eb=16):
 
     返回 {model_name: {fr_all, asr_correct, sat_frac}}。
     """
+    # 形状护栏：TSC 一类的参数化优化器返回的是小纹理块，必须先平铺成整幅再评估。
+    # 没有这道检查时，错误要等到第一个 batch 前向才会以 "tensor a (224) must match
+    # tensor b (56)" 的形式炸掉，而此时前面若干条臂的算力已经白烧。
+    if tuple(uap.shape) != tuple(eval_imgs[0].shape):
+        raise ValueError(
+            f"UAP shape {tuple(uap.shape)} != image shape {tuple(eval_imgs[0].shape)}; "
+            f"parameterised optimizers (TSC) must be assembled before evaluation")
     out = {}
     for name, mdl in models.items():
         m = compute_metrics(mdl, uap, eval_imgs, eval_lbls, eb)
