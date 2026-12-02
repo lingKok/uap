@@ -39,11 +39,20 @@
 
 % Float placement: this paper carries 12 full-width tables and 3 full-width
 % figures; loosen the default limits so they are not deferred to the end.
+% The double-column counters matter most here: every table*/figure* is a
+% two-column float, and acmart's defaults (dbltopnumber=2, dbltopfraction=0.7)
+% admit only two per page, which is exactly the rate at which Sec. 6 defines
+% them, so the queue overflows and the last tables get pushed past the
+% bibliography.
 \setcounter{topnumber}{3}
 \setcounter{totalnumber}{4}
+\setcounter{dbltopnumber}{3}
 \renewcommand{\topfraction}{0.92}
 \renewcommand{\textfraction}{0.06}
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\dbltextfloatsep}{10pt plus 2pt minus 2pt}
 \renewcommand{\floatpagefraction}{0.75}
+\renewcommand{\dblfloatpagefraction}{0.75}
 
 \acmConference[AsiaCCS '27]{ACM Asia Conference on Computer and Communications Security}{July 12--16, 2027}{Macau, China}
 \acmYear{2027}
