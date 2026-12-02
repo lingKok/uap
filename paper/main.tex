@@ -370,8 +370,8 @@ per-budget arms differ far more than the deficits do, at $53.8\%$ fooling for
 UAP'17 against $97.4\%$ for TSC-UAP, so there is a great deal to win in the
 first case and almost nothing in the second. Over the $108$ cells Pearson
 $r=0.41$ ($t{=}4.7$) and Spearman $0.67$, and the binned means are not monotone
-in the deficit ($-2.1$, $+0.8$, $+13.8$, $+6.2$, $+19.9$\,pp in successive
-bins). The deficit
+in the deficit ($-2.1$, $+0.8$, $+13.8$, $+6.2$, $+19.9$\,pp for deficits below
+$0.01$, $0.01$--$0.10$, $0.10$--$0.30$, $0.30$--$0.60$, and $0.60$--$1.00$). The deficit
 says whether the primitive pays; what is left above the per-budget arm says how
 much it can pay. For the four rows added after the criterion was written
 down---and on the three-surrogate pool the predictions were written
@@ -445,16 +445,6 @@ as observed, and that the data-size intervention of Table~\ref{tab:ksweep}
 advantage vanishes) manipulates precisely the quantity the model names.
 \begin{figure*}[t]
 \centering
-\includegraphics[width=.78\linewidth]{figs/theory_sat.pdf}
-\caption{The minimal model of Proposition~1: saturation fraction versus
-budget for direct projected gradient ascent (simulated, $n{=}20{,}000$
-coordinates, lognormal drifts, $T{=}200$), the noiseless closed form
-$1 - F_\mu(\eps/(\eta T))$, the drift-noise closed form, and the scale-up
-level $\sat_w$ (Proposition~2), which is budget-invariant.}
-\label{fig:theory}
-\end{figure*}
-\begin{figure*}[t]
-\centering
 \includegraphics[width=\linewidth]{figs/diag_heat.pdf}
 \caption{The $108$ cells of Table~\ref{tab:diagonal}, unaggregated. Rows are
 surrogates, columns are the six optimizers at $\eps=0.1,0.2,0.3$, and a cell is
@@ -467,6 +457,16 @@ which is where the SGD column crosses to negative---and the UAP'17 column does
 not, because its per-budget arm stays less saturated than its $\eps_w$ solution
 in all eighteen cells.}
 \label{fig:diagheat}
+\end{figure*}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.78\linewidth]{figs/theory_sat.pdf}
+\caption{The minimal model of Proposition~1: saturation fraction versus
+budget for direct projected gradient ascent (simulated, $n{=}20{,}000$
+coordinates, lognormal drifts, $T{=}200$), the noiseless closed form
+$1 - F_\mu(\eps/(\eta T))$, the drift-noise closed form, and the scale-up
+level $\sat_w$ (Proposition~2), which is budget-invariant.}
+\label{fig:theory}
 \end{figure*}
 \textbf{Mechanism 2 (direction quality governs clipping cost).} Clip-down
 $\delta_{\downarrow} = \Pi_{\|\cdot\|_\infty\le\eps}(\delta_{\eps_{\max}})$ is
