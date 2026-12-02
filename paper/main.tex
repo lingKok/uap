@@ -88,11 +88,9 @@ costs. The protocol is a deployment convenience, not a better attack: against a
 per-budget SGD baseline with a tuned step size, the SGD instance trails it at
 every budget ($9.2/5.4/2.4$\,pp on three surrogates, $3.5/2.5/0.9$ on six, the
 last inside the floor), and the TSC instance's lead ($5.9/1.2/0.3$\,pp) is the
-optimizer, not the protocol. Its margin over DM-UAP changes sign per
-surrogate, from $-16.2$ to $+9.8$\,pp, reversing at $\eps{=}0.2$ on the ViT-B/16
-surrogate. We therefore report the primitive's own effect, scale-up minus
-per-budget retraining at a fixed optimizer, as the quantity that decides when
-one run is enough.
+optimizer, not the protocol. We therefore report the primitive's own effect,
+scale-up minus per-budget retraining at a fixed optimizer, as the quantity that
+decides when one run is enough.
 \end{abstract}
 
 % --- ACM metadata (required by the CFP: retain CCS concepts / keywords) -----
@@ -670,18 +668,17 @@ our claims survives its strongest attempted falsification.
 Table~\ref{tab:cost} reports measured GPU-seconds. Covering all three budgets
 takes $78$\,s once for scale-up, against $231$\,s ($2.9\times$) and $232$\,s
 ($3.0\times$) for per-budget SGD and TSC retraining of the same perturbation
-family. The saving itself is arithmetic in the number of deployed budgets $B$:
-covering $B$ budgets takes one run instead of $B$, i.e.\ $(B-1)/B$, and it is
-independent of the method. DM-UAP makes the distinction visible. One DM-UAP run
-costs $255$\,s, which is $3.3\times$ a scale-up run; deploying DM-UAP through the
-same primitive would therefore cost $255$\,s instead of $764$\,s, the same
-$3.0\times$. The ratio $764/78=9.7\times$ compares DM-UAP's three runs with a
-single run of a cheaper optimizer, so it mixes the deployment saving with the
-optimizer's own cost; we report it only to say that we do not claim it.
-Table~\ref{tab:bsweep} sweeps $B$ and shows the deployment saving following
-$(B-1)/B$. Its FR column is a separate matter and we read it as such: at
-$\eps{=}0.05$ no rescaling takes place at all ($\eps/\eps_w=1$) and the gap is
-already $+27.4$\,pp, so that column measures the optimizer, not the primitive.
+family, which is the $3.0\times$ quoted in \S\ref{sec:exp}'s opening. The
+saving itself is arithmetic in the number of deployed budgets $B$: covering $B$
+budgets takes one run instead of $B$, i.e.\ $(B-1)/B$, and it is independent of
+the method; Table~\ref{tab:bsweep} sweeps $B$ and shows the saving following
+$(B-1)/B$. Two cross-method ratios must not be read as deployment savings. One
+DM-UAP run costs $255$\,s ($3.3\times$ a scale-up run); the $764/78=9.7\times$
+figure folds DM-UAP's own per-run cost into a single-run-of-a-cheaper-optimizer
+comparison, so we report it only to say that we do not claim it. Likewise the
+FR column of Table~\ref{tab:bsweep}: at $\eps{=}0.05$ no rescaling takes place
+($\eps/\eps_w=1$) yet the gap is already $+27.4$\,pp, so that column measures
+the optimizer, not the primitive.
 \input{tables/cost_accounting.tex}
 
 \subsection{Cross-architecture transfer (ViT)}
@@ -734,8 +731,10 @@ Seven boundaries, stated plainly (reviewers will probe each):
   \item \textbf{Surrogate dependence}: the effect is determined by the
         surrogate family, not the target (vgg/mobilenet surrogates hit the
         FR ceiling), and it is not uniformly signed across architectures:
-        against DM-UAP at $\eps{=}0.2$ scale-up-TSC is $+9.8$ on
-        ResNet-101 and $+8.6$ on ResNet-50 but $-2.4$ on ViT-B/16; against
+        against DM-UAP the scale-up-TSC margin changes sign per surrogate and
+        spans $-16.2$ to $+9.8$\,pp, reversing at $\eps{=}0.2$ on ViT-B/16
+        ($+9.8$ on ResNet-101, $+8.6$ on ResNet-50, $-2.4$ on ViT-B/16);
+        against
         TSC-UAP it is $-3.3$ to $-3.7$ on ViT-B/16 at
         $\eps\le0.2$ while positive on both ResNets; and in the diagonal of
         Table~\ref{tab:diagonal} the TSC row itself runs from $-3.7$
