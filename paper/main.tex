@@ -399,21 +399,6 @@ saturated throughout (FFA, GDUAP) sit below zero row by row, UAP'17 is above it
 in every cell and climbs with the budget, and the only place the SGD column
 crosses to negative is $\eps{=}0.1$ on the three surrogates that are already
 saturated there.
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\linewidth]{figs/diag_heat.pdf}
-\caption{The $108$ cells of Table~\ref{tab:diagonal}, unaggregated. Rows are
-surrogates, columns are the six optimizers at $\eps=0.1,0.2,0.3$, and a cell is
-$\Delta$ in pp: blue means the primitive gains over per-budget retraining of the
-same optimizer, red means it loses. Bold entries exceed the $1.2$\,pp floor;
-colour is clipped at $-14$/$+50$\,pp so that the sub-floor cells stay
-distinguishable, and the printed values are exact. The three surrogates below
-the dashed rule are already saturated by per-budget training at $\eps{=}0.1$,
-which is where the SGD column crosses to negative---and the UAP'17 column does
-not, because its per-budget arm stays less saturated than its $\eps_w$ solution
-in all eighteen cells.}
-\label{fig:diagheat}
-\end{figure*}
 
 \medskip
 \noindent\textbf{Why undersaturation arises: a step-size--budget mismatch.}
@@ -469,6 +454,21 @@ coordinates, lognormal drifts, $T{=}200$), the noiseless closed form
 $1 - F_\mu(\eps/(\eta T))$, the drift-noise closed form, and the scale-up
 level $\sat_w$ (Proposition~2), which is budget-invariant.}
 \label{fig:theory}
+\end{figure*}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/diag_heat.pdf}
+\caption{The $108$ cells of Table~\ref{tab:diagonal}, unaggregated. Rows are
+surrogates, columns are the six optimizers at $\eps=0.1,0.2,0.3$, and a cell is
+$\Delta$ in pp: blue means the primitive gains over per-budget retraining of the
+same optimizer, red means it loses. Bold entries exceed the $1.2$\,pp floor;
+colour is clipped at $-14$/$+50$\,pp so that the sub-floor cells stay
+distinguishable, and the printed values are exact. The three surrogates below
+the dashed rule are already saturated by per-budget training at $\eps{=}0.1$,
+which is where the SGD column crosses to negative---and the UAP'17 column does
+not, because its per-budget arm stays less saturated than its $\eps_w$ solution
+in all eighteen cells.}
+\label{fig:diagheat}
 \end{figure*}
 \textbf{Mechanism 2 (direction quality governs clipping cost).} Clip-down
 $\delta_{\downarrow} = \Pi_{\|\cdot\|_\infty\le\eps}(\delta_{\eps_{\max}})$ is
