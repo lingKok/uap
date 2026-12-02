@@ -785,6 +785,11 @@ report the negative result: at a single budget the primitive does not beat a
 tuned direct baseline.
 
 % ----------------------------------------------------------------------------
+% Flush every pending float before the bibliography. With 13 full-width
+% table*/figure* floats queued there are more than the text pages can absorb,
+% so without this the last three tables (10-12) overflow past the reference
+% list, which ACM's format does not allow.
+\clearpage
 \begin{thebibliography}{99}
 
 \bibitem{moosavi2017universal}
