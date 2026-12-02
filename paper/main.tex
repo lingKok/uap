@@ -67,29 +67,32 @@ they will be deployed at. We study a protocol that decouples the two: train once
 at a small warm-start budget $\eps_w$, then rescale the perturbation by
 $\eps/\eps_w$. Its effect is not a constant, and we measure it as a single
 quantity---the gap to per-budget retraining with the \emph{same} optimizer.
-Under TSC, on ImageNet with a 200-image training pool, that gap is $-0.2$,
-$-0.1$ and $+0.1$\,pp at $\eps{=}0.1,0.2,0.3$; under plain SGD it is $+7.6$,
-$+19.2$ and $+26.6$\,pp; across the seven optimizers we test it spans $-9.2$ to
-$+27.2$\,pp, with $17$ of $21$ cells outside our $1.2$\,pp reproducibility
-floor. The sign follows saturation. On ResNet-50 the
+Over six optimizers and three budgets that gap spans $-3.8$ to $+35.0$\,pp, and
+$16$ of the $18$ optimizer--budget cells lie outside our $1.2$\,pp
+reproducibility floor ($11$ positive, $5$ negative). The sign is set by the
+optimizer, not the budget, and it follows saturation: UAP'17 gains on all six
+surrogates at every budget ($+6.0/+24.5/+35.0$\,pp), DM-UAP likewise, GDUAP
+loses on all six at every budget, and TSC-UAP's near-tie becomes a small
+positive once the surrogate pool is widened ($-0.2/-0.1/+0.1$\,pp on three
+surrogates, $+1.4/+1.4/+1.2$ on six). On ResNet-50 the
 baseline's saturated-coordinate fraction $\sat$ falls from $0.53$ at
 $\eps{=}0.1$ to $0.03$ at $\eps{=}0.3$, while the rescaled perturbation holds
 the $0.87$ it had at $\eps_w$; rescaling the step size instead keeps the
 baseline between $0.91$ and $0.99$ and reverses the sign of the comparison. A
 positive gap requires both a saturation deficit and an unbinding fooling-rate
 ceiling; in a pre-registered CIFAR-10 control, where every method is pinned to
-the same ceiling ($\approx91\%$), it vanishes, and the one cell that breaks this
-reading (TSC at $\eps{=}0.3$, $+0.1$\,pp against a headroom of $-0.2$\,pp) is
-inside our $1.2$\,pp reproducibility floor. We are explicit about what this
+the same ceiling ($\approx91\%$), it vanishes, and the criterion holds in $100$
+of the $108$ cells we can test, with all eight exceptions named. We are explicit
+about what this
 costs. The protocol is a deployment convenience, not a better attack: against a
-per-budget SGD baseline with a tuned step size, the SGD instance trails it by
-$9.2$, $5.4$ and $2.4$\,pp at $\eps{=}0.1,0.2,0.3$, and the TSC instance leads
-the same baseline by $5.9$, $1.2$ and $0.3$\,pp, which is the optimizer rather
-than the protocol. Its margin over DM-UAP changes sign per surrogate, from
-$-16.2$ to $+9.8$\,pp, reversing at $\eps{=}0.2$ on the ViT-B/16 surrogate. We
-therefore report the primitive's own effect, scale-up minus per-budget
-retraining at a fixed optimizer, as the quantity that decides when one run is
-enough.
+per-budget SGD baseline with a tuned step size, the SGD instance trails it at
+every budget ($9.2/5.4/2.4$\,pp on three surrogates, $3.5/2.5/0.9$ on six, the
+last inside the floor), and the TSC instance's lead ($5.9/1.2/0.3$\,pp) is the
+optimizer, not the protocol. Its margin over DM-UAP changes sign per
+surrogate, from $-16.2$ to $+9.8$\,pp, reversing at $\eps{=}0.2$ on the ViT-B/16
+surrogate. We therefore report the primitive's own effect, scale-up minus
+per-budget retraining at a fixed optimizer, as the quantity that decides when
+one run is enough.
 \end{abstract}
 
 % --- ACM metadata (required by the CFP: retain CCS concepts / keywords) -----
@@ -119,27 +122,34 @@ shape-preserving: the per-coordinate saturation profile is invariant under
 scaling, and no projection is involved. The technical question is whether the
 rescaled perturbation is as good as one trained at the deployed budget, and the
 answer is not uniform. We therefore report, for every optimizer, the gap to
-per-budget retraining with the \emph{same} optimizer; over the seven optimizers
-in this paper it ranges from $-9.2$ to $+27.2$\,pp, and its sign is set by
-whether that optimizer undersaturates at the deployed budget.
+per-budget retraining with the \emph{same} optimizer; over the six optimizers of
+Table~\ref{tab:diagonal} it ranges from $-3.8$ to $+35.0$\,pp, and its sign is
+set by whether that optimizer undersaturates at the deployed budget.
 
 \textbf{P2 --- Why the gap is not uniform: undersaturation.}
 Under few-shot data ($k{=}200$) and a fixed step size, direct training at the
 target budget is beaten by scale-up on ImageNet by
-$+7.6$/$+19.2$/$+26.6$\,pp at $\eps{=}0.1/0.2/0.3$ (black-box mean over three
-surrogates). This is the SGD instance, and the mechanism is visible in one
+$+1.4$/$+9.5$/$+15.1$\,pp at $\eps{=}0.1/0.2/0.3$ (black-box mean over six
+surrogates), and the spread across surrogates is larger than the mean: at
+$\eps{=}0.1$ the same row gains $+9.3$ on the ResNet-50 surrogate and loses
+$8.3$ on VGG-16-BN. This is the SGD instance, and the mechanism is visible in one
 number: high-$\eps$ few-shot training is \emph{undersaturated}
 ($\sat$ drops $0.53 \to 0.03$), producing poorly-structured directions, while
 low-budget training is naturally saturated and scaling preserves the shape.
 Rescaling the step size instead removes the deficit and the same gap turns
-negative ($-9.2$/$-5.4$/$-2.4$\,pp), which is what makes the quantity
-diagnostic rather than descriptive.
+negative at every budget ($-9.2$/$-5.4$/$-2.4$\,pp on three surrogates,
+$-3.5$/$-2.5$/$-0.9$ on six), which is what makes the quantity
+diagnostic rather than descriptive; on the wider pool the $\eps{=}0.3$ margin
+is no longer resolvable.
 
 \textbf{P3 --- Cost-aligned comparison against modern baselines.}
 Under the same 200-shot protocol, scale-up-TSC covers all three budgets with
 $3.0\times$ less compute than per-budget TSC retraining, and DM-UAP's per-run
 cost is $3.3\times$ ours, so the like-for-like saving against it is the same
-$3.0\times$. Its FR is within $0.3$\,pp of per-budget TSC at every budget.
+$3.0\times$. Its FR is within $1.4$\,pp of per-budget TSC at every budget on the
+six-surrogate pool---a small gain just outside our floor, and $0.3$\,pp on the
+three-surrogate pool of Table~\ref{tab:main-imagenet}, which retains fooling-rate
+headroom at every budget.
 Against DM-UAP the same pairing gives $-1.4$, $+5.3$ and $+3.5$\,pp at
 $\eps{=}0.1/0.2/0.3$, so the sign is budget-dependent as well as
 surrogate-dependent, and per-budget TSC retraining reproduces the $\eps{=}0.2$
@@ -171,7 +181,8 @@ conditioned, not universal. Seven explicit boundaries in \S\ref{sec:limits}.
         covers every larger budget by a single rescaling, so covering $B$
         budgets costs $1$ run instead of $B$. Measured against per-budget
         retraining of the \emph{same} optimizer, its own effect ranges from
-        $-0.2$ to $+26.6$\,pp across the optimizers we test, and we report that
+        $-3.8$ to $+35.0$\,pp over the six optimizers and $18$ cells of
+        Table~\ref{tab:diagonal}, and we report that
         decomposition instead of a single average;
   \item Two mechanistic quantities, $\sat$ and $\mathrm{clip\text{-}frac}$,
         that respectively explain budget-coupled failure and the
@@ -320,56 +331,66 @@ $12/15$).
 \medskip
 \noindent\textbf{Interventional confirmation.}
 Table~\ref{tab:ksweep} manipulates the proposed cause directly: holding the
-protocol fixed and enlarging the few-shot pool from $k{=}200$ to $k{=}500$
-restores direct training's saturation (at $\epsilon{=}0.1$, $\sat$:
-$0.53\to0.91$). What collapses is the gap between TSC-scale-up and
-SGD-direct: $+34$--$41$\,pp at $k{=}200$, about $1$\,pp at $k{=}500$, and
-indistinguishable from zero at $k{=}1000$ (all three seeds agree). That gap
-pools a deployment term (one run vs.\ per-budget) with an optimizer term
-(TSC vs.\ SGD), so we do not read its collapse as a property of the primitive
-alone. What the sweep does establish is where the gap lives: TSC-scale-up is
-flat in $k$ ($83.1/82.9/83.0$ at $\epsilon{=}0.1$) while SGD-direct rises
-from $48.6$ to $81.8$, so the gap closes because the baseline saturates, not
-because the primitive degrades.
+protocol fixed and enlarging the pool from $k{=}200$ to $k{=}500$ restores
+direct training's saturation ($\sat$ at $\eps{=}0.1$: $0.53\to0.91$), and the
+gap between TSC-scale-up and SGD-direct falls from $+34$--$41$\,pp to about
+$1$\,pp, vanishing at $k{=}1000$. That gap pools a deployment term with an
+optimizer term, so its collapse is not a property of the primitive; what the
+sweep establishes is where the gap lives, since TSC-scale-up is flat in $k$
+($83.1/82.9/83.0$) while SGD-direct rises from $48.6$ to $81.8$.
 \input{tables/suppl_ksweep.tex}
 
 \medskip
 \noindent\textbf{The primitive's own effect, one optimizer at a time.}
 The $k$-sweep can remove the optimizer confound only by holding both arms at one
 optimizer, which leaves the paper with two such arms. Table~\ref{tab:diagonal}
-widens that to seven: for each optimizer we train once at $\eps_w$ and rescale,
+widens that to six: for each optimizer we train once at $\eps_w$ and rescale,
 retrain per budget, and report the difference. Because the optimizer is fixed
 inside a row, $\Delta$ is the deployment step and nothing else. The result is
-neither constant nor small. Across $21$ cells ($7$ optimizers $\times$ $3$
-budgets) $\Delta$ spans $-9.2$ to $+27.2$\,pp, and $17$ of the $21$ lie outside
-the $1.2$\,pp floor ($9$ positive, $8$ negative). A same-process rerun of the
-UAP'17 per-budget arm moves by at most $0.7$\,pp, so this spread is not run
-noise.
+neither constant nor small. Across $18$ cells ($6$ optimizers $\times$ $3$
+budgets) $\Delta$ spans $-3.8$ to $+35.0$\,pp, and $16$ of the $18$ lie outside
+the $1.2$\,pp floor ($11$ positive, $5$ negative). At the level of individual
+surrogates the spread is wider still---$-12.8$ to $+46.9$\,pp---and it is not
+run noise: a same-process rerun of the UAP'17 per-budget arm moves by at most
+$0.7$\,pp, and the $18$ cells are means over $18$ surrogate$\times$seed pairs
+per budget.
 
-The deficit is necessary; it is not sufficient to set the size. No cell whose
-per-budget arm is at least as saturated as its $\eps_w$ solution (deficit
-$\le 0.02$) shows a positive gap: GDUAP ($\sat\approx1.00$ at every budget) and
-FFA ($0.999/0.993/0.983$) lose $1$--$4.6$\,pp, and SGD at lr $0.05$, which
-over-saturates ($0.995/0.963/0.906$), loses the most ($-9.2$\,pp). Conversely no
-cell with a deficit above $0.02$ is negative by more than the floor. But the
-magnitude is not a function of the deficit alone: UAP'17 (deficit $0.16$) gains
-$27.2$\,pp at $\eps{=}0.3$ while DM-UAP (deficit $0.55$) gains $3.8$\,pp,
-because DM-UAP has $3.1$\,pp of headroom under the $2000$-shot reference and
-UAP'17 has $34$. The deficit says whether the primitive pays; the headroom says
-how much it can pay. For the four rows added after the criterion was written
-down, all twelve predicted signs were correct while the predicted magnitude
-bands, which were derived from the deficit alone, were too tight in seven of
-twelve cells; the bands ship as stated with the artefact rather than refitted
-here.
+The deficit is necessary; it is not sufficient, and it does not set the size.
+Pooling all six rows over six surrogates and three budgets gives $108$ cells.
+In $106$ of them the rule ``a cell gains more than the floor only if its deficit
+exceeds $0.05$'' holds; the two exceptions are both TSC-UAP at $\eps{=}0.1$, on
+the ResNet-50 ($+1.9$\,pp against a deficit of $0.045$) and MobileNet-V2
+($+6.6$ against $0.040$) surrogates; and of the $34$ cells whose deficit is at
+most $0.02$ not one gains more than the floor. The converse fails six times,
+all at $\eps\le0.2$: cells with a deficit above $0.05$ that still lose by more
+than the floor, five of them on the three surrogates that are already saturated
+at that budget, while GDUAP and FFA---saturated at every budget---lose
+$1$--$4$\,pp throughout. Nor does the deficit order the magnitudes. At
+$\eps{=}0.3$ UAP'17 has a deficit of $0.16$ and the largest gain ($+35.0$\,pp),
+while TSC-UAP's deficit is twice as large ($0.35$) and its gain is $1.2$; the
+per-budget arms differ far more than the deficits do, at $53.8\%$ fooling for
+UAP'17 against $97.4\%$ for TSC-UAP, so there is a great deal to win in the
+first case and almost nothing in the second. Over the $108$ cells Pearson
+$r=0.41$ ($t{=}4.7$) and Spearman $0.67$, and the binned means are not monotone
+in the deficit ($-2.1$, $+0.8$, $+13.8$, $+6.2$, $+19.9$\,pp in successive
+bins). The deficit
+says whether the primitive pays; what is left above the per-budget arm says how
+much it can pay. For the four rows added after the criterion was written
+down---and on the three-surrogate pool the predictions were written
+against---all twelve predicted signs were correct and five of the twelve
+predicted magnitude bands, the bands having been derived from the deficit alone,
+which is precisely the sufficiency it lacks; they ship as stated with the
+artefact rather than refitted here.
 
 What this costs the framing: the protocol is not budget-agnostic, it is a bet on
-the optimizer undersaturating. Three of the seven rows lose by more than the
-floor, and the headline instance of \S\ref{sec:exp} (TSC-UAP) is a tie rather
-than a win. The row that repeats the SGD ladder without being SGD is UAP'17,
-$+5.8/+20.0/+27.2$ against $+7.6/+19.2/+26.6$ for Adam at lr $0.01$: two
-optimizers that share nothing but the undersaturation produce the same curve,
-which is the strongest evidence in this paper that the mechanism, and not the
-optimizer identity, sets the sign.
+the optimizer undersaturating. Two of the six rows (FFA and GDUAP) lose by more
+than the floor at two of their three budgets, and the headline instance of
+\S\ref{sec:exp} (TSC-UAP) is a small gain at the edge of the floor rather than a
+win. UAP'17, the optimizer that shares nothing with SGD but the undersaturation,
+reproduces the SGD ladder on the three-surrogate pool ($+5.8/+20.0/+27.2$
+against $+7.6/+19.2/+26.6$) but not on six ($+6.0/+24.5/+35.0$ against
+$+1.4/+9.5/+15.1$), so even that coincidence was a property of the pool. What
+survives the widening is the criterion, not the coincidence.
 \input{tables/diagonal.tex}
 
 \medskip
@@ -490,6 +511,12 @@ ordering there is not meaningful.) Paired $t$ statistics quoted above are
 computed over the nine runs for comparability with the other tables; runs
 sharing a surrogate are not independent, so wherever an aggregate supports a
 claim we also report the per-surrogate values (Sec.~\ref{sec:limits}).
+Every comparison here is \emph{within} the three-surrogate pool, which retains
+fooling-rate headroom at every budget. They do not all survive widening:
+scale-up-TSC minus per-budget TSC is $-0.2/-0.1/+0.1$\,pp here and
+$+1.4/+1.4/+1.2$ on six surrogates (\S\ref{sec:mech}), so \S\ref{sec:mech}, not
+this table, is our evidence for the primitive's own effect; this table fixes the
+absolute numbers and the cost account.
 \input{tables/main_imagenet.tex}
 
 \subsection{The clip-down counterfactual}
@@ -528,10 +555,15 @@ retraining reference. On the undersaturated SGD optimizer, clip-down is worse
 than retraining at $\eps{=}0.1$ and $0.2$ ($-6.2$/$-2.8$\,pp, Table~\ref{tab:clipdown})
 and only statistically tied at $\eps{=}0.3$ ($+0.9$\,pp, $t{=}1.6$), whereas
 scale-up is better at every budget (by
-$7.6$/$19.2$/$26.6$\,pp at $\epsilon{=}0.1/0.2/0.3$); on the well-structured
+$7.6$/$19.2$/$26.6$\,pp at $\epsilon{=}0.1/0.2/0.3$ on this three-surrogate
+pool; $+1.4/+9.5/+15.1$ over the six-surrogate pool of
+Table~\ref{tab:diagonal}, where the gap is no longer uniform across
+surrogates); on the well-structured
 TSC optimizer the two strategies are statistically indistinguishable from
 retraining. Scale-up is the only deployment strategy that dominates
-retraining, and it does so with the same single training run as clip-down.
+retraining, and it does so with the same single training run as clip-down. The
+clip-down arms exist only on this pool, which is why the figure is not extended
+to six surrogates: the comparison, not the pool, is what the figure is for.
 \begin{figure*}[t]
 \centering
 \includegraphics[width=.85\linewidth]{figs/deploy_vs_retrain.pdf}
@@ -673,23 +705,30 @@ Seven boundaries, stated plainly (reviewers will probe each):
         DM-UAP leads; our claim is the budget-coverage compute account, not
         single-point accuracy;
   \item \textbf{Advantage conditioned on undersaturation with an unbinding
-        ceiling}: in ceiling-bound regimes (CIFAR-10) or for well-structured
-        optimizers (TSC-type) the advantage vanishes---claims must be
+        ceiling}: in ceiling-bound regimes (CIFAR-10) the advantage vanishes,
+        and for well-structured optimizers (TSC-type) it falls to the floor
+        ($+1.2$--$1.4$\,pp over all three budgets)---claims must be
         conditioned;
   \item \textbf{Surrogate dependence}: the effect is determined by the
         surrogate family, not the target (vgg/mobilenet surrogates hit the
         FR ceiling), and it is not uniformly signed across architectures:
         against DM-UAP at $\eps{=}0.2$ scale-up-TSC is $+9.8$ on
-        ResNet-101 and $+8.6$ on ResNet-50 but $-2.4$ on ViT-B/16, and
-        against TSC-UAP it is $-3.3$ to $-3.7$ on ViT-B/16 at
-        $\eps\le0.2$ while positive on both ResNets. Aggregates over the
-        surrogate grid therefore understate the spread, and every headline
+        ResNet-101 and $+8.6$ on ResNet-50 but $-2.4$ on ViT-B/16; against
+        TSC-UAP it is $-3.3$ to $-3.7$ on ViT-B/16 at
+        $\eps\le0.2$ while positive on both ResNets; and in the diagonal of
+        Table~\ref{tab:diagonal} the TSC row itself runs from $-3.7$
+        (ViT-B/16) to $+6.6$ (MobileNet-V2) at $\eps{=}0.1$. Aggregates over
+        the surrogate grid therefore understate the spread, and every headline
         claim in this paper is an aggregate claim;
-  \item \textbf{Loses to free hyperparameter tuning}: direct training with
-        lr${=}0.05$ beats scale-up-SGD at \emph{every} budget we test
-        ($-9.2$, $-5.4$, $-2.4$\,pp at $\eps{=}0.1/0.2/0.3$), because tuned
-        direct training escapes the undersaturated regime on its own. The
-        primitive pays off in multi-budget deployment, not in beating a tuned
+  \item \textbf{Loses to free hyperparameter tuning}: on the three-surrogate
+        pool, direct training with lr${=}0.05$ beats scale-up-SGD at
+        \emph{every} budget ($-9.2$, $-5.4$, $-2.4$\,pp at
+        $\eps{=}0.1/0.2/0.3$), because tuned direct training escapes the
+        undersaturated regime on its own. Widening to six surrogates keeps the
+        sign but not the size ($-3.5/-2.5/-0.9$\,pp, the last inside the floor),
+        and the per-surrogate cells are not all negative ($+4.8/+1.0/+0.8$ on
+        VGG-16-BN, MobileNet-V2 and ConvNeXt-T at $\eps{=}0.1$). The primitive
+        pays off in multi-budget deployment, not in beating a tuned
         single-budget baseline;
   \item \textbf{Norm scope}: all headline results are $L_\infty$. An
         $L_2$ spot-check (Table~\ref{tab:l2}) finds direct-$L_2$ and
@@ -705,9 +744,10 @@ Seven boundaries, stated plainly (reviewers will probe each):
         which makes the sub-floor entries of Table~\ref{tab:clipdown} ties; the
         same-process control of Table~\ref{tab:cifar}, which shares one
         evaluation pass, is unaffected.
-  \item \textbf{Not budget-agnostic}: across the seven optimizers of
-        Table~\ref{tab:diagonal} the primitive's own effect spans $-9.2$ to
-        $+27.2$\,pp, and three rows lose by more than the floor. The saving is
+  \item \textbf{Not budget-agnostic}: across the six optimizers of
+        Table~\ref{tab:diagonal} the primitive's own effect spans $-3.8$ to
+        $+35.0$\,pp, and two rows (FFA, GDUAP) lose by more than the floor. The
+        saving is
         structural (one run instead of $B$); the accuracy is conditional on the
         optimizer undersaturating at the deployed budget. We report the
         condition rather than average over it.
@@ -1006,7 +1046,7 @@ hand transcription.
 available at \url{https://anonymous.4open.science/r/hello-D265/}.
 Verification is cheap: \texttt{make\_tables.py} and \texttt{make\_figures.py}
 require only \texttt{numpy} and \texttt{matplotlib}, run in seconds on CPU, and
-reproduce the eleven tables of this paper byte-for-byte from the shipped
+reproduce the twelve tables of this paper byte-for-byte from the shipped
 JSONs, so no GPU and no dataset download are needed to audit every number.
 \textbf{Datasets and models.} All experiments use only publicly available
 datasets (ImageNet-mini, CIFAR-10) and off-the-shelf pretrained weights from

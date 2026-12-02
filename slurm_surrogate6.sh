@@ -96,6 +96,28 @@ echo "预计        = 约 4h/surrogate，总计 12-14h"
 echo "=========================================================="
 
 mkdir -p "$OUT_DIR"
+
+# ===== 互斥锁：防止重复提交的两个作业同时写同一批 json =====
+# sbatch 超时【不等于】未提交——控制器可能在 30s 之后才收下作业。
+# 两个实例并发写 results_surr6/ 下同名文件会互相覆盖，得到半新半旧的结果。
+# 用 mkdir 的原子性做锁；被 kill -9 留下的陈旧锁可用 FORCE=1 绕过。
+LOCK="$OUT_DIR/.lock"
+if ! mkdir "$LOCK" 2>/dev/null; then
+  OWNER=$(cat "$LOCK/owner" 2>/dev/null || echo "未知")
+  if [ "${FORCE:-0}" = "1" ]; then
+    echo "WARN: 锁被 $OWNER 持有，FORCE=1 → 强行接管（仅当确认对方已死后使用）"
+    rm -rf "$LOCK"; mkdir "$LOCK" 2>/dev/null
+  else
+    echo "FATAL: $LOCK 已被占用（持有者：$OWNER）。"
+    echo "       另一个作业可能正在写 $OUT_DIR。先跑 squeue -u \$USER 确认；"
+    echo "       若确认对方已不在运行，用 FORCE=1 sbatch slurm_surrogate6.sh 接管。"
+    exit 1
+  fi
+fi
+echo "job $SLURM_JOB_ID host $(hostname) start $(date +%F_%T)" > "$LOCK/owner"
+trap 'rm -rf "$LOCK"' EXIT
+echo "PREFLIGHT OK: 已取得 $OUT_DIR 写锁"
+
 FAILED=""
 t_all=$(date +%s)
 

@@ -15,6 +15,7 @@ make_tables.py -- 从结果 JSON 自动生成论文 LaTeX 表格（tables/*.tex�
 import glob
 import json
 import os
+import sys
 
 import numpy as np
 
@@ -130,7 +131,12 @@ def t1_main_imagenet(runs, outdir):
         " multi-step reference attack (not a theoretical bound). DM-UAP receives"
         " $3.3\\times$ more wall-clock per run (measured). Cells are rounded to"
         " one decimal, so a paired $\\Delta$ quoted in the text can differ from"
-        " the difference of two displayed cells by $0.1$\\,pp.}",
+        " the difference of two displayed cells by $0.1$\\,pp.\\ \textbf{Pool}:"
+        " these nine runs use the three original surrogates, which retain"
+        " fooling-rate headroom at every budget. Table~\\ref{tab:diagonal}"
+        " recomputes the same kind of comparison on six surrogates, two of which"
+        " are pinned at the ceiling at $\\epsilon{=}0.2$, and the aggregates"
+        " change when that pool is used (Sec.~\\ref{sec:mech}).}",
         "\\label{tab:main-imagenet}",
         "\\small",
         "\\begin{tabular}{lcccc}",
@@ -744,7 +750,10 @@ def t9_diagonal(runs_sota, outdir):
              ("ssa_energy", "ssa_energy", "GDUAP (TPAMI'19)"),
              ("dmuap", "dmuap", "DM-UAP (AAAI'25)"),
              ("lws", "direct", "SGD, lr $0.01$"),
-             ("lws", "direct_lr0.05", "SGD, lr $0.05$"),
+             # The lr-0.05 step-size ablation ("lws" vs "direct_lr0.05") is
+             # deliberately NOT a row here: it changes the optimizer, not the
+             # deployment step, so it is not a diagonal. Its numbers are quoted
+             # in Sec. 7 (loses to free hyperparameter tuning).
              ("tsc", "tsc", "TSC-UAP (TIFS'24)")]
     rows, all_d, surrs = [], [], set()
     for opt, pbm, label in specs:
@@ -767,6 +776,7 @@ def t9_diagonal(runs_sota, outdir):
 
     n_su = len(surrs)
     n_pairs = len(all_d) // max(len(EPS) * len(rows), 1)
+    n_tot = len(rows) * len(EPS)
     multi = any(len(pb[k]["methods"][pbm][str(EPS[0])]) > len(IMAGENET_MODELS)
                 for k in pb for opt, pbm, _ in specs
                 if pbm in pb[k]["methods"] and str(EPS[0]) in pb[k]["methods"][pbm])
@@ -784,9 +794,11 @@ def t9_diagonal(runs_sota, outdir):
            " pool and therefore averages over five targets rather than four."
            if multi else "")
         + " The deficit column is the $\\eps_w$ solution's saturation minus the"
-        " per-budget arm's; a positive $\\Delta$ occurs only where that deficit is"
-        " positive. Entries beyond the $1.2$\\,pp reproducibility floor are"
-        " boldface.}",
+        " per-budget arm's; no cell whose deficit is $\\le0.02$ gains more than"
+        " the floor. Entries beyond the $1.2$\\,pp reproducibility floor are"
+        " boldface. The lr-$0.05$ step-size ablation is not a row here: it holds"
+        " the deployment step fixed and changes the optimizer, so it is reported"
+        " in Sec.~\\ref{sec:limits} rather than tabulated as a diagonal.}",
         "\\label{tab:diagonal}",
         "\\small",
         "\\begin{tabular}{lcccccc}",
@@ -806,16 +818,24 @@ def t9_diagonal(runs_sota, outdir):
     tex += ["\\midrule",
             f"\\multicolumn{{7}}{{l}}{{\\footnotesize $\\Delta>1.2$\\,pp: {pos}"
             f" cells; $\\Delta<-1.2$\\,pp: {neg} cells; ties:"
-            f" {21 - pos - neg} of 21.}} \\\\",
+            f" {n_tot - pos - neg} of {n_tot}.}} \\\\",
             "\\bottomrule", "\\end{tabular}", "\\end{table*}", ""]
     _write(outdir, "diagonal.tex", tex)
     print(f"  diagonal: surrogates {n_su}, pairs/budget {n_pairs}, "
-          f">1.2pp {pos}, <-1.2pp {neg}, ties {21 - pos - neg}, "
-          f"range {min(all_d):+.1f}..{max(all_d):+.1f}")
+          f">1.2pp {pos}, <-1.2pp {neg}, ties {n_tot - pos - neg} of {n_tot}, "
+          f"row-mean range {min(min(r[2]) for r in rows):+.1f}"
+          f"..{max(max(r[2]) for r in rows):+.1f}, "
+          f"cell range {min(all_d):+.1f}..{max(all_d):+.1f}")
 
 
 def main():
-    outdir = "paper/tables"
+    # Three layouts are in play: the working tree (paper/tables/ and
+    # overleaf/tables/ both exist; pass the target as argv[1] to disambiguate),
+    # and the shipped artefact, where only paper/tables/ exists.
+    if len(sys.argv) > 1:
+        outdir = sys.argv[1]
+    else:
+        outdir = "paper/tables" if os.path.isdir("paper/tables") else "overleaf/tables"
     runs_sota = load_sota()
     print(f"sota runs: {len(runs_sota)}")
     if runs_sota:

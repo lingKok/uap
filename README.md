@@ -59,7 +59,7 @@ python make_tables.py                 # writes paper/tables/*.tex
 python make_figures.py                # writes paper/figs/*.pdf and *.png
 ```
 
-Expected output: 11 table files plus `figs/clipfrac_scatter.pdf` and
+Expected output: 12 table files plus `figs/clipfrac_scatter.pdf` and
 `figs/deploy_vs_retrain.pdf` (each with a PNG twin). The third figure,
 `figs/theory_sat.pdf` (Figure 1), is not produced here: it is a simulation of
 the minimal model of Proposition 1 with the parameters stated in its caption
@@ -81,6 +81,7 @@ Table-to-data mapping:
 | `tab:cost` | `t4_cost` | `results_fewshot_sota/` (wall-clock fields) |
 | `tab:permodel` | `t5_permodel` | `results_fewshot_sota/` |
 | `tab:epsw`, `tab:bsweep`, `tab:ksweep`, `tab:l2` | `t6_suppl` | `results_suppl/` |
+| `tab:diagonal` | `t9_diagonal` | `results_fewshot_sota/` + `results_scaleup_opt/` + `results_surr6/` |
 | `tab:svd` | `t7_svd` | `results_svduap/` |
 | `tab:p2` | `t8_p2` | `results_p2/` |
 | `fig:clipfrac`, `fig:deploy` | `make_figures.py` | `results_clipdown/` + `results_fewshot_sota/` |
@@ -122,7 +123,9 @@ evaluation; targets are never seen during training.
 | Modern targets (ConvNeXt/Swin/EfficientNet) | `run_p2_targets.py` | `results_p2/` | 3 GPU-h |
 
 Each driver takes `--surrogate` and `--seed` and writes one JSON. The paper uses
-surrogates `resnet50, resnet101, vit_b_16` and seeds `42, 1342, 2342`; splits are
+surrogates `resnet50, resnet101, vit_b_16` (the main grid) plus
+`vgg16_bn, mobilenet_v2, convnext_tiny` (the six-surrogate diagonal of
+`tab:diagonal`, in `results_surr6/`) and seeds `42, 1342, 2342`; splits are
 fixed (`seed=100` for the few-shot pool, evaluation seed `42`) so that runs are
 comparable across surrogates. Because only initialisation varies across the three
 seeds, seed-to-seed spread is small; the dominant source of variance is the
