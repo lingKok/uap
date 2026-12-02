@@ -50,7 +50,10 @@
 \renewcommand{\topfraction}{0.92}
 \renewcommand{\textfraction}{0.06}
 \renewcommand{\dbltopfraction}{0.92}
-\renewcommand{\dbltextfloatsep}{10pt plus 2pt minus 2pt}
+% A skip register, not a macro: \setlength is required here. \renewcommand
+% would redefine the token as text, and the class's \vskip\dbltextfloatsep
+% then swallows only the "10pt" and typesets the rest of the glue spec.
+\setlength{\dbltextfloatsep}{10pt plus 2pt minus 2pt}
 \renewcommand{\floatpagefraction}{0.75}
 \renewcommand{\dblfloatpagefraction}{0.75}
 
