@@ -13,6 +13,7 @@ fig1: clip-frac vs clip-down 劣化散点（机制二的视觉证据）。
 import glob
 import json
 import os
+import sys
 
 import numpy as np
 
@@ -132,13 +133,107 @@ def fig_deploy_vs_retrain(runs_sota, runs_cd, outpath):
     print(f"[写入] {outpath}")
 
 
+def fig_diag_heat(outpath):
+    """The 108 cells behind tab:diagonal, unaggregated.
+
+    Rows = surrogate, columns = optimizer x budget, entry = scale-up minus
+    per-budget retraining of the same optimizer (pp). Reads the three data
+    directories that tab:diagonal merges, so the two artifacts cannot drift.
+    """
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.colors import TwoSlopeNorm
+
+    su = {}
+    for d in ("results_fewshot_sota", "results_scaleup_opt", "results_surr6"):
+        for f in glob.glob(os.path.join(d, "*.json")):
+            j = json.load(open(f))
+            k = (j["surrogate"], j["seed"])
+            su.setdefault(k, {})
+            for m, v in j.get("methods", {}).items():
+                su[k].setdefault(m, v)
+
+    surs = ["resnet50", "resnet101", "vit_b_16",
+            "vgg16_bn", "mobilenet_v2", "convnext_tiny"]
+    name = {"resnet50": "ResNet-50", "resnet101": "ResNet-101",
+            "vit_b_16": "ViT-B/16", "vgg16_bn": "VGG-16-BN",
+            "mobilenet_v2": "MobileNet-V2", "convnext_tiny": "ConvNeXt-T"}
+    opts = [("uap2017", "uap2017", "UAP'17"), ("ffa", "ffa", "FFA"),
+            ("ssa_energy", "ssa_energy", "GDUAP"), ("dmuap", "dmuap", "DM-UAP"),
+            ("lws", "direct", "SGD"), ("tsc", "tsc", "TSC-UAP")]
+
+    def bb(blk, s):
+        return float(np.mean([blk[t]["fr_all"] for t in blk if t != s])) * 100
+
+    M = np.full((len(surs), len(opts) * len(EPS)), np.nan)
+    for i, s in enumerate(surs):
+        for j, (o, p, _) in enumerate(opts):
+            for c, e in enumerate(EPS):
+                ds = []
+                for sd in (42, 1342, 2342):
+                    k = (s, sd)
+                    if k not in su:
+                        continue
+                    a, b = su[k].get(f"reuse_{o}"), su[k].get(p)
+                    if not a or not b:
+                        continue
+                    ds.append(bb(a[str(e)], s) - bb(b[str(e)], s))
+                if ds:
+                    M[i, j * len(EPS) + c] = np.mean(ds)
+    assert not np.isnan(M).any(), "diag heatmap: missing cells"
+
+    ncol = M.shape[1]
+    fig, ax = plt.subplots(figsize=(7.0, 2.75))
+    norm = TwoSlopeNorm(vcenter=0.0, vmin=-14.0, vmax=50.0)
+    im = ax.imshow(M, cmap="RdBu", norm=norm, aspect="auto")
+    # group separators
+    for j in range(len(opts) + 1):
+        ax.axvline(j * len(EPS) - 0.5, color="black", lw=1.0)
+    ax.axhline(len(surs) / 2 - 0.5, color="black", lw=0.6, ls=(0, (3, 2)))
+    for i in range(M.shape[0]):
+        for j in range(ncol):
+            v = M[i, j]
+            v = 0.0 if abs(v) < 0.05 else v      # no "-0.0" in the annotations
+            ax.text(j, i, f"{v:+.1f}", ha="center", va="center", fontsize=5.6,
+                    fontweight="bold" if abs(v) > 1.2 else "normal",
+                    color="white" if abs(v) > 26 else "black")
+    ax.set_yticks(range(len(surs)))
+    ax.set_yticklabels([name[s] for s in surs], fontsize=7.4)
+    ax.set_xticks([j * len(EPS) + 1 for j in range(len(opts))])
+    ax.set_xticklabels([lbl for _, _, lbl in opts], fontsize=7.4)
+    ax.tick_params(axis="x", length=0, pad=2)
+    ax.set_xticks(np.arange(-0.5, ncol, 1), minor=True)
+    ax.tick_params(which="minor", length=0)
+    for sp in ax.spines.values():
+        sp.set_linewidth(0.6)
+    cb = fig.colorbar(im, ax=ax, pad=0.012, fraction=0.022,
+                      ticks=[-12, -6, 0, 15, 30, 45])
+    cb.ax.tick_params(labelsize=6.5, length=2)
+    cb.outline.set_linewidth(0.5)
+    cb.set_label("$\\Delta$ (pp)", fontsize=7)
+    fig.tight_layout(pad=0.3)
+    os.makedirs(os.path.dirname(outpath), exist_ok=True)
+    fig.savefig(outpath)
+    fig.savefig(outpath.replace(".pdf", ".png"), dpi=220)
+    print(f"[写入] {outpath}  cells={M.size} "
+          f"range {M.min():+.1f}..{M.max():+.1f} "
+          f"pos {(M > 0).sum()} neg {(M < 0).sum()}")
+    return M
+
+
 def main():
+    outdir = sys.argv[1] if len(sys.argv) > 1 else (
+        "paper/figs" if os.path.isdir("paper/figs") else "overleaf/figs")
     runs_sota = load("results_fewshot_sota")
     runs_cd = load("results_clipdown")
     print(f"sota={len(runs_sota)} clipdown={len(runs_cd)}")
     if runs_sota and runs_cd:
-        fig_clipfrac(runs_sota, runs_cd, "paper/figs/clipfrac_scatter.pdf")
-        fig_deploy_vs_retrain(runs_sota, runs_cd, "paper/figs/deploy_vs_retrain.pdf")
+        fig_clipfrac(runs_sota, runs_cd, os.path.join(outdir, "clipfrac_scatter.pdf"))
+        fig_deploy_vs_retrain(runs_sota, runs_cd,
+                              os.path.join(outdir, "deploy_vs_retrain.pdf"))
+    if len(glob.glob("results_surr6/*.json")) == 9:
+        fig_diag_heat(os.path.join(outdir, "diag_heat.pdf"))
 
 
 if __name__ == "__main__":
