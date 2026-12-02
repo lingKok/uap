@@ -1,0 +1,3 @@
+# Byte-stability: CHECKSUMS.sha1 must verify on any platform, and the result
+# JSONs are hashed as shipped. Disable all end-of-line conversion.
+* -text
