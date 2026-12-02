@@ -53,7 +53,7 @@
 % A skip register, not a macro: \setlength is required here. \renewcommand
 % would redefine the token as text, and the class's \vskip\dbltextfloatsep
 % then swallows only the "10pt" and typesets the rest of the glue spec.
-\setlength{\dbltextfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
 \renewcommand{\floatpagefraction}{0.75}
 \renewcommand{\dblfloatpagefraction}{0.75}
 
@@ -791,10 +791,18 @@ Seven boundaries, stated plainly (reviewers will probe each):
 \section{Conclusion}
 Deployment--training budget decoupling is a previously unexamined degree of
 freedom in UAP practice. Scale-up realizes it as a one-training-for-any-budget
-primitive whose applicability is precisely characterized by two mechanistic
-quantities and stress-tested by a ceiling-bound-regime control. We equally
-report the negative result: at a single budget the primitive does not beat a
-tuned direct baseline.
+primitive whose applicability is settled ahead of time by the saturation
+deficit and bounded by the headroom above the per-budget arm; over six
+optimizers the effect spans $-3.8$ to $+35.0$\,pp, so it is a bet on the
+optimizer undersaturating rather than a budget-agnostic upgrade. The cost side
+is unconditional and arithmetic: at $B{=}3$ one run replaces three
+($2.9$--$3.0\times$ measured), and the saving follows $(B-1)/B$ for any $B$.
+We equally report the negative result: at a single budget the primitive does
+not beat a tuned direct baseline, and on optimizers that are already saturated
+it loses by more than the measurement floor. Whether a short probe can predict
+the deficit without training the per-budget arm is the natural next
+experiment, and the one that would make the criterion actionable before any
+deployment sweep is run.
 
 % ----------------------------------------------------------------------------
 % Flush every pending float before the bibliography. With 13 full-width
