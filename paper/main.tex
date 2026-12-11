@@ -210,7 +210,9 @@ the FGSM account~\cite{goodfellow2015fgsm}; strong iterative attacks followed,
 including C\&W~\cite{carlini2017cw} and PGD~\cite{madry2018pgd}. Transfer to
 unpublished models---the black-box setting we evaluate in---was established
 by practical black-box attacks~\cite{papernot2017practical} and studied at
-scale by Liu et al.~\cite{liu2017ndss}; physical-world instantiations include
+scale by Liu et al.~\cite{liu2017ndss}; later work refines the perturbation
+update itself, e.g., a momentum-based adaptive matrix that improves
+transferability~\cite{tao2026momentum}; physical-world instantiations include
 stickers~\cite{evtimov2018semantic}. Universal perturbations
 \cite{moosavi2017universal} compress this threat into a single
 image-agnostic $\delta$.
@@ -228,8 +230,9 @@ ends, feature-disruption methods train from unlabeled or out-of-distribution
 data~\cite{wang2024fduap}, and meta-learning targets transferable
 \emph{targeted} UAPs~\cite{weng2024metauap}. A recent comparative
 evaluation~\cite{weng2024survey} systematizes noise-based and
-generator-based training. Our setting uses 200 labeled images but asks an
-orthogonal question (below).
+generator-based training, and fully black-box UAP transfer has been studied
+outside natural images as well~\cite{peng2022sar}. Our setting uses 200
+labeled images but asks an orthogonal question (below).
 
 \textbf{Modern UAP.}
 TSC-UAP~\cite{huang2024texture} constrains the texture scale of the
@@ -850,6 +853,13 @@ Y.~Liu, X.~Chen, C.~Liu, and D.~Song.
   attacks.
 \newblock In \emph{ICLR}, 2017.
 
+\bibitem{tao2026momentum}
+W.~Tao, S.~Long, X.~Liu, W.~Li, and Q.~Tao.
+\newblock Optimizing the adversarial perturbation with a momentum-based
+  adaptive matrix.
+\newblock \emph{IEEE Transactions on Dependable and Secure Computing},
+  23(3):4405--4418, 2026.
+
 \bibitem{evtimov2018semantic}
 K.~Eykholt, I.~Evtimov, E.~Fernandes, B.~Li, A.~Rahmati, C.~Xiao,
   A.~Prakash, T.~Kohno, and D.~Song.
@@ -879,6 +889,12 @@ K.~R. Mopuri, A.~Ganeshan, and R.~V. Babu.
 O.~Poursaeed, I.~Katsman, B.~Gao, and S.~Belongie.
 \newblock Generative adversarial perturbations.
 \newblock In \emph{CVPR}, pages 4422--4431, 2018.
+
+\bibitem{peng2022sar}
+B.~Peng, B.~Peng, S.~Yong, and L.~Liu.
+\newblock An empirical study of fully black-box and universal adversarial
+  attack for SAR target recognition.
+\newblock \emph{Remote Sensing}, 14(16):4017, 2022.
 
 \bibitem{wang2024fduap}
 D.~Wang, W.~Yao, T.~Jiang, and X.~Chen.
