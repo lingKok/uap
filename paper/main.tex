@@ -204,7 +204,10 @@ conditioned, not universal. Seven explicit boundaries in \S\ref{sec:limits}.
 % ----------------------------------------------------------------------------
 \section{Related Work}
 \textbf{Adversarial examples.}
-Adversarial examples were first observed by Szegedy et
+Universal perturbations~\cite{moosavi2017universal}---the object of this
+paper---compress the adversarial threat into a single image-agnostic
+$\delta$. They are the most compact member of the adversarial-example
+family, first observed by Szegedy et
 al.~\cite{szegedy2014intriguing} and explained as gradient-linear behaviour by
 the FGSM account~\cite{goodfellow2015fgsm}; strong iterative attacks followed,
 including C\&W~\cite{carlini2017cw} and PGD~\cite{madry2018pgd}. Transfer to
@@ -213,9 +216,7 @@ by practical black-box attacks~\cite{papernot2017practical} and studied at
 scale by Liu et al.~\cite{liu2017ndss}; later work refines the perturbation
 update itself, e.g., a momentum-based adaptive matrix that improves
 transferability~\cite{tao2026momentum}; physical-world instantiations include
-stickers~\cite{evtimov2018semantic}. Universal perturbations
-\cite{moosavi2017universal} compress this threat into a single
-image-agnostic $\delta$.
+stickers~\cite{evtimov2018semantic}.
 
 \textbf{UAP: a data-usage spectrum.}
 Since the original iterative boundary discovery~\cite{moosavi2017universal},
