@@ -379,8 +379,8 @@ $1$--$4$\,pp throughout. Nor does the deficit order the magnitudes. At
 $\eps{=}0.3$ UAP'17 has a deficit of $0.16$ and the largest gain ($+35.0$\,pp),
 while TSC-UAP's deficit is twice as large ($0.35$) and its gain is $1.2$; the
 per-budget arms differ far more than the deficits do, at $53.8\%$ fooling for
-UAP'17 against $97.4\%$ for TSC-UAP, so there is a great deal to win in the
-first case and almost nothing in the second. Over the $108$ cells Pearson
+UAP'17 against $97.4\%$ for TSC-UAP, so the headroom is large in the first
+case and nearly exhausted in the second. Over the $108$ cells Pearson
 $r=0.41$ ($t{=}4.7$) and Spearman $0.67$, and the binned means are not monotone
 in the deficit ($-2.1$, $+0.8$, $+13.8$, $+6.2$, $+19.9$\,pp for deficits below
 $0.01$, $0.01$--$0.10$, $0.10$--$0.30$, $0.30$--$0.60$, and $0.60$--$1.00$). The deficit
@@ -392,8 +392,8 @@ predicted magnitude bands, the bands having been derived from the deficit alone,
 which is precisely the sufficiency it lacks; they ship as stated with the
 artefact rather than refitted here.
 
-What this costs the framing: the protocol is not budget-agnostic, it is a bet on
-the optimizer undersaturating. Two of the six rows (FFA and GDUAP) lose by more
+What this costs the framing: the protocol is not budget-agnostic: it is conditional on the optimizer
+undersaturating at the deployed budget. Two of the six rows (FFA and GDUAP) lose by more
 than the floor at two or more of their three budgets, and the headline instance of
 \S\ref{sec:exp} (TSC-UAP) is a small gain at the edge of the floor rather than a
 win. UAP'17, the optimizer that shares nothing with SGD but the undersaturation,
@@ -486,8 +486,8 @@ not explained by $\mathrm{clip\text{-}frac}$: at $\eps{=}0.1$ TSC loses
 $1.5$\,pp with $89\%$ of coordinates clipped, a figure that is a partial
 cancellation across surrogates ($-5.6$ ResNet-101, $-4.9$ ResNet-50, $+6.1$
 ViT-B/16) and therefore unresolved, whereas SGD loses $13.8$\,pp relative to
-scale-up with only $42\%$ clipped, and even $6.2$\,pp relative to honest
-per-$\eps$ retraining. Clipping does not change directions; a bad direction
+scale-up with only $42\%$ clipped, and even $6.2$\,pp relative to
+per-$\eps$ retraining itself. Clipping does not change directions; a bad direction
 clipped is still bad.
 
 % ----------------------------------------------------------------------------
@@ -529,8 +529,8 @@ $0.1$\,pp)---gaps well inside the $1.2$\,pp reproducibility floor of
 \S\ref{sec:limits}, so we read them as ties rather than as an ordering---all
 from one training run; at $\eps{=}0.3$ it nominally edges out its own
 per-budget retraining (99.2 vs.\ 99.1). (2) At
-$\eps{=}0.1$ DM-UAP leads; we state plainly that scale-up-SGD trails badly
-there ($-16.5$\,pp, $t{=}-19.2$, $0\%$ positive), while scale-up-TSC is at
+$\eps{=}0.1$ DM-UAP leads; scale-up-SGD trails it by
+$16.5$\,pp ($t{=}-19.2$, $0\%$ positive), while scale-up-TSC is at
 parity ($-1.4$\,pp, $t{=}-0.4$, n.s.). The $\eps{=}0.1$ regime is precisely where the
 two-factor criterion predicts weak or no advantage---DM-UAP's dynamic
 optimization keeps directions well-structured, leaving no undersaturation
@@ -686,8 +686,8 @@ budgets takes one run instead of $B$, i.e.\ $(B-1)/B$, and it is independent of
 the method; Table~\ref{tab:bsweep} sweeps $B$ and shows the saving following
 $(B-1)/B$. Two cross-method ratios must not be read as deployment savings. One
 DM-UAP run costs $255$\,s ($3.3\times$ a scale-up run); the $764/78=9.7\times$
-figure folds DM-UAP's own per-run cost into a single-run-of-a-cheaper-optimizer
-comparison, so we report it only to say that we do not claim it. Likewise the
+figure folds DM-UAP's own per-run cost into the ratio and is not a deployment
+saving. Likewise the
 FR column of Table~\ref{tab:bsweep}: at $\eps{=}0.05$ no rescaling takes place
 ($\eps/\eps_w=1$) yet the gap is already $+27.4$\,pp, so that column measures
 the optimizer, not the primitive.
@@ -710,8 +710,8 @@ measured against the default-lr direct baseline and shrink or vanish against
 a tuned lr$=0.05$ baseline (\S\ref{sec:limits}, item 4).
 
 \subsection{Modern evaluation targets (ConvNeXt-T, Swin-T, EfficientNet-B0)}
-The original target pool is 4 CNNs (2015--2019) plus one ViT; a reviewer may
-wonder whether the conclusions depend on target vintage. We add three
+The original target pool is 4 CNNs (2015--2019) plus one ViT, so the conclusions could in principle track target vintage
+rather than the primitive. We add three
 2020+ architectures---ConvNeXt-T, Swin-T, and EfficientNet-B0---to the
 evaluation pool and retrain all four headline methods under the identical
 protocol (ResNet-50 surrogate, 3 seeds; Table~\ref{tab:p2}). Both
