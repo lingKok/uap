@@ -94,9 +94,8 @@ baseline between $0.91$ and $0.99$ and reverses the sign of the comparison. A
 positive gap requires both a saturation deficit and an unbinding fooling-rate
 ceiling; in a pre-registered CIFAR-10 control, where every method is pinned to
 the same ceiling ($\approx91\%$), it vanishes, and the criterion holds in $100$
-of the $108$ cells we can test, with all eight exceptions named. We are explicit
-about what this
-costs. The protocol is a deployment convenience, not a better attack: against a
+of the $108$ cells we can test, with all eight exceptions named. The protocol is a deployment convenience,
+not a better attack: against a
 per-budget SGD baseline with a tuned step size, the SGD instance trails it at
 every budget ($9.2/5.4/2.4$\,pp on three surrogates, $3.5/2.5/0.9$ on six, the
 last inside the floor), and the TSC instance's lead ($5.9/1.2/0.3$\,pp) is the
@@ -392,8 +391,8 @@ predicted magnitude bands, the bands having been derived from the deficit alone,
 which is precisely the sufficiency it lacks; they ship as stated with the
 artefact rather than refitted here.
 
-What this costs the framing: the protocol is not budget-agnostic: it is conditional on the optimizer
-undersaturating at the deployed budget. Two of the six rows (FFA and GDUAP) lose by more
+The cost to the framing is that the protocol is not budget-agnostic but
+conditional on the optimizer undersaturating at the deployed budget. Two of the six rows (FFA and GDUAP) lose by more
 than the floor at two or more of their three budgets, and the headline instance of
 \S\ref{sec:exp} (TSC-UAP) is a small gain at the edge of the floor rather than a
 win. UAP'17, the optimizer that shares nothing with SGD but the undersaturation,
@@ -522,7 +521,7 @@ Metric & FR $=\Pr[f(x+\delta)\neq f(x)]$, black-box mean over targets \\
 \end{table*}
 
 \subsection{Main comparison (ImageNet, 200-shot)}
-Table~\ref{tab:main-imagenet}. Three readings. (1) Scale-up-TSC is at the top of
+Table~\ref{tab:main-imagenet}. Three readings follow. (1) Scale-up-TSC is at the top of
 the grid at $\eps{=}0.3$ (99.2, $0.1$\,pp ahead of TSC-UAP) and
 indistinguishable from the best at $\eps{=}0.2$ (94.3 vs.\ TSC-UAP's 94.4,
 $0.1$\,pp)---gaps well inside the $1.2$\,pp reproducibility floor of
@@ -632,9 +631,9 @@ about the primitive.
 \input{tables/suppl_epsw.tex}
 \input{tables/suppl_bsweep.tex}
 
-\subsection{Zero-optimization directions: is budget-decoupled deployment trivial?}
-A natural objection: any fixed direction is budget-decoupled by construction,
-so why train at all? The singular-vector UAP of~\cite{khrulkov2018art} is the
+\subsection{Zero-optimization directions are not sufficient}
+Any fixed direction is budget-decoupled by construction, so the primitive
+would be trivial if direction quality did not matter. The singular-vector UAP of~\cite{khrulkov2018art} is the
 sharpest version of this objection---from as few as 64 images, with
 \emph{zero} optimization, it extracts the top right singular vector of the
 layer Jacobian and can be scaled exactly to any $\eps$. We implement it
@@ -696,7 +695,7 @@ the optimizer, not the primitive.
 \subsection{Cross-architecture transfer (ViT)}
 Including ViT-B/16 in the surrogate and target pool, the scale-up advantage
 persists in all three blocks of the cross-architecture matrix (CNN$\times$CNN,
-CNN$\to$ViT, ViT$\to$CNN) at all budgets. Two asymmetries are worth noting.
+CNN$\to$ViT, ViT$\to$CNN) at all budgets. Two asymmetries matter.
 First, ViT as \emph{surrogate} benefits most: white-box FR at $\eps{=}0.2$
 reaches $0.952$ vs.\ $0.607$ for direct training ($+34.5$\,pp). Second,
 CNN$\to$ViT absolute transfer is inherently weak---$0.33$ for direct training
