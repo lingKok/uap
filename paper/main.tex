@@ -287,7 +287,7 @@ architectures~\cite{krizhevsky2009cifar}
 (ResNet-18/34/50/101~\cite{he2016resnet}, VGG-16-BN~\cite{simonyan2015vgg},
 DenseNet-121~\cite{huang2017densenet}, MobileNet-V2~\cite{howard2018mobilenet},
 ShuffleNet-V2~\cite{ma2018shufflenet}); surrogates \{ResNet-50, VGG-16-BN,
-MobileNet-V2\}, targets = all non-surrogate models; identical train/eval
+MobileNet-V2\}, targets: all non-surrogate models; identical train/eval
 splits, seeds, and budgets.
 
 % ----------------------------------------------------------------------------
@@ -499,9 +499,9 @@ clipped is still bad.
 \subsection{Setup}
 Table~\ref{tab:protocol} summarizes the protocol. In eval mode the
 evaluation batch size does not affect FR (batch-norm uses running
-statistics); we verified this empirically before the main runs. All tables
-and figures in this paper are generated programmatically from the released
-result JSONs.
+statistics); we verified this empirically before the main runs. All result
+tables and figures in this paper are generated programmatically from the
+result JSONs shipped with the artifact; no number is transcribed by hand.
 \begin{table*}[t]
 \centering
 \caption{Experimental protocol.}
@@ -1078,20 +1078,6 @@ at the two extreme budgets; the complete grid (9 methods $\times$ 3 budgets
 $\times$ 5 models $\times$ 9 runs) is in the released JSONs.
 \input{tables/permodel_appendix.tex}
 
-\section{Reproducibility}\label{app:repro}
-All numeric tables (Tables~\ref{tab:main-imagenet},
-\ref{tab:clipdown}, \ref{tab:cifar}, \ref{tab:cost}, and
-\ref{tab:permodel}) and Figure~\ref{fig:clipfrac} are generated
-programmatically by a script (\texttt{make\_tables.py} and
-its companion \texttt{make\_figures.py}) directly from the raw result JSONs; no
-number is
-transcribed by hand. The anonymous repository will contain: all training and
-evaluation drivers, the vendored official DM-UAP implementation (mechanical
-adaptations only), the third-party baseline implementations, and every
-result JSON backing the tables. Pre-registered predictions for the CIFAR-10
-control were recorded before the run was launched and are reproduced in
-\S\ref{sec:exp} verbatim.
-
 % ----------------------------------------------------------------------------
 \section{Open Science}\label{app:openscience}
 We fully support the Open Science policy of ACM ASIACCS.
@@ -1106,7 +1092,9 @@ re-implementations of the remaining 2017--2025 baselines; (iii) all raw
 result JSONs backing every table and figure of this paper; and (iv) the
 table/figure generators (\texttt{make\_tables.py}, \texttt{make\_figures.py})
 that reproduce every number in this paper directly from those JSONs, with no
-hand transcription.
+hand transcription. Pre-registered predictions for the CIFAR-10 control were
+recorded before the run was launched and are reproduced in \S\ref{sec:exp}
+verbatim.
 \textbf{Anonymized repository.} For double-blind review the artifact is
 available at \url{https://anonymous.4open.science/r/hello-D265/}.
 Verification is cheap: \texttt{make\_tables.py} and \texttt{make\_figures.py}
