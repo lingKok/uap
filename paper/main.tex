@@ -7,11 +7,12 @@
 % NOTE: every numeric cell in tables/ is auto-generated from the result JSONs
 % by make_tables.py -- never hand-edit numbers.
 % ============================================================================
-% `nonatbib`: the reference list is a hand-written thebibliography with plain
-% \bibitem entries, which natbib's default author-year mode would reject
-% ("Bibliography not compatible with author-year citations"). Only \cite is
-% used, so plain numeric citations are what we want.
-\documentclass[sigconf,anonymous,review,nonatbib]{acmart}
+% References are a hand-written thebibliography with plain \bibitem entries.
+% No `nonatbib` option: acmart v2.18 (TeX Live 2026) no longer defines it, and
+% LaTeX reports it as an unused global option. The class loads natbib in
+% numeric mode by default, which accepts plain \bibitem and prints [n], so
+% the hand-written list needs no option at all.
+\documentclass[sigconf,anonymous,review]{acmart}
 
 % acmart already pulls in booktabs, xcolor, graphicx, hyperref and -- through
 % newtxmath -- amsmath. Two rules follow from that:
