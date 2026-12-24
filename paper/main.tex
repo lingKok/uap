@@ -1,5 +1,5 @@
 % ============================================================================
-% Step-Size and Budget Mismatch in Few-Shot UAP Training -- ACM ASIACCS 2027 (Cycle 2)
+% Step-Size and Budget Mismatch in Few-Shot UAP Training -- ACM CCS 2027 (Cycle 1)
 % Format: ACM Primary Article Template, sigconf, double-column, double-blind.
 % Compile on Overleaf: pdfLaTeX, run twice. Requires the acmart class
 % (Overleaf: Menu -> Settings -> TeX Live version 2023+ ships acmart).
@@ -58,7 +58,7 @@
 \renewcommand{\floatpagefraction}{0.75}
 \renewcommand{\dblfloatpagefraction}{0.75}
 
-\acmConference[AsiaCCS '27]{ACM Asia Conference on Computer and Communications Security}{July 12--16, 2027}{Macau, China}
+\acmConference[CCS '27]{ACM Conference on Computer and Communications Security}{October 11--15, 2027}{Atlanta, GA, USA}
 \acmYear{2027}
 
 \begin{document}
@@ -240,7 +240,15 @@ labeled images but asks an orthogonal question (below).
 TSC-UAP~\cite{huang2024texture} constrains the texture scale of the
 perturbation map and repeats it over the image domain, substantially
 improving fooling rate and transfer; we use it both as a strong baseline and
-as the optimizer inside our scale-up primitive. Feature-disruption
+as the optimizer inside our scale-up primitive.
+We stress a distinction the literature blurs: TSC-UAP's ``re-scalable'' refers
+to the \emph{spatial} tiling of a texture map to fill the image, a degree of
+freedom in the perturbation's \emph{geometry}; the budget rescaling we study
+acts on the perturbation's \emph{magnitude} (the threat radius $\eps$), a
+different degree of freedom that TSC-UAP, like every other UAP method, fixes
+at one value per training run. The two rescales are orthogonal and are not in
+conflict; to our knowledge no prior work isolates the magnitude-axis
+decoupling we study. Feature-disruption
 UAP~\cite{wang2024fduap} disrupts model-agnostic channel features for
 transfer. DM-UAP~\cite{zhang2025dmuap} improves UAP generalization via
 dynamic maximin optimization over model--data pairs; it is the strongest
@@ -504,6 +512,15 @@ evaluation batch size does not affect FR (batch-norm uses running
 statistics); we verified this empirically before the main runs. All result
 tables and figures in this paper are generated programmatically from the
 result JSONs shipped with the artifact; no number is transcribed by hand.
+\textbf{Pre-registration.} The four optimizer rows added after the
+two-factor criterion was written were pre-registered before those runs were
+launched, in the artifact file \texttt{PREREG\_scaleup\_opt.md}, which fixes
+the falsification conditions (F1--F3) ahead of time and records the outcome
+in a separate, timestamp-separated postscript; the file ships unedited with
+the artifact and is verifiable through the repository history. The
+pre-registered CIFAR-10 control (\S\ref{sec:exp}) is likewise recorded before
+its run in the same artifact, and its predictions are reproduced verbatim
+where cited.
 \begin{table*}[t]
 \centering
 \caption{Experimental protocol.}
@@ -1082,9 +1099,10 @@ $\times$ 5 models $\times$ 9 runs) is in the released JSONs.
 
 % ----------------------------------------------------------------------------
 \section{Open Science}\label{app:openscience}
-We fully support the Open Science policy of ACM ASIACCS.
-\textbf{Artifacts.} The complete artifact is prepared and will be released
-publicly upon acceptance. It contains: (i) every training and evaluation
+We fully support the Open Science policy of ACM CCS 2027.
+\textbf{Artifacts.} The complete artifact is prepared and available for review.
+It enumerates every artifact needed to evaluate the paper's core contributions:
+(i) every training and evaluation
 driver (\texttt{run\_*.py}), including the few-shot UAP optimizer, the
 budget-decoupled deployment procedures, the clip-down counterfactual driver,
 the singular-vector baseline, and the cross-dataset and cross-architecture
@@ -1096,13 +1114,24 @@ table/figure generators (\texttt{make\_tables.py}, \texttt{make\_figures.py})
 that reproduce every number in this paper directly from those JSONs, with no
 hand transcription. Pre-registered predictions for the CIFAR-10 control were
 recorded before the run was launched and are reproduced in \S\ref{sec:exp}
-verbatim.
-\textbf{Anonymized repository.} For double-blind review the artifact is
-available at \url{https://anonymous.4open.science/r/hello-D265/}.
-Verification is cheap: \texttt{make\_tables.py} and \texttt{make\_figures.py}
+verbatim; the pre-registration of the four optimizer rows added after the
+two-factor criterion was written is in the artifact file
+\texttt{PREREG\_scaleup\_opt.md}, which fixes the falsification conditions
+(F1--F3) before the runs and records the outcome in a separate postscript.
+\textbf{Access during double-blind review.} The artifact is available to the
+program committee at the anonymous repository
+\url{https://anonymous.4open.science/r/hello-D265/}. Verification is cheap:
+\texttt{make\_tables.py} and \texttt{make\_figures.py}
 require only \texttt{numpy} and \texttt{matplotlib}, run in seconds on CPU, and
 reproduce the twelve tables of this paper byte-for-byte from the shipped
 JSONs, so no GPU and no dataset download are needed to audit every number.
+\textbf{Artifacts that cannot be shared.} The pretrained model weights and the
+ImageNet-mini / CIFAR-10 datasets are publicly available and are loaded
+on-the-fly rather than bundled, so there is no artifact we are unable to share;
+we vendor the DM-UAP baseline's official code under its original license for
+reproducibility. No proprietary or human-subject data is involved, and no
+responsible-disclosure constraint applies because no specific vulnerable
+system is identified.
 \textbf{Datasets and models.} All experiments use only publicly available
 datasets (ImageNet-mini, CIFAR-10) and off-the-shelf pretrained weights from
 \texttt{torchvision}; no proprietary or human-subject data is involved.
@@ -1119,9 +1148,8 @@ approval.
 Like the rest of the UAP literature~\cite{moosavi2017universal}, this
 research is dual-use. Its practical message is deliberately narrow and, if
 anything, defensive in value: (i) it shows that a single low-budget
-perturbation can be rescaled to larger budgets, which means that
-\emph{defenders} who evaluate robustness only at the budgets they happen to
-train against may underestimate exposure at other radii; and (ii) it
+perturbation can be rescaled to larger budgets, so a defender who measures
+robustness at several budgets can avoid retraining per budget; and (ii) it
 identifies two measurable quantities (\emph{saturation fraction} and
 \emph{clip fraction}) that indicate \emph{when} a single few-shot training run
 can be rescaled instead of retrained per budget, which supports cheap robustness
