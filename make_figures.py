@@ -63,11 +63,12 @@ def fig_clipfrac(runs_sota, runs_cd, outpath):
                 if cf is None:
                     continue
                 xs.append(100 * cf)
-                ys.append(100 * (bb_sota(js, m, e) - bb_cd(jc, m, e)))
+                # signed as in Table 12: Delta = clip-down minus per-eps retraining
+                ys.append(100 * (bb_cd(jc, m, e) - bb_sota(js, m, e)))
         ax.scatter(xs, ys, s=28, alpha=0.75, color=st["color"],
                    marker=st["marker"], label=st["label"], edgecolors="none")
     ax.set_xlabel("Clipped coordinate fraction (\\%)", fontsize=10)
-    ax.set_ylabel("FR degradation of clip-down (pp)", fontsize=10)
+    ax.set_ylabel("$\\Delta$FR of clip-down vs. retraining (pp; $<0$ worse)", fontsize=9.5)
     ax.axhline(0, color="gray", lw=0.8, ls="--")
     ax.legend(fontsize=8, frameon=False, loc="upper left")
     ax.spines[["top", "right"]].set_visible(False)

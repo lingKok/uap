@@ -1,124 +1,101 @@
 % ============================================================================
-% Step-Size and Budget Mismatch in Few-Shot UAP Training -- ACM CCS 2027 (Cycle 1)
-% Format: ACM Primary Article Template, sigconf, double-column, double-blind.
-% Compile on Overleaf: pdfLaTeX, run twice. Requires the acmart class
-% (Overleaf: Menu -> Settings -> TeX Live version 2023+ ships acmart).
-% Body text target: <= 12 pages excluding bibliography and appendices.
+% Step-Size and Budget Mismatch in Few-Shot UAP Training -- ICML 2027
+% Format: official ICML 2027 style (icml2027.sty), two-column, double-blind.
+% Compile: pdfLaTeX -> BibTeX -> pdfLaTeX -> pdfLaTeX (Overleaf does this).
+% Main body target: <= 8 pages (references, impact statement and appendices
+% are excluded from the limit).
 % NOTE: every numeric cell in tables/ is auto-generated from the result JSONs
 % by make_tables.py -- never hand-edit numbers.
 % ============================================================================
-% References are a hand-written thebibliography with plain \bibitem entries.
-% No `nonatbib` option: acmart v2.18 (TeX Live 2026) no longer defines it, and
-% LaTeX reports it as an unused global option. The class loads natbib in
-% numeric mode by default, which accepts plain \bibitem and prints [n], so
-% the hand-written list needs no option at all.
-\documentclass[sigconf,anonymous,review]{acmart}
+\documentclass{article}
 
-% acmart already pulls in booktabs, xcolor, graphicx, hyperref and -- through
-% newtxmath -- amsmath. Two rules follow from that:
-%   * nothing the class already provides is loaded a second time;
-%   * amssymb must NOT be loaded at all. acmart's font setup calls newtxmath,
-%     which already defines \Bbbk; the TeX Live 2025/2026 amssymb then aborts
-%     with "Command \Bbbk already defined" at amssymb.sty line 261.
-% The only amssymb symbols used by this paper are \mathbb (provided by
-% newtxmath) and a QED tombstone, which is defined below with rules instead.
-\makeatletter
-\@ifpackageloaded{booktabs}{\relax}{\usepackage{booktabs}}
-\@ifpackageloaded{amsmath}{\relax}{\usepackage{amsmath}}
-\@ifpackageloaded{algorithm}{\relax}{\usepackage{algorithm}}
-\@ifpackageloaded{algorithmic}{\relax}{\usepackage{algorithmic}}
-\@ifpackageloaded{xcolor}{\relax}{\usepackage{xcolor}}
-\makeatother
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
 
-% Font-independent end-of-proof box (same shape as amsthm's \openbox).
-\providecommand{\openbox}{\leavevmode
-  \hbox to.77778em{\hfil\vrule\vbox to.675em{\hrule width.6em\vfil\hrule}\vrule\hfil}}
+% --- ICML 2027 style -------------------------------------------------------
+% Blind submission: \usepackage{icml2027}  (author block is stripped by the
+% style; the PDF shows "Anonymous Authors").
+% Camera-ready (after acceptance): \usepackage[accepted]{icml2027}.
+\usepackage{icml2027}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{xcolor}
 
 \providecommand{\eps}{\ensuremath{\epsilon}}
 \providecommand{\sat}{\mathrm{sat}}
 \providecommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
 
-% Float placement: this paper carries 12 full-width tables and 3 full-width
-% figures; loosen the default limits so they are not deferred to the end.
-% The double-column counters matter most here: every table*/figure* is a
-% two-column float, and acmart's defaults (dbltopnumber=2, dbltopfraction=0.7)
-% admit only two per page, which is exactly the rate at which Sec. 6 defines
-% them, so the queue overflows and the last tables get pushed past the
-% bibliography.
+% Float placement: the paper carries full-width tables/figures; loosen the
+% default limits so they are not deferred to the end.
 \setcounter{topnumber}{3}
 \setcounter{totalnumber}{4}
 \setcounter{dbltopnumber}{3}
 \renewcommand{\topfraction}{0.92}
 \renewcommand{\textfraction}{0.06}
 \renewcommand{\dbltopfraction}{0.92}
-% A skip register, not a macro: \setlength is required here. \renewcommand
-% would redefine the token as text, and the class's \vskip\dbltextfloatsep
-% then swallows only the "10pt" and typesets the rest of the glue spec.
 \setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
 \renewcommand{\floatpagefraction}{0.75}
 \renewcommand{\dblfloatpagefraction}{0.75}
 
-\acmConference[CCS '27]{ACM Conference on Computer and Communications Security}{October 11--15, 2027}{Atlanta, GA, USA}
-\acmYear{2027}
+\icmltitlerunning{Budget Mismatch in Few-Shot UAP}
 
 \begin{document}
 
-\title{Step-Size and Budget Mismatch in Few-Shot Universal Adversarial
-Training: A Diagnosis and a One-Run Deployment Protocol}
+\twocolumn[
+  \icmltitle{Step-Size and Budget Mismatch in Few-Shot Universal Adversarial
+  Training: A Diagnosis and a Conditional One-Run Protocol}
 
-\author{Anonymous Author(s)}
-\affiliation{%
-  \institution{Anonymous Institution}
-  \city{Anonymous City}
-  \country{Anonymous Country}
-}
+  \icmlsetsymbol{equal}{*}
 
-% ----------------------------------------------------------------------------
+  \begin{icmlauthorlist}
+    \icmlauthor{Dejian Guan}{nudt}
+    \icmlauthor{Wentao Zhao}{nudt}
+    \icmlauthor{Zihan Chen}{nudt}
+    \icmlauthor{Yingqiu Wang}{nudt}
+  \end{icmlauthorlist}
+
+  \icmlaffiliation{nudt}{National University of Defense Technology, Changsha, China}
+  \icmlcorrespondingauthor{Dejian Guan}{guandejian20@alumni.nudt.edu.cn}
+
+  \icmlkeywords{universal adversarial perturbations, few-shot adversarial
+  optimization, budget-decoupled deployment, transferability, adversarial
+  robustness evaluation}
+
+  \vskip 0.3in
+]
+
+\printAffiliationsAndNotice{}
+
 \begin{abstract}
 Universal adversarial perturbations (UAPs) are normally trained at the budget
-they will be deployed at. We study a protocol that decouples the two: train once
-at a small warm-start budget $\eps_w$, then rescale the perturbation by
-$\eps/\eps_w$. Its effect is not a constant, and we measure it as a single
-quantity---the gap to per-budget retraining with the \emph{same} optimizer.
-Over six optimizers and three budgets that gap spans $-3.8$ to $+35.0$\,pp, and
-$16$ of the $18$ optimizer--budget cells lie outside our $1.2$\,pp
-reproducibility floor ($11$ positive, $5$ negative). The sign is set by the
-optimizer, not the budget, and it follows saturation: UAP'17 gains on all six
-surrogates at every budget ($+6.0/+24.5/+35.0$\,pp), DM-UAP likewise, GDUAP
-loses on all six at every budget, and TSC-UAP's near-tie becomes a small
-positive once the surrogate pool is widened ($-0.2/-0.1/+0.1$\,pp on three
-surrogates, $+1.4/+1.4/+1.2$ on six). On ResNet-50 the
-baseline's saturated-coordinate fraction $\sat$ falls from $0.53$ at
-$\eps{=}0.1$ to $0.03$ at $\eps{=}0.3$, while the rescaled perturbation holds
-the $0.87$ it had at $\eps_w$; rescaling the step size instead keeps the
-baseline between $0.91$ and $0.99$ and reverses the sign of the comparison. A
-positive gap requires both a saturation deficit and an unbinding fooling-rate
-ceiling; in a pre-registered CIFAR-10 control, where every method is pinned to
-the same ceiling ($\approx91\%$), it vanishes, and the criterion holds in $100$
-of the $108$ cells we can test, with all eight exceptions named. The protocol is a deployment convenience,
-not a better attack: against a
-per-budget SGD baseline with a tuned step size, the SGD instance trails it at
-every budget ($9.2/5.4/2.4$\,pp on three surrogates, $3.5/2.5/0.9$ on six, the
-last inside the floor), and the TSC instance's lead ($5.9/1.2/0.3$\,pp) is the
-optimizer, not the protocol. We therefore report the primitive's own effect,
-scale-up minus per-budget retraining at a fixed optimizer, as the quantity that
-decides when one run is enough.
+they are deployed at. We study budget-decoupled deployment: train once at a
+small warm-start budget $\eps_w$, rescale the perturbation by $\eps/\eps_w$,
+and measure the gap $\Delta$ to per-budget retraining with the same optimizer.
+Across six optimizers and three budgets $\Delta$ spans $-3.8$ to $+35.0$\,pp;
+its sign is set by the optimizer, not the budget, and follows a descriptive
+two-factor rule: the per-budget arm must be undersaturated in
+$\sat(\delta;\eps)$ and the fooling-rate ceiling must not bind. A cell being
+one optimizer $\times$ surrogate $\times$ budget averaged over three seeds, the
+rule holds in $100$ of $108$ cells ($101$ at the pre-registered $0.02$
+threshold; $292$ of $324$ runs), with the exceptions named. A CIFAR-10 control
+with a measured $2000$-shot ceiling orders as predicted, but is a consistency
+check, not an independent test. The protocol is a deployment convenience, not
+a better attack: against a per-budget baseline with a tuned step size the SGD
+instance loses by $9.2/5.4/2.4$\,pp. Its cost saving is arithmetic, one run
+instead of $B$; its accuracy is conditional on the optimizer undersaturating.
 \end{abstract}
 
-% --- ACM metadata (required by the CFP: retain CCS concepts / keywords) -----
-\ccsdesc[500]{Security and privacy~Software and application security}
-\ccsdesc[300]{Computing methodologies~Machine learning}
-\ccsdesc[100]{Theory of computation~Design and analysis of algorithms}
-
-\keywords{universal adversarial perturbations, budget-decoupled deployment,
-transferability, few-shot adversarial optimization, evaluation protocol}
-
-\maketitle
-
-% ----------------------------------------------------------------------------
 \section{Introduction}
 
-\textbf{P1 --- The coupling is convention; whether decoupling is free is a
+\textbf{The coupling is convention; whether decoupling is free is a
 measurable question.}
 Universal adversarial perturbations
 (UAPs)~\cite{moosavi2017universal}---single perturbations that fool a
@@ -136,7 +113,7 @@ per-budget retraining with the \emph{same} optimizer; over the six optimizers of
 Table~\ref{tab:diagonal} it ranges from $-3.8$ to $+35.0$\,pp, and its sign is
 set by whether that optimizer undersaturates at the deployed budget.
 
-\textbf{P2 --- Why the gap is not uniform: undersaturation.}
+\textbf{Why the gap is not uniform: undersaturation.}
 Under few-shot data ($k{=}200$) and a fixed step size, direct training at the
 target budget is beaten by scale-up on ImageNet by
 $+1.4$/$+9.5$/$+15.1$\,pp at $\eps{=}0.1/0.2/0.3$ (black-box mean over six
@@ -152,7 +129,7 @@ $-3.5$/$-2.5$/$-0.9$ on six), which is what makes the quantity
 diagnostic rather than descriptive; on the wider pool the $\eps{=}0.3$ margin
 is no longer resolvable.
 
-\textbf{P3 --- Cost-aligned comparison against modern baselines.}
+\textbf{Cost-aligned comparison against modern baselines.}
 Under the same 200-shot protocol, scale-up-TSC covers all three budgets with
 $3.0\times$ less compute than per-budget TSC retraining, and DM-UAP's per-run
 cost is $3.3\times$ ours, so the like-for-like saving against it is the same
@@ -168,7 +145,7 @@ not of the deployment step. Both aggregates mix a ResNet gain with a ViT-B/16
 loss (Sec.~\ref{sec:limits}), so we report them per surrogate rather than as a
 headline margin.
 
-\textbf{P4 --- Two mechanisms, two quantities.}
+\textbf{Two mechanisms, two quantities.}
 $\sat$ (fraction of saturated coordinates) explains why budget-coupled
 training collapses; $\mathrm{clip\text{-}frac}$ (fraction of coordinates
 clipped by clip-down) explains why the folklore clip-down strategy degrades
@@ -177,12 +154,14 @@ $89\%$ of coordinates clipped, $-1.5$\,pp; SGD, $42\%$ clipped,
 $-13.8$\,pp). The damage of clipping
 lies in direction quality, not truncation amount.
 
-\textbf{P5 --- Cross-dataset control and boundaries.}
-On CIFAR-10 all four optimizers, budgets, and deployment strategies are
-pinned to the same irreducible FR ceiling ($\approx$91\%); there the advantage
-disappears ($|\Delta|\le 0.07$\,pp) even though an undersaturation gap is
-still measurable---showing \emph{both} factors must hold, and the claims are
-conditioned, not universal. Seven explicit boundaries in \S\ref{sec:limits}.
+\textbf{Cross-dataset control and boundaries.}
+On CIFAR-10 (measured $2000$-shot ceiling $82.0/87.7/88.7$ at
+$\eps{=}0.1/0.2/0.3$) the ordering reappears as a pattern check, not an
+independent test: UAP'17, $19$--$27$\,pp below the ceiling at every budget,
+gains $+15$--$19$\,pp on $9/9$ runs, while the three optimizers that approach
+the ceiling gain at most $3.7$\,pp (sign varying by surrogate) and
+$\le1.8$\,pp once at it. The claims are conditioned, not universal. Nine
+explicit boundaries in \S\ref{sec:limits}.
 
 \medskip
 \noindent\textbf{Contributions.}
@@ -198,8 +177,13 @@ conditioned, not universal. Seven explicit boundaries in \S\ref{sec:limits}.
         that respectively explain budget-coupled failure and the
         optimizer-dependence of clip-down cost;
   \item A complete evidence chain over seven baselines (2017--2025) with a
-        clip-down counterfactual and a pre-registered CIFAR-10
-        ceiling-bound-regime control, including negative results.
+        clip-down counterfactual and a CIFAR-10 control with a measured
+        $2000$-shot ceiling, including negative results;
+  \item On the defence side, no single-budget adversarial-training defence we
+        test (UAP-AT at three levels, PGD-AT) covers the top of the budget
+        axis---at $\eps{=}0.3$ the attack success stays at the undefended
+        level---while a multi-budget bank built from one warm-start run
+        matches a bank built from $B$ per-budget attack runs.
 \end{enumerate}
 
 % ----------------------------------------------------------------------------
@@ -255,8 +239,9 @@ dynamic maximin optimization over model--data pairs; it is the strongest
 modern baseline in our comparison. On the defense side, Akhtar et
 al.~\cite{akhtar2018defense} detect and reconstruct UAP-perturbed inputs,
 and universal adversarial training~\cite{shafahi2019universal} embeds the
-UAP objective into robust training; neither touches the training--deployment
-budget coupling.
+UAP objective into robust training; curriculum and variable-budget training vary the
+perturbation budget during training~\cite{cai2018curriculum,kinfu2022analysis};
+none touches the deployment coupling.
 
 \textbf{Data efficiency and our question.}
 Data efficiency is a recognized axis: singular-vector UAPs operate from 64
@@ -313,7 +298,7 @@ Empirically the invariance in (i) is visible in the CIFAR-10 control
 \S\ref{sec:exp}).
 
 % The `algorithm` package provides no starred (full-width) float, so the
-% pseudocode is written to fit a single 3.3in column of the sigconf layout.
+% pseudocode is written to fit a single 3.3in column of the ICML two-column layout.
 \begin{algorithm}[t]
 \caption{Budget-decoupled deployment (scale-up). One training run covers all
 $B$ budgets; every deployed $\delta^{(j)}$ satisfies
@@ -336,19 +321,25 @@ comparisons respect this alignment.
 \section{Why Budget-Coupled Training Fails: Two Mechanisms}\label{sec:mech}
 \textbf{Mechanism 1 (undersaturation).} With few-shot data and fixed learning
 rate, high-$\eps$ direct training has
-$\sat(\delta;\eps)=\Pr[|\delta_i|\approx\eps]$ collapsing in $\eps$
+$\sat(\delta;\eps):=\Pr_i[|\delta_i|=\eps]$, the fraction of coordinates on
+the $\ell_\infty$ boundary, collapsing in $\eps$
 (ResNet: $0.53\to0.03$); directions are ill-structured. Low-budget training is
 naturally saturated and scaling preserves the profile. Two-factor criterion:
-a positive gap $\Delta = \text{scale-up} - \text{direct}$ \emph{requires}
-\emph{(a)} direct to be undersaturated (an undersaturation gap in $\sat$) \emph{and}
+with the \emph{deficit} $D:=\sat(\delta_w;\eps_w)-\sat(\delta_{\mathrm{pb}};\eps)$
+of the scale-up solution against the per-budget solution, a positive gap
+$\Delta = \text{scale-up} - \text{direct}$ \emph{requires}
+\emph{(a)} $D>0$ (direct is undersaturated) \emph{and}
 \emph{(b)} the FR ceiling not to be binding; when both hold we observe
 $\Delta>0$ in $12/15$ dataset--pair cells, the three exceptions being exactly
 the ceiling-hit models. Evidence: ImageNet (both factors)
-$6/6$ strongly positive; CIFAR-10 (factor (b) absent: all strategies pinned
-to a common $\approx$91\% ceiling) $|\Delta|\le 0.07$\,pp despite a measurable
-undersaturation gap---establishing that the factors are individually
-necessary. Across datasets Pearson $r=0.807$ ($n{=}15$, sign-consistent
-$12/15$).
+$6/6$ strongly positive; CIFAR-10 (measured $2000$-shot ceiling
+$82.0/87.7/88.7$) orders as the criterion predicts: UAP'17, $19$--$27$\,pp
+below the ceiling at every budget, gains $+15.2/+18.0/+19.2$ ($9/9$ runs
+each), while the three within $7$\,pp of it at $\eps{=}0.1$ gain at most
+$3.7$\,pp with surrogate-dependent sign and $\le1.8$\,pp once they reach the
+ceiling at $\eps\ge0.2$. Only one of the four optimizers leaves the ceiling
+here, so this is a consistency check rather than an independent test. Across
+the five architectures Pearson $r=0.807$ ($n{=}15$, sign-consistent $12/15$).
 
 \medskip
 \noindent\textbf{Interventional confirmation.}
@@ -360,26 +351,28 @@ $1$\,pp, vanishing at $k{=}1000$. That gap pools a deployment term with an
 optimizer term, so its collapse is not a property of the primitive; what the
 sweep establishes is where the gap lives, since TSC-scale-up is flat in $k$
 ($83.1/82.9/83.0$) while SGD-direct rises from $48.6$ to $81.8$.
-\input{tables/suppl_ksweep.tex}
 
 \medskip
 \noindent\textbf{The primitive's own effect, one optimizer at a time.}
 The $k$-sweep can remove the optimizer confound only by holding both arms at one
 optimizer, which leaves the paper with two such arms. Table~\ref{tab:diagonal}
 widens that to six: for each optimizer we train once at $\eps_w$ and rescale,
-retrain per budget, and report the difference. Because the optimizer is fixed
+retrain per budget, and report the difference. Throughout, triples $a/b/c$ are at $\eps{=}0.1/0.2/0.3$. Because the optimizer is fixed
 inside a row, $\Delta$ is the deployment step and nothing else. The result is
 neither constant nor small. Across $18$ cells ($6$ optimizers $\times$ $3$
 budgets) $\Delta$ spans $-3.8$ to $+35.0$\,pp, and $16$ of the $18$ lie outside
 the $1.2$\,pp floor ($11$ positive, $5$ negative). At the level of individual
-surrogates the spread is wider still---$-12.8$ to $+46.9$\,pp---and it is not
-run noise: a same-process rerun of the UAP'17 per-budget arm moves by at most
-$0.7$\,pp, and each cell averages $18$ surrogate$\times$seed pairs at a given
-budget.
+surrogates the spread is wider still---$-12.8$ to $+46.9$\,pp---and across
+seeds a row cell (three seed means, each a mean over six surrogates) has sd
+$0.1$--$2.0$\,pp (median $0.5$; the TSC row, whose cells decide ties,
+$0.6$--$0.8$). The $1.2$\,pp floor is a protocol rule (roughly twice the largest
+same-process rerun deviation we measured, $0.7$\,pp), not a confidence
+interval; sub-floor cells are ties, not zeros.
 
 The deficit is necessary; it is not sufficient, and it does not set the size.
-Pooling all six rows over six surrogates and three budgets gives $108$ cells.
-In $106$ of them the rule ``a cell gains more than the floor only if its deficit
+Pooling all six rows over six surrogates and three budgets gives $108$ cells,
+a cell being one optimizer $\times$ surrogate $\times$ budget averaged over the
+three seeds. In $106$ of them the rule ``a cell gains more than the floor only if its deficit
 exceeds $0.05$'' holds; the two exceptions are both TSC-UAP at $\eps{=}0.1$, on
 the ResNet-50 ($+1.9$\,pp against a deficit of $0.045$) and MobileNet-V2
 ($+6.6$ against $0.040$) surrogates; and of the $34$ cells whose deficit is at
@@ -388,7 +381,13 @@ all at $\eps\le0.2$: cells with a deficit above $0.05$ that still lose by more
 than the floor, five of them on the three surrogates that are already saturated
 at that budget, while GDUAP and FFA---saturated at every budget---lose
 $1$--$4$\,pp throughout; so the two directions hold together in $100$ of the
-$108$ cells, the eight exceptions being the two above plus these six. Nor does
+$108$ cells, the eight exceptions being the two above plus these six. At the run
+level---$324$ cells, no seed averaging---the same rule passes in $292$, the $32$
+exceptions being $11$ cells that gain beyond the floor with a deficit of at most
+$0.05$ (four of them UAP'17, whose $\eps{=}0.1$ mean hides seeds that fall on
+either side) and $21$ the other way; the $100/108$ figure is a statement about the
+$3$-seed mean, the unit at which a deployment decision is taken, not a per-run
+guarantee. Nor does
 the deficit order the magnitudes. At
 $\eps{=}0.3$ UAP'17 has a deficit of $0.16$ and the largest gain ($+35.0$\,pp),
 while TSC-UAP's deficit is twice as large ($0.35$) and its gain is $1.2$; the
@@ -423,6 +422,21 @@ saturated throughout (FFA, GDUAP) sit below zero row by row, UAP'17 is above it
 in every cell and climbs with the budget, and the only place the SGD column
 crosses to negative is $\eps{=}0.1$ on the three surrogates that are already
 saturated there.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/diag_heat.pdf}
+\caption{The $108$ cells of Table~\ref{tab:diagonal}, unaggregated. Rows are
+surrogates, columns are the six optimizers at $\eps=0.1,0.2,0.3$, and a cell is
+$\Delta$ in pp: blue means the primitive gains over per-budget retraining of the
+same optimizer, red means it loses. Bold entries exceed the $1.2$\,pp floor;
+the colour scale spans $-14$ to $+50$\,pp and the printed values are exact. The three surrogates below
+the dashed rule are already saturated by per-budget training at $\eps{=}0.1$,
+which is where the SGD column crosses to negative---and the UAP'17 column does
+not, because its per-budget arm stays less saturated than its $\eps_w$ solution
+in all eighteen cells.}
+\label{fig:diagheat}
+\end{figure*}
 
 \medskip
 \noindent\textbf{Why undersaturation arises: a step-size--budget mismatch.}
@@ -469,31 +483,8 @@ exactly in the CIFAR-10 control)---follow from the model in the same form
 as observed, and that the data-size intervention of Table~\ref{tab:ksweep}
 ($k \uparrow \Rightarrow \mu$-mass rises above threshold $\Rightarrow$
 advantage vanishes) manipulates precisely the quantity the model names.
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\linewidth]{figs/diag_heat.pdf}
-\caption{The $108$ cells of Table~\ref{tab:diagonal}, unaggregated. Rows are
-surrogates, columns are the six optimizers at $\eps=0.1,0.2,0.3$, and a cell is
-$\Delta$ in pp: blue means the primitive gains over per-budget retraining of the
-same optimizer, red means it loses. Bold entries exceed the $1.2$\,pp floor;
-colour is clipped at $-14$/$+50$\,pp so that the sub-floor cells stay
-distinguishable, and the printed values are exact. The three surrogates below
-the dashed rule are already saturated by per-budget training at $\eps{=}0.1$,
-which is where the SGD column crosses to negative---and the UAP'17 column does
-not, because its per-budget arm stays less saturated than its $\eps_w$ solution
-in all eighteen cells.}
-\label{fig:diagheat}
-\end{figure*}
-\begin{figure*}[t]
-\centering
-\includegraphics[width=.78\linewidth]{figs/theory_sat.pdf}
-\caption{The minimal model of Proposition~1: saturation fraction versus
-budget for direct projected gradient ascent (simulated, $n{=}20{,}000$
-coordinates, lognormal drifts, $T{=}200$), the noiseless closed form
-$1 - F_\mu(\eps/(\eta T))$, the drift-noise closed form, and the scale-up
-level $\sat_w$ (Proposition~2), which is budget-invariant.}
-\label{fig:theory}
-\end{figure*}
+
+
 \textbf{Mechanism 2 (direction quality governs clipping cost).} Clip-down
 $\delta_{\downarrow} = \Pi_{\|\cdot\|_\infty\le\eps}(\delta_{\eps_{\max}})$ is
 not explained by $\mathrm{clip\text{-}frac}$: at $\eps{=}0.1$ TSC loses
@@ -507,7 +498,18 @@ clipped is still bad.
 % ----------------------------------------------------------------------------
 \section{Experiments}\label{sec:exp}
 \subsection{Setup}
-Table~\ref{tab:protocol} summarizes the protocol. In eval mode the
+Table~\ref{tab:protocol} (Appendix~\ref{app:hyper}) summarizes the protocol.
+The ImageNet results use \emph{ImageNet-mini}, a compact ImageFolder copy of
+ImageNet-1k whose train and val splits both carry the $1{,}000$ synset classes
+($34{,}745$ and $3{,}923$ images). The attacker pool is $200$ images drawn
+uniformly without replacement from train (seed~100; a prefix of the
+$2{,}000$-image pool used by the ceiling arm), and every fooling rate is
+measured on $2{,}000$ images drawn uniformly without replacement from val
+(seed~42); the two splits are disjoint. The pool is not class-balanced
+($\approx0.2$ images per class); because the classes are ImageNet-1k synsets
+and the torchvision weights are ImageNet-1k-pretrained, we read FR as a
+transfer endpoint and make no claim that the evaluation images are disjoint
+from pretraining data. In eval mode the
 evaluation batch size does not affect FR (batch-norm uses running
 statistics); we verified this empirically before the main runs. All result
 tables and figures in this paper are generated programmatically from the
@@ -517,32 +519,20 @@ two-factor criterion was written were pre-registered before those runs were
 launched, in the artifact file \texttt{PREREG\_scaleup\_opt.md}, which fixes
 the falsification conditions (F1--F3) ahead of time and records the outcome
 in a separate, timestamp-separated postscript; the file ships unedited with
-the artifact and is verifiable through the repository history. The
-pre-registered CIFAR-10 control (\S\ref{sec:exp}) is likewise recorded before
-its run in the same artifact, and its predictions are reproduced verbatim
-where cited.
-\begin{table*}[t]
-\centering
-\caption{Experimental protocol.}
-\label{tab:protocol}
-\small
-\begin{tabular}{ll}
-\toprule
-Datasets & ImageNet-mini (train/val), CIFAR-10 (train/test) \\
-Train / eval images & $k{=}200$ / 2{,}000 (disjoint, fixed seeds) \\
-Model matrix (ImageNet) & ResNet-50/101, VGG-16-BN, MobileNet-V2, ViT-B/16 \\
-Model matrix (CIFAR-10) & ResNet-18/34/50/101, VGG-16-BN, \\
- & DenseNet-121, MobileNet-V2, ShuffleNet-V2 \\
-Surrogates (ImageNet) & ResNet-50, ResNet-101, ViT-B/16 \\
-Surrogates (CIFAR-10) & ResNet-50, VGG-16-BN, MobileNet-V2 \\
-Budgets $\eps$ & $0.1 / 0.2 / 0.3$ ($L_\infty$, $[0,1]$ pixels) \\
-Warm-start $\eps_w$ / clip source $\eps_{\max}$ & $0.05$ / $0.3$ \\
-Optimizers & SGD (lr 0.01, 200 steps), TSC, UAP'17, DM-UAP (official) \\
-Seeds & $42, 1342, 2342$ \\
-Metric & FR $=\Pr[f(x+\delta)\neq f(x)]$, black-box mean over targets \\
-\bottomrule
-\end{tabular}
-\end{table*}
+the artifact and is verifiable through the repository history. The outcome:
+F1 (a large-deficit cell that does not gain) did not trigger; F2 (a gain
+above $5$\,pp without a deficit) did not trigger, though FFA's $4.6$\,pp sits
+between the floor and the bar; F3 triggered on the magnitude half (signs
+$12/12$, bands $5/12$). Under the file's own rule the criterion is therefore
+reported as a descriptive sufficient condition, not a predictive one. It was
+also run at two thresholds: the pre-registered bound $\theta=0.02$, at which
+the necessary direction has no exception and the converse fails seven times
+($101/108$), and $\theta=0.05$, fixed after the cells were inspected, which
+gives the $106$ and $100$ quoted here; at $\theta\in\{0.08,0.10\}$ the combined
+count moves to $97$ and $96$. The pass rate is stable in $\theta$; the
+identity of the exceptions is not, and we list them rather than claim a
+threshold-free law.
+
 
 \subsection{Main comparison (ImageNet, 200-shot)}
 Table~\ref{tab:main-imagenet}. Three readings follow. (1) Scale-up-TSC is at the top of
@@ -574,136 +564,28 @@ this table, is our evidence for the primitive's own effect; this table fixes the
 absolute numbers and the cost account.
 \input{tables/main_imagenet.tex}
 
-\subsection{The clip-down counterfactual}
-Table~\ref{tab:clipdown} and Figure~\ref{fig:clipfrac}. With training runs
-strictly aligned (one each), clip-down is systematically inferior to
-scale-up on undersaturated optimizers ($-13.8 \sim -25.7$\,pp for SGD,
-$0\%$ positive) and unresolved on well-structured ones (TSC, aggregate
-$|\Delta|\le1.5$\,pp but ranging from $-5.6$ on ResNet to $+6.1$ on ViT).
-Budget-decoupled deployment is therefore not ``any perturbation can be
-clipped''---scale-up's shape preservation is a necessary ingredient.
-Figure~\ref{fig:clipfrac} makes the mechanism visible: at $77$--$89\%$
-clipped, TSC loses at most $1.7$\,pp while DM-UAP loses up to $16$\,pp; at only
-$15$--$42\%$ clipped, SGD already loses up to $9$\,pp. The damage does not
-track the amount clipped; it tracks the quality of the direction underneath.
-\begin{figure*}[t]
-\centering
-\includegraphics[width=.72\linewidth]{figs/clipfrac_scatter.pdf}
-\caption{Clip-down FR change relative to per-$\epsilon$ retraining
-(positive = worse than retraining), vs.\ clipped coordinate fraction
-(one point per surrogate $\times$ seed $\times$ budget; at the largest budget
-nothing is clipped, so those points sit at $x{=}0$ with $y$ equal to
-run-to-run noise).
-Points at the same $x$-position with wildly different $y$-values (e.g.,
-TSC vs.\ DM-UAP at ${\sim}90\%$) show that truncation amount does not
-determine damage; direction quality does. Scale-up (ours) does not appear:
-it truncates no coordinate at any budget ($\max_i|\delta_i|=\epsilon$ after
-rescaling), so it has no position on the $x$-axis; Figure~\ref{fig:deploy}
-compares it head-to-head with clip-down.}
-\label{fig:clipfrac}
-\end{figure*}
-\input{tables/clipdown_delta.tex}
+\subsection{Cross-dataset control (CIFAR-10 with a measured ceiling)}
+Table~\ref{tab:cifar} repeats the grid on CIFAR-10 (8-model pool, same
+protocol). With the trained pool the FR is not pinned to one value: a
+$2000$-shot ceiling gives $82.0/87.7/88.7$ at $\eps{=}0.1/0.2/0.3$, and the
+per-$\eps$ arm sits $2.9$--$26.7$\,pp below it at $0.1$, while at $\eps\ge0.2$
+three of the four optimizers sit at the ceiling. The gap tracks that distance.
+UAP'17, $19$--$27$\,pp below at all three budgets, gains
+$+15.2/+18.0/+19.2$\,pp and on $9/9$ runs at each. The other three gain at
+most $3.7$\,pp at $\eps{=}0.1$ and change sign across surrogates (Direct
+$+16.0$ on MobileNet-V2, $-3.0$ on ResNet-50; the nine-run means
+$+3.7/+1.0/+1.0$ for direct/TSC/DM-UAP, positive on $4$, $5$ and $5$ of nine
+runs); at $\eps\ge0.2$, within $1.7$\,pp of the ceiling, they gain
+$\le1.8$\,pp (one cell, TSC at $\eps{=}0.2$, is $+1.8$\,pp, above the floor).
+Since only one optimizer leaves the ceiling here, this is the
+ordering the criterion predicts and not an independent test of it.
 
-Figure~\ref{fig:deploy} places the two budget-decoupled deployment strategies
-in one plane, both trained once and evaluated against the same per-$\epsilon$
-retraining reference. On the undersaturated SGD optimizer, clip-down is worse
-than retraining at $\eps{=}0.1$ and $0.2$ ($-6.2$/$-2.8$\,pp, Table~\ref{tab:clipdown})
-and only statistically tied at $\eps{=}0.3$ ($+0.9$\,pp, $t{=}1.6$), whereas
-scale-up is better at every budget (by
-$7.6$/$19.2$/$26.6$\,pp at $\epsilon{=}0.1/0.2/0.3$ on this three-surrogate
-pool; $+1.4/+9.5/+15.1$ over the six-surrogate pool of
-Table~\ref{tab:diagonal}, where the gap is no longer uniform across
-surrogates); on the well-structured
-TSC optimizer the two strategies are statistically indistinguishable from
-retraining. Scale-up is the only deployment strategy that dominates
-retraining, and it does so with the same single training run as clip-down. The
-clip-down arms exist only on this pool, which is why the figure is not extended
-to six surrogates: the comparison, not the pool, is what the figure is for.
-\begin{figure*}[t]
-\centering
-\includegraphics[width=.85\linewidth]{figs/deploy_vs_retrain.pdf}
-\caption{$\Delta$FR of each budget-decoupled deployment strategy relative to
-per-$\epsilon$ retraining (mean $\pm$ sd over $3$ surrogates $\times$ $3$
-seeds; positive = higher fooling rate = better than retraining, matching the
-$\Delta$ convention of Table~\ref{tab:clipdown}). Both strategies use a single
-training run to cover all three budgets, versus three retraining runs for
-the reference. On the undersaturated optimizer (left), scale-up (ours)
-dominates clip-down at every budget and is the only strategy that beats
-retraining; on the well-structured optimizer (right), both match retraining.}
-\label{fig:deploy}
-\end{figure*}
-
-\subsection{Warm-start sensitivity and budget coverage}
-Table~\ref{tab:epsw} varies the warm-start budget $\epsilon_w$. For the SGD
-optimizer, $\epsilon_w\in\{0.02,0.05\}$ agree within $0.8$\,pp, and both beat
-$\epsilon_w{=}0.1$ ($\sat_w{=}0.53$) by $5$--$10$\,pp---the warm-start run then
-inherits exactly the failure Mechanism~1 describes. TSC-UAP is insensitive
-between $\epsilon_w{=}0.05$ and $0.1$ ($\le1.8$\,pp) but loses up to $13$\,pp at
-$\epsilon_w{=}0.02$, where the radius is too small for the texture objective to
-leave a well-formed direction. The practical rule is therefore two-sided: the
-warm-start budget must saturate \emph{and} be large enough to train a
-structured direction---$0.05$ satisfies both for every optimizer we test.
-Table~\ref{tab:bsweep} extends the
-coverage sweep to $B{=}6$ budgets: one scale-up run covers all six at one sixth
-of the training compute of per-budget retraining, which is the linear-in-$B$
-savings account of \S\ref{sec:exp}. The FR gap over per-budget SGD retraining
-($+27$ to $+41$\,pp) is \emph{not} a deployment-only effect: at
-$\eps{=}0.05$ rescaling is the identity and the gap is already $+27.4$\,pp, so
-the plotted difference is dominated by the TSC-versus-SGD optimizer
-difference. We therefore read this table as a cost account, not as evidence
-about the primitive.
-\input{tables/suppl_epsw.tex}
-\input{tables/suppl_bsweep.tex}
-
-\subsection{Zero-optimization directions are not sufficient}
-Any fixed direction is budget-decoupled by construction, so the primitive
-would be trivial if direction quality did not matter. The singular-vector UAP of~\cite{khrulkov2018art} is the
-sharpest version of this objection---from as few as 64 images, with
-\emph{zero} optimization, it extracts the top right singular vector of the
-layer Jacobian and can be scaled exactly to any $\eps$. We implement it
-faithfully (power iteration through forward-mode JVPs with the ImageNet
-normalization inside the Jacobian, sign-aligned averaging over images,
-$k{\in}\{64,200\}$, two depths; all runs converge, residual ${<}10^{-4}$) and
-evaluate it under the identical protocol (Table~\ref{tab:svd}). The objection
-fails decisively: the best SVD configuration reaches only
-$25.6$/$28.1$/$30.7$\% black-box at $\eps{=}0.1/0.2/0.3$, against
-$57.7$/$83.5$/$95.1$\% for scale-up---paired differences of
-$+32$/$+55$/$+65$\,pp ($t{\ge}85$, $n{=}3$ seeds)---and even per-$\eps$
-direct retraining beats it by $20$--$28$\,pp. The mechanism contrast is
-equally stark: the SVD direction has $\sat<10^{-5}$ (a dense direction with
-essentially no coordinates on the $L_\infty$ boundary, versus $0.03$--$0.93$
-boundary occupancy for direct training across our sweeps), so the advantage is
-not explained by boundary saturation either. Budget-decoupled deployment is therefore
-necessary but not sufficient: the optimization-derived direction, not the
-scaling convention, carries the transfer advantage.
-\input{tables/svd_baseline.tex}
-
-\subsection{Cross-dataset control (CIFAR-10, FR-ceiling-bound regime)}
-Table~\ref{tab:cifar}. A pre-registered falsification test: on CIFAR-10 all
-four optimizers, at all three budgets, and under all three deployment
-strategies converge to the same irreducible ceiling
-($\mathrm{FR}\approx 91.1\pm0.1\%$ black-box; the $\approx$9\% remainder is
-never fooled). The paired advantage of scale-up over per-$\eps$ retraining is
-$|\Delta|\le 0.07$\,pp at the aggregate level over all $24$
-method$\times$budget$\times$strategy comparisons ($n{=}9$ runs
-each; individual runs spread by at most $0.3$\,pp)---more than two orders of
-magnitude smaller than on ImageNet. Notably, the regime is not fully
-saturated: direct training still shows a genuine undersaturation signature
-($\sat$ declining $0.56\to0.39$ with $\eps$, while scaled perturbations keep
-$\sat\equiv\sat(\eps_w)=0.62$ constant, empirically confirming the
-shape-preservation property of \S\ref{sec:method}). The advantage is absent
-anyway because the FR ceiling binds. This yields a clean decomposition the
-two-factor criterion requires: \emph{an undersaturation gap alone is not
-sufficient; the ceiling must also be unbinding}---consistent with the three
-ceiling-hit exceptions in the $r{=}0.807$ correlation. The conditionality of
-our claims survives its strongest attempted falsification.
-\input{tables/cifar_control.tex}
 
 \subsection{Cost accounting}
 Table~\ref{tab:cost} reports measured GPU-seconds. Covering all three budgets
 takes $78$\,s once for scale-up, against $231$\,s ($2.9\times$) and $232$\,s
 ($3.0\times$) for per-budget SGD and TSC retraining of the same perturbation
-family, which is the $3.0\times$ quoted in \S\ref{sec:exp}'s opening. The
+family, which is the $3.0\times$ quoted in the Introduction (P3). The
 saving itself is arithmetic in the number of deployed budgets $B$: covering $B$
 budgets takes one run instead of $B$, i.e.\ $(B-1)/B$, and it is independent of
 the method; Table~\ref{tab:bsweep} sweeps $B$ and shows the saving following
@@ -714,7 +596,6 @@ saving. Likewise the
 FR column of Table~\ref{tab:bsweep}: at $\eps{=}0.05$ no rescaling takes place
 ($\eps/\eps_w=1$) yet the gap is already $+27.4$\,pp, so that column measures
 the optimizer, not the primitive.
-\input{tables/cost_accounting.tex}
 
 \subsection{Cross-architecture transfer (ViT)}
 Including ViT-B/16 in the surrogate and target pool, the scale-up advantage
@@ -730,87 +611,52 @@ scale-up still recovers $81$--$94\%$ of the achievable ceiling---e.g.,
 $94.1\%$ ceiling attainment vs.\ $62.0\%$ for direct at $\eps{=}0.3$---while
 ViT$\to$CNN transfers strongly ($0.73$--$0.99$). These gains, too, are
 measured against the default-lr direct baseline and shrink or vanish against
-a tuned lr$=0.05$ baseline (\S\ref{sec:limits}, item 4).
+a tuned lr$=0.05$ baseline (\S\ref{sec:limits}, item 4). The two controls this
+invites (Appendix~\ref{app:missing}) close the asymmetry: a warm-start-then-finetune
+arm ties scale-up ($+0.2/+1.2/-0.0$\,pp), so continuation adds nothing, and
+scale-up at the tuned lr still loses to tuned direct by $4.7/5.1/1.8$\,pp
+($0/18$ positive).
 
-\subsection{Modern evaluation targets (ConvNeXt-T, Swin-T, EfficientNet-B0)}
-The original target pool is 4 CNNs (2015--2019) plus one ViT, so the conclusions could in principle track target vintage
-rather than the primitive. We add three
-2020+ architectures---ConvNeXt-T, Swin-T, and EfficientNet-B0---to the
-evaluation pool and retrain all four headline methods under the identical
-protocol (ResNet-50 surrogate, 3 seeds; Table~\ref{tab:p2}). Both
-pre-registered predictions hold. (i)~The scale-up advantage over per-$\eps$
-retraining is preserved, and grows: on the new-target mean the paired
-advantage is $+7.6/+31.7/+49.9$pp at $\eps{=}0.1/0.2/0.3$
-(all $9/9$ seed--target pairs positive at every budget), because the undersaturation collapse
-of direct training is \emph{more severe} on the newer targets (new-mean
-34--43\% vs.\ 49--59\% on the original pool). (ii)~No modern-architecture
-immunity appears: absolute transferable FR on the new targets spans the same
-range as the original pool, and the TSC-family budget-decoupled deployment
-again reproduces its per-budget retraining counterpart
-($|\Delta|\leq0.9$pp, inside the $1.2$\,pp floor). As a protocol check, the
-retrained old-pool measurements reproduce the ResNet-50 rows of
-Table~\ref{tab:main-imagenet} within $1$pp at every budget.
-\input{tables/p2_targets.tex}
+\subsection{Does the budget axis protect?}
+A defender meets the same axis. UAP adversarial training (15 epochs, bank of
+$K{=}4$ perturbations) at $\eps_{\mathrm{tr}}\in\{0.05,0.1,0.2\}$ on CIFAR-10
+(3 seeds each), evaluated with the per-$\eps$ attacker: UAP-AT at $0.05$ cuts
+the attack success rate (ASR, fooled among clean-correct) at $\eps{=}0.05$ from
+$0.495$ to $0.046$ and at $0.1$ to $0.633$; at $\eps_{\mathrm{tr}}{=}0.1$ it
+gives $0.083/0.557$, and at $0.2$ $0.105/0.479$ (at $0.05/0.1$). At $\eps{=}0.3$
+no UAP-AT reduces ASR (0.89--0.90, the undefended level). Standard PGD-AT at
+$\eps{=}0.03$ ($8/255$) reaches further ($0.020/0.037/0.151/0.627/0.882$ at
+$\eps=0.03$--$0.3$) but also fails at $0.3$. A bank of $16$ perturbations built
+from $K{=}4$ warm-start runs at $\eps_w$, each rescaled to
+$\{0.05,0.1,0.2,0.3\}$, matches or exceeds a bank of $16$ built from four
+per-budget runs at each budget (defended FR at $0.1$: $0.538$ vs $0.695$, 3
+seeds) and leaves FR at the undefended level at $\eps\ge0.2$ like the latter.
+No single-budget defence we test covers the top of the axis; the warm-start
+runs buy the multi-budget bank at $1/B$ of the attack cost. We evaluate it
+with the per-$\eps$ attacker only and claim no robustness; adaptive evaluation
+is the standard~\cite{trame2020adaptive}.
 
 % ----------------------------------------------------------------------------
 \section{Limitations and Scope}\label{sec:limits}
-We state the seven boundaries of these claims, each with the measurement that
-establishes it:
+We state the nine boundaries of these claims, each with the measurement that
+establishes it; the first two frame the protocol and the remaining seven are in
+Appendix~\ref{app:scope}:
 \begin{enumerate}
   \item \textbf{No accuracy advantage over saturated SOTA}: at $\eps{=}0.1$
         DM-UAP leads; our claim is the budget-coverage compute account, not
         single-point accuracy;
   \item \textbf{Advantage conditioned on undersaturation with an unbinding
-        ceiling}: in ceiling-bound regimes (CIFAR-10) the advantage vanishes,
-        and for well-structured optimizers (TSC-type) it falls to the floor
-        ($+1.2$--$1.4$\,pp over all three budgets)---claims must be
-        conditioned;
-  \item \textbf{Surrogate dependence}: the effect is determined by the
-        surrogate family, not the target (vgg/mobilenet surrogates hit the
-        FR ceiling), and it is not uniformly signed across architectures:
-        against DM-UAP the scale-up-TSC margin changes sign per surrogate and
-        spans $-16.2$ to $+9.8$\,pp, reversing at $\eps{=}0.2$ on ViT-B/16
-        ($+9.8$ on ResNet-101, $+8.6$ on ResNet-50, $-2.4$ on ViT-B/16);
-        against
-        TSC-UAP it is $-3.3$ to $-3.7$ on ViT-B/16 at
-        $\eps\le0.2$ while positive on both ResNets; and in the diagonal of
-        Table~\ref{tab:diagonal} the TSC row itself runs from $-3.7$
-        (ViT-B/16) to $+6.6$ (MobileNet-V2) at $\eps{=}0.1$. Aggregates over
-        the surrogate grid therefore understate the spread, and every headline
-        claim in this paper is an aggregate claim;
-  \item \textbf{Loses to free hyperparameter tuning}: on the three-surrogate
-        pool, direct training with lr${=}0.05$ beats scale-up-SGD at
-        \emph{every} budget ($-9.2$, $-5.4$, $-2.4$\,pp at
-        $\eps{=}0.1/0.2/0.3$), because tuned direct training escapes the
-        undersaturated regime on its own. Widening to six surrogates keeps the
-        sign but not the size ($-3.5/-2.5/-0.9$\,pp, the last inside the floor),
-        and the per-surrogate cells are not all negative ($+4.8/+1.0/+0.8$ on
-        VGG-16-BN, MobileNet-V2 and ConvNeXt-T at $\eps{=}0.1$). The primitive
-        pays off in multi-budget deployment, not in beating a tuned
-        single-budget baseline;
-  \item \textbf{Norm scope}: all headline results are $L_\infty$. An
-        $L_2$ spot-check (Table~\ref{tab:l2}) finds direct-$L_2$ and
-        scale-up-$L_2$ at parity at every tested radius ($|\Delta|\le1$\,pp),
-        i.e., the $L_\infty$-specific failure--rescue contrast does not
-        transfer to $L_2$ at these small budgets; norm-general claims
-        therefore require further study.
-  \item \textbf{Cross-job reproducibility}: recomputing the same nominal cell
-        in a different job moves it by up to $1.2$\,pp. The cause is not seed
-        noise (seeds are shared within a job) but surrogate re-instantiation
-        and single-run target noise, so the floor applies across artifacts and
-        not within one. We therefore interpret no difference below $1.2$\,pp,
-        which makes the sub-floor entries of Table~\ref{tab:clipdown} ties; the
-        same-process control of Table~\ref{tab:cifar}, which shares one
-        evaluation pass, is unaffected.
-  \item \textbf{Not budget-agnostic}: across the six optimizers of
-        Table~\ref{tab:diagonal} the primitive's own effect spans $-3.8$ to
-        $+35.0$\,pp, and two rows (FFA, GDUAP) lose by more than the floor. The
-        saving is
-        structural (one run instead of $B$); the accuracy is conditional on the
-        optimizer undersaturating at the deployed budget. We report the
-        condition rather than average over it.
+        ceiling}: where the ceiling binds the gap vanishes---three of the four
+        CIFAR-10 optimizers at $\eps\ge0.2$ (within $1.7$\,pp of the ceiling,
+        gain $\le1.8$\,pp)---and the well-structured optimizers (TSC-type,
+        $+1.2$--$1.4$\,pp over all budgets) sit at the floor; in the CIFAR-10
+        control only one optimizer leaves the ceiling, so it is a pattern
+        check, not a test; the claims must be conditioned;
 \end{enumerate}
-\input{tables/suppl_l2.tex}
+The remaining seven boundaries, each with its measurement, are collected in
+Appendix~\ref{app:scope} (items~3--9 of the same list); they are results and
+scoping statements of the same standing as the two above and are cited where
+used.
 
 % ----------------------------------------------------------------------------
 \section{Conclusion}
@@ -833,180 +679,43 @@ deployment sweep is run.
 % Flush every pending float before the bibliography. With 13 full-width
 % table*/figure* floats queued there are more than the text pages can absorb,
 % so without this the last three tables (10-12) overflow past the reference
-% list, which ACM's format does not allow.
+% list, which the ICML format does not allow.
 \clearpage
-\begin{thebibliography}{99}
 
-\bibitem{moosavi2017universal}
-S.-M.~Moosavi-Dezfooli, A.~Fawzi, O.~Fawzi, and P.~Frossard.
-\newblock Universal adversarial perturbations.
-\newblock In \emph{CVPR}, 2017.
+% ----------------------------------------------------------------------------
+% ICML 2027 requires an Impact Statement and an AI Disclosure Statement as
+% unnumbered sections before the References (they do not count toward the
+% 8-page limit). Both must appear after the main body, before References.
+% ----------------------------------------------------------------------------
+\section*{Impact Statement}
+This paper studies the optimization and deployment of universal adversarial
+perturbations (UAPs) against image classifiers. Like the rest of the UAP
+literature, the work is dual-use, and its practical message is deliberately
+narrow: the protocol we study makes a single training run suffice to cover
+several perturbation budgets, which lowers the cost of constructing
+transferable perturbations. We judge the immediate risk to be bounded: the
+perturbations remain $L_\infty$-bounded, white-box-transfer, and 200-image
+few-shot; they are not query-based, not physically realizable in the settings
+we test, and not evaluated against any deployed defense. We consider the
+standard responsible-disclosure process inapplicable because no specific
+vulnerable system is identified. The potential benefit is on the evaluation
+side---a cheaper way to cover several threat radii, and a more precise account
+of when a single-budget protocol does or does not stand in for per-budget
+training. Code and results are released to support reproducible robustness
+evaluation rather than to enable misuse.
 
-\bibitem{szegedy2014intriguing}
-C.~Szegedy, W.~Zaremba, I.~Sutskever, J.~Bruna, D.~Erhan, I.~Goodfellow, and
-  R.~Fergus.
-\newblock Intriguing properties of neural networks.
-\newblock In \emph{ICLR}, 2014.
+% TODO(authors): replace the wording below with an accurate description of the
+% actual use of AI tools in this work (the ICML 2027 Generative-AI policy
+% requires this statement, and the authors remain fully responsible for content).
+\section*{AI Disclosure Statement}
+The authors used an AI assistant (a large language model) for code
+implementation, \LaTeX{} editing, and language polishing during the
+preparation of this manuscript. All experiments, results, and technical
+claims were verified by the authors, who remain fully responsible for the
+content of the paper.
 
-\bibitem{goodfellow2015fgsm}
-I.~J. Goodfellow, J.~Shlens, and C.~Szegedy.
-\newblock Explaining and harnessing adversarial examples.
-\newblock In \emph{ICLR}, 2015.
-
-\bibitem{carlini2017cw}
-N.~Carlini and D.~Wagner.
-\newblock Towards evaluating the robustness of neural networks.
-\newblock In \emph{IEEE Symposium on Security and Privacy}, 2017.
-
-\bibitem{madry2018pgd}
-A.~Madry, A.~Makelov, L.~Schmidt, D.~Tsipras, and A.~Vladu.
-\newblock Towards deep learning models resistant to adversarial attacks.
-\newblock In \emph{ICLR}, 2018.
-
-\bibitem{papernot2017practical}
-N.~Papernot, P.~McDaniel, I.~Goodfellow, S.~Jha, Z.~B. Celik, and A.~Swami.
-\newblock Practical black-box attacks against machine learning.
-\newblock In \emph{AsiaCCS}, 2017.
-
-\bibitem{liu2017ndss}
-Y.~Liu, X.~Chen, C.~Liu, and D.~Song.
-\newblock Delving into transferable adversarial examples and black-box
-  attacks.
-\newblock In \emph{ICLR}, 2017.
-
-\bibitem{tao2026momentum}
-W.~Tao, S.~Long, X.~Liu, W.~Li, and Q.~Tao.
-\newblock Optimizing the adversarial perturbation with a momentum-based
-  adaptive matrix.
-\newblock \emph{IEEE Transactions on Dependable and Secure Computing},
-  23(3):4405--4418, 2026.
-
-\bibitem{evtimov2018semantic}
-K.~Eykholt, I.~Evtimov, E.~Fernandes, B.~Li, A.~Rahmati, C.~Xiao,
-  A.~Prakash, T.~Kohno, and D.~Song.
-\newblock Robust physical-world attacks on deep learning visual
-  classification.
-\newblock In \emph{CVPR}, pages 1625--1634, 2018.
-
-\bibitem{khrulkov2018art}
-V.~Khrulkov and I.~Oseledets.
-\newblock Art of singular vectors and universal adversarial perturbations.
-\newblock In \emph{CVPR}, pages 8562--8570, 2018.
-
-\bibitem{mopuri2017ffa}
-K.~R. Mopuri, U.~Garg, and R.~V. Babu.
-\newblock Fast feature fool: A data independent approach to universal
-  adversarial perturbations.
-\newblock In \emph{BMVC}, 2017.
-
-\bibitem{mopuri2019generalizable}
-K.~R. Mopuri, A.~Ganeshan, and R.~V. Babu.
-\newblock Generalizable data-free objective for crafting universal
-  adversarial perturbations.
-\newblock \emph{IEEE Transactions on Pattern Analysis and Machine
-  Intelligence}, 41(10):2452--2465, 2019.
-
-\bibitem{poursaeed2018generative}
-O.~Poursaeed, I.~Katsman, B.~Gao, and S.~Belongie.
-\newblock Generative adversarial perturbations.
-\newblock In \emph{CVPR}, pages 4422--4431, 2018.
-
-\bibitem{wang2024fduap}
-D.~Wang, W.~Yao, T.~Jiang, and X.~Chen.
-\newblock Improving transferability of universal adversarial perturbation
-  with feature disruption.
-\newblock \emph{IEEE Transactions on Image Processing}, 33:722--737, 2024.
-
-\bibitem{weng2024metauap}
-J.~Weng, Z.~Luo, D.~Lin, and S.~Li.
-\newblock Learning transferable targeted universal adversarial perturbations
-  by sequential meta-learning.
-\newblock \emph{Computers \& Security}, 137:103584, 2024.
-
-\bibitem{weng2024survey}
-J.~Weng, Z.~Luo, D.~Lin, and S.~Li.
-\newblock Comparative evaluation of recent universal adversarial
-  perturbations in image classification.
-\newblock \emph{Computers \& Security}, 136:103576, 2024.
-
-\bibitem{peng2022sar}
-B.~Peng, B.~Peng, S.~Yong, and L.~Liu.
-\newblock An empirical study of fully black-box and universal adversarial
-  attack for SAR target recognition.
-\newblock \emph{Remote Sensing}, 14(16):4017, 2022.
-
-\bibitem{huang2024texture}
-Y.~Huang, Q.~Guo, F.~Juefei-Xu, M.~Hu, X.~Jia, X.~Cao, G.~Pu, and Y.~Liu.
-\newblock Texture re-scalable universal adversarial perturbation.
-\newblock \emph{IEEE Transactions on Information Forensics and Security},
-  19:8291--8305, 2024.
-
-\bibitem{zhang2025dmuap}
-Y.~Zhang, Y.~Xu, J.~Shi, L.~Y. Zhang, S.~Hu, M.~Li, and Y.~Zhang.
-\newblock Improving generalization of universal adversarial perturbation via
-  dynamic maximin optimization.
-\newblock In \emph{AAAI}, pages 10293--10301, 2025.
-
-\bibitem{akhtar2018defense}
-N.~Akhtar, J.~Liu, and A.~Mian.
-\newblock Defense against universal adversarial perturbations.
-\newblock In \emph{CVPR}, 2018.
-
-\bibitem{shafahi2019universal}
-A.~Shafahi, M.~Najibi, Z.~Xu, J.~Dickerson, L.~S. Davis, and T.~Goldstein.
-\newblock Universal adversarial training.
-\newblock In \emph{AAAI}, volume 34, pages 5636--5643, 2020.
-
-\bibitem{athalye2018obfuscated}
-A.~Athalye, N.~Carlini, and D.~Wagner.
-\newblock Obfuscated gradients give a false sense of security: Circumventing
-  defenses to adversarial examples.
-\newblock In \emph{ICML}, 2018.
-
-\bibitem{croce2021robustbench}
-F.~Croce, M.~Andriushchenko, V.~Sehwag, E.~Debenedetti, N.~Flammarion,
-  M.~Chiang, P.~Mittal, and M.~Hein.
-\newblock RobustBench: A standardized adversarial robustness benchmark.
-\newblock In \emph{NeurIPS Datasets and Benchmarks Track}, 2021.
-
-\bibitem{he2016resnet}
-K.~He, X.~Zhang, S.~Ren, and J.~Sun.
-\newblock Deep residual learning for image recognition.
-\newblock In \emph{CVPR}, 2016.
-
-\bibitem{simonyan2015vgg}
-K.~Simonyan and A.~Zisserman.
-\newblock Very deep convolutional networks for large-scale image recognition.
-\newblock In \emph{ICLR}, 2015.
-
-\bibitem{howard2018mobilenet}
-M.~Sandler, A.~Howard, M.~Zhu, A.~Zhmoginov, and L.-C. Chen.
-\newblock MobileNetV2: Inverted residuals and linear bottlenecks.
-\newblock In \emph{CVPR}, 2018.
-
-\bibitem{dosovitskiy2021vit}
-A.~Dosovitskiy, L.~Beyer, A.~Kolesnikov, et~al.
-\newblock An image is worth 16x16 words: Transformers for image recognition
-  at scale.
-\newblock In \emph{ICLR}, 2021.
-
-\bibitem{krizhevsky2009cifar}
-A.~Krizhevsky.
-\newblock Learning multiple layers of features from tiny images.
-\newblock Technical report, University of Toronto, 2009.
-
-\bibitem{huang2017densenet}
-G.~Huang, Z.~Liu, L.~van~der Maaten, and K.~Q. Weinberger.
-\newblock Densely connected convolutional networks.
-\newblock In \emph{CVPR}, 2017.
-
-\bibitem{ma2018shufflenet}
-N.~Ma, X.~Zhang, H.-T. Zheng, and J.~Sun.
-\newblock ShuffleNet V2: Practical guidelines for efficient CNN
-  architecture design.
-\newblock In \emph{ECCV}, 2018.
-
-\end{thebibliography}
+\bibliography{refs}
+\bibliographystyle{icml2027}
 
 \appendix
 \section{Proofs of Scale-up Properties}\label{app:proof}
@@ -1091,6 +800,29 @@ deliberately favors the baseline.
 \textbf{Seeds.} $42, 1342, 2342$ for UAP optimization and split sampling;
 train and evaluation splits are drawn with disjoint seeds and never overlap.
 
+\begin{table*}[t]
+\centering
+\caption{Experimental protocol.}
+\label{tab:protocol}
+\small
+\begin{tabular}{ll}
+\toprule
+Datasets & ImageNet-mini (train/val), CIFAR-10 (train/test) \\
+Train / eval images & $k{=}200$ / 2{,}000 (disjoint, fixed seeds) \\
+Model matrix (ImageNet) & ResNet-50/101, VGG-16-BN, MobileNet-V2, ViT-B/16 \\
+Model matrix (CIFAR-10) & ResNet-18/34/50/101, VGG-16-BN, \\
+ & DenseNet-121, MobileNet-V2, ShuffleNet-V2 \\
+Surrogates (ImageNet) & ResNet-50, ResNet-101, ViT-B/16 \\
+Surrogates (CIFAR-10) & ResNet-50, VGG-16-BN, MobileNet-V2 \\
+Budgets $\eps$ & $0.1 / 0.2 / 0.3$ ($L_\infty$, $[0,1]$ pixels) \\
+Warm-start $\eps_w$ / clip source $\eps_{\max}$ & $0.05$ / $0.3$ \\
+Optimizers & SGD (lr 0.01, 200 steps), TSC, UAP'17, DM-UAP (official) \\
+Seeds & $42, 1342, 2342$ \\
+Metric & FR $=\Pr[f(x+\delta)\neq f(x)]$, black-box mean over targets \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
 \section{Full Per-Model Results}\label{app:permodel}
 Table~\ref{tab:permodel} lists per-target black-box FR for selected methods
 at the two extreme budgets; the complete grid (9 methods $\times$ 3 budgets
@@ -1098,8 +830,457 @@ $\times$ 5 models $\times$ 9 runs) is in the released JSONs.
 \input{tables/permodel_appendix.tex}
 
 % ----------------------------------------------------------------------------
+\section{Supplementary Tables}\label{app:suppl}
+\input{tables/cifar_control.tex}
+
+Tables~\ref{tab:ksweep}, \ref{tab:epsw}, \ref{tab:bsweep}, \ref{tab:svd},
+\ref{tab:l2} and \ref{tab:p2} collect the supplementary sweeps discussed in
+\S\ref{sec:mech} and \S\ref{sec:exp}: the support-size sweep, warm-start and
+budget-coverage sensitivity, the zero-optimization baseline, the $L_2$
+spot-check, and the modern evaluation targets. All numbers come from the same
+result JSONs as the tables in the main body.
+\input{tables/suppl_ksweep.tex}
+\input{tables/suppl_epsw.tex}
+\input{tables/suppl_bsweep.tex}
+\input{tables/svd_baseline.tex}
+\input{tables/suppl_l2.tex}
+\input{tables/p2_targets.tex}
+
+\section{Supplementary Experiments}\label{app:suppl_exp}
+This appendix collects the ablation studies and controls that complement the main experiments: the clip-down counterfactual, the warm-start and budget-coverage sweeps, the zero-optimization baseline, and the modern evaluation targets.
+
+\subsection{The clip-down counterfactual}
+Table~\ref{tab:clipdown} and Figure~\ref{fig:clipfrac}. With training runs
+strictly aligned (one each), clip-down is systematically inferior to
+scale-up on undersaturated optimizers ($-13.8 \sim -25.7$\,pp for SGD,
+$0\%$ positive) and unresolved on well-structured ones (TSC, aggregate
+$|\Delta|\le1.5$\,pp but ranging from $-5.6$ on ResNet to $+6.1$ on ViT).
+Budget-decoupled deployment is therefore not ``any perturbation can be
+clipped''---scale-up's shape preservation is a necessary ingredient.
+Figure~\ref{fig:clipfrac} makes the mechanism visible: at $77$--$89\%$
+clipped, TSC loses at most $1.7$\,pp while DM-UAP loses up to $16$\,pp; at only
+$15$--$42\%$ clipped, SGD already loses up to $9$\,pp. The damage does not
+track the amount clipped; it tracks the quality of the direction underneath.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.72\linewidth]{figs/clipfrac_scatter.pdf}
+\caption{$\Delta$FR of clip-down relative to per-$\epsilon$ retraining
+(negative = worse, the $\Delta$ convention of Table~\ref{tab:clipdown}), vs.\ clipped coordinate fraction
+(one point per surrogate $\times$ seed $\times$ budget; at the largest budget
+nothing is clipped, so those points sit at $x{=}0$ with $y$ equal to
+run-to-run noise).
+Points at the same $x$-position with wildly different $y$-values (e.g.,
+TSC vs.\ DM-UAP at ${\sim}90\%$) show that truncation amount does not
+determine damage; direction quality does. Scale-up (ours) does not appear:
+it truncates no coordinate at any budget ($\max_i|\delta_i|=\epsilon$ after
+rescaling), so it has no position on the $x$-axis; Figure~\ref{fig:deploy}
+compares it head-to-head with clip-down.}
+\label{fig:clipfrac}
+\end{figure*}
+\input{tables/clipdown_delta.tex}
+
+Figure~\ref{fig:deploy} places the two budget-decoupled deployment strategies
+in one plane, both trained once and evaluated against the same per-$\epsilon$
+retraining reference. On the undersaturated SGD optimizer, clip-down is worse
+than retraining at $\eps{=}0.1$ and $0.2$ ($-6.2$/$-2.8$\,pp, Table~\ref{tab:clipdown})
+and only statistically tied at $\eps{=}0.3$ ($+0.9$\,pp, $t{=}1.6$), whereas
+scale-up is better at every budget (by
+$7.6$/$19.2$/$26.6$\,pp at $\epsilon{=}0.1/0.2/0.3$ on this three-surrogate
+pool; $+1.4/+9.5/+15.1$ over the six-surrogate pool of
+Table~\ref{tab:diagonal}, where the gap is no longer uniform across
+surrogates); on the well-structured
+TSC optimizer the two strategies are statistically indistinguishable from
+retraining. Scale-up is the only deployment strategy that dominates
+retraining, and it does so with the same single training run as clip-down. The
+clip-down arms exist only on this pool, which is why the figure is not extended
+to six surrogates: the comparison, not the pool, is what the figure is for.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.85\linewidth]{figs/deploy_vs_retrain.pdf}
+\caption{$\Delta$FR of each budget-decoupled deployment strategy relative to
+per-$\epsilon$ retraining (mean $\pm$ sd over $3$ surrogates $\times$ $3$
+seeds; positive = higher fooling rate = better than retraining, matching the
+$\Delta$ convention of Table~\ref{tab:clipdown}). Both strategies use a single
+training run to cover all three budgets, versus three retraining runs for
+the reference. On the undersaturated optimizer (left), scale-up (ours)
+dominates clip-down at every budget and is the only strategy that beats
+retraining; on the well-structured optimizer (right), both match retraining.}
+\label{fig:deploy}
+\end{figure*}
+
+
+\subsection{Warm-start sensitivity and budget coverage}
+Table~\ref{tab:epsw} varies the warm-start budget $\epsilon_w$. For the SGD
+optimizer, $\epsilon_w\in\{0.02,0.05\}$ agree within $0.8$\,pp, and both beat
+$\epsilon_w{=}0.1$ ($\sat_w{=}0.53$) by $5$--$10$\,pp---the warm-start run then
+inherits exactly the failure Mechanism~1 describes. TSC-UAP is insensitive
+between $\epsilon_w{=}0.05$ and $0.1$ ($\le1.8$\,pp) but loses up to $13$\,pp at
+$\epsilon_w{=}0.02$, where the radius is too small for the texture objective to
+leave a well-formed direction. The practical rule is therefore two-sided: the
+warm-start budget must saturate \emph{and} be large enough to train a
+structured direction---$0.05$ satisfies both for every optimizer we test.
+Table~\ref{tab:bsweep} extends the
+coverage sweep to $B{=}6$ budgets: one scale-up run covers all six at one sixth
+of the training compute of per-budget retraining, which is the linear-in-$B$
+savings account of \S\ref{sec:exp}. The FR gap over per-budget SGD retraining
+($+27$ to $+41$\,pp) is \emph{not} a deployment-only effect: at
+$\eps{=}0.05$ rescaling is the identity and the gap is already $+27.4$\,pp, so
+the plotted difference is dominated by the TSC-versus-SGD optimizer
+difference. We therefore read this table as a cost account, not as evidence
+about the primitive.
+
+
+\subsection{Zero-optimization directions are not sufficient}
+Any fixed direction is budget-decoupled by construction, so the primitive
+would be trivial if direction quality did not matter. The singular-vector UAP of~\cite{khrulkov2018art} is the
+sharpest version of this objection---from as few as 64 images, with
+\emph{zero} optimization, it extracts the top right singular vector of the
+layer Jacobian and can be scaled exactly to any $\eps$. We implement it
+faithfully (power iteration through forward-mode JVPs with the ImageNet
+normalization inside the Jacobian, sign-aligned averaging over images,
+$k{\in}\{64,200\}$, two depths; all runs converge, residual ${<}10^{-4}$) and
+evaluate it under the identical protocol (Table~\ref{tab:svd}). The objection
+fails decisively: the best SVD configuration reaches only
+$25.6$/$28.1$/$30.7$\% black-box at $\eps{=}0.1/0.2/0.3$, against
+$57.7$/$83.5$/$95.1$\% for scale-up---paired differences of
+$+32$/$+55$/$+65$\,pp ($t{\ge}85$, $n{=}3$ seeds)---and even per-$\eps$
+direct retraining beats it by $20$--$28$\,pp. The mechanism contrast is
+equally stark: the SVD direction has $\sat<10^{-5}$ (a dense direction with
+essentially no coordinates on the $L_\infty$ boundary, versus $0.03$--$0.93$
+boundary occupancy for direct training across our sweeps), so the advantage is
+not explained by boundary saturation either. Budget-decoupled deployment is therefore
+necessary but not sufficient: the optimization-derived direction, not the
+scaling convention, carries the transfer advantage.
+
+
+\subsection{Modern evaluation targets (ConvNeXt-T, Swin-T, EfficientNet-B0)}
+The original target pool is 4 CNNs (2015--2019) plus one ViT, so the conclusions could in principle track target vintage
+rather than the primitive. We add three
+2020+ architectures---ConvNeXt-T, Swin-T, and EfficientNet-B0---to the
+evaluation pool and retrain all four headline methods under the identical
+protocol (ResNet-50 surrogate, 3 seeds; Table~\ref{tab:p2}). Both
+pre-registered predictions hold. (i)~The scale-up advantage over per-$\eps$
+retraining is preserved, and grows: on the new-target mean the paired
+advantage is $+7.6/+31.7/+49.9$pp at $\eps{=}0.1/0.2/0.3$
+(all $9/9$ seed--target pairs positive at every budget), because the undersaturation collapse
+of direct training is \emph{more severe} on the newer targets (new-mean
+34--43\% vs.\ 49--59\% on the original pool). (ii)~No modern-architecture
+immunity appears: absolute transferable FR on the new targets spans the same
+range as the original pool, and the TSC-family budget-decoupled deployment
+again reproduces its per-budget retraining counterpart
+($|\Delta|\leq0.9$pp, inside the $1.2$\,pp floor). As a protocol check, the
+retrained old-pool measurements reproduce the ResNet-50 rows of
+Table~\ref{tab:main-imagenet} within $1$pp at every budget.
+
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.78\linewidth]{figs/theory_sat.pdf}
+\caption{The minimal model of Proposition~1: saturation fraction versus
+budget for direct projected gradient ascent (simulated, $n{=}20{,}000$
+coordinates, lognormal drifts, $T{=}200$), the noiseless closed form
+$1 - F_\mu(\eps/(\eta T))$, the drift-noise closed form, and the scale-up
+level $\sat_w$ (Proposition~2), which is budget-invariant.}
+\label{fig:theory}
+\end{figure*}
+\input{tables/cost_accounting.tex}
+
+\input{tables/walk_numbers.tex}
+\section{The walk behind $\sat$: trajectories, horizon and screens}\label{app:walk}
+This appendix records what the optimizer actually does to the coordinates that
+define $\sat$, on the same 200-shot protocol as the main body. All numbers
+below come from the shipped JSONs (\texttt{walk2}, \texttt{tsweep},
+\texttt{tsc\_tsweep}, \texttt{cross\_budget}, \texttt{screen50}) through the
+analysis scripts \texttt{analyze\_walk2.py}, \texttt{analyze\_tsweep.py},
+\texttt{analyze\_tsc\_tsweep.py}, \texttt{analyze\_cross\_budget.py} and
+\texttt{analyze\_screen50.py}.
+
+\paragraph{Definition and two facts.}
+Let $u$ be the (unconstrained) Adam accumulator and $\delta=C_\eps(u)$ its
+clipped value. (i)~The clip has zero derivative outside the box, so $g_i=0$
+whenever $|u_i|\ge\eps$: the boundary is \emph{absorbing}, and $\sat(\eps)$ is
+the fraction of coordinates whose first crossing $\tau_\eps$ happens by step
+$T$---a finite-horizon first-passage statistic, not a stationary density. The
+post-crossing drift is an overshoot of order $\eta/(1-\beta_1)\approx10\eta$:
+the measured median $|u_T|-\eps$ is $\WovLo$--$\WovHi$ at $\eta{=}0.01$ and
+$\WovLoHi$--$\WovHiHi$ at $\eta{=}0.05$. (ii)~For a constant-modulus gradient
+$g_t=c\,s_t$, Adam telescopes: with bias-corrected moments,
+$(u_T-u_0)/\eta = c^{-1}\sum_{t\le T} g_t + R_T$ and
+$|R_T|\le\sum_\tau|W_{\tau,T}-1|=18$ at $\beta_1{=}0.9$, $T{=}200$; the measured
+RMS remainder is $0.035$ at $\eta{=}0.01$ and $0.175$ at $\eta{=}0.05$. The
+identity holds only while $|g|$ is nearly constant: a single large batch after
+a quiet period yields a $3.16\eta$ step.
+
+\paragraph{Full-grid trajectory statistics.}
+We instrumented the \texttt{direct} arm on the full grid ($6$ surrogates
+$\times$ $3$ seeds $\times$ $\eta\in\{0.01,0.05\}$ $\times$
+$\eps\in\{0.1,0.2,0.3\}$, $108$ cells, $T{=}200$).
+(a)~\emph{No steady state}: $\sat(200)-\sat(100)$ has median $+\WsatGrowthMed$, and $\WnRise$
+of the $\WnCells$ cells still gain $>0.01$; the survivors keep creeping (the median
+displacement between consecutive 20-step snapshots falls from $\WsnapA$ to
+$\WsnapB$).
+(b)~\emph{The step decays}: the survivor's $|\hat m_T|/\sqrt{\hat v_T}$ is
+$\WratioMed\pm\WratioSd$ over the $108$ cells (range $\WratioLo$--$\WratioHi$), and the median
+ratio over still-active coordinates falls from $1.0$ at step~1 to $\WactTwentyA$
+($\eta{=}0.01$) and $\WactTwentyB$ ($\eta{=}0.05$) at step~20, and to $\WactEndA/\WactEndB$ at
+step~200---the walk decelerates by an order of magnitude inside the horizon.
+(c)~\emph{The sign process is $\eta$-independent}: sign flips per active step
+are $\WFlipHitLo\pm\WFlipHitLoSd$ versus $\WFlipHitHi\pm\WFlipHitHiSd$ for hitting coordinates and
+$\WFlipSurvLo\pm\WFlipSurvLoSd$ versus $\WFlipSurvHi\pm\WFlipSurvHiSd$ for survivors at $\eta{=}0.01$ versus
+$0.05$. The $\eta$-dependence of $\sat$ is therefore kinematic: at
+$\eta{=}0.05$ the first 3--4 steps cross $\eps{=}0.1$ (median $\tau=\WtauA$--$\WtauB$)
+before the signs randomize, while at $\eta{=}0.01$ the same distance takes tens
+to hundreds of steps.
+(d)~\emph{No interior parking}: survivors' $|u_T|$ spans $\WsurvULo$--$\WsurvUHi$ with an
+outward fraction of $\WoutLo$--$\WoutHi$, and the dead-coordinate fraction ($|u_T|=0$
+and no sign flips) is exactly $0$.
+
+\paragraph{The horizon matters: a $T$-sweep.}
+Retraining the per-budget arms at $T\in\{200,400,800\}$ (same runner, only
+\texttt{--steps} changed; $2$ surrogates $\times$ $3$ seeds; the
+\texttt{reuse\_lws} stream is nested across $T$, the \texttt{direct} stream is
+not, so only the endpoint comparison is paired) moves both
+factors: $\sat_{pb}$ rises in $\WtsUp/\WtsN$ cells (e.g.\ ResNet-50, $\eps{=}0.2$:
+$\WtsSatA\to\WtsSatB\to\WtsSatC$), the deficit falls in $\WtsDown/\WtsN$, and the FR gap
+$\Delta$ shrinks in $\WtsDfrDown/\WtsN$ under the signed test
+$\Delta(800)<\Delta(200)$ (ResNet-50: $\WtsResEtwoDfrA\to\WtsResEtwoDfrB\to\WtsResEtwoDfrC$pp at $\eps{=}0.2$ and
+$\WtsResEthreeDfrA\to\WtsResEthreeDfrB\to\WtsResEthreeDfrC$pp at $\eps{=}0.3$; ConvNeXt: $\WtsConvEthreeDfrA\to\WtsConvEthreeDfrB\to\WtsConvEthreeDfrC$pp at
+$\eps{=}0.3$; the exception is ConvNeXt at $\eps{=}0.1$, where scale-up is
+already below direct and the gap moves $\WtsConvEoneDfrA\to\WtsConvEoneDfrB\to\WtsConvEoneDfrC$pp).
+It does not close: at $T{=}800$ the ResNet-50 gaps are still
+$+\WtsResEtwoDfrC$ and $+\WtsResEthreeDfrC$\,pp at $\eps{=}0.2$ and $0.3$
+(deficits $\WtsResEtwoDefC$ and $\WtsResEthreeDefC$). The sweep therefore says
+that $T{=}200$ is part of the protocol rather than a converged state, and
+bounds the size of the effect; it does not exhibit a horizon at which the gap
+vanishes, and we do not claim one.
+
+\paragraph{The ceiling, interventional: TSC also has a horizon.}
+The same $T$-sweep on the TSC-UAP per-budget arm (its own optimizer,
+$\alpha{=}4$) tells the other half. Its saturation rises sharply with $T$
+(ConvNeXt, $\eps{=}0.3$: $\WtscConvSatA\to\WtscConvSatB$; ResNet-50: $\WtscResSatA\to\WtscResSatB$;
+$\eps{=}0.2$: $+\WtscEtwoDeltaA/+\WtscEtwoDeltaB$) while its black-box FR moves by at most $\WtscMaxDfr$pp
+(ResNet-50, $\eps{=}0.2$: $\WtscResEtwoFrA\to\WtscResEtwoFrB$; ConvNeXt, $\eps{=}0.2$:
+$\WtscConvEtwoFrA\to\WtscConvEtwoFrB$; every change is inside the $1.2$\,pp floor, so we
+read it as a non-detection rather than an invariance, consistently with TSC sitting at its own ceiling). The \texttt{direct}
+arm's FR does follow its saturation ($+\WdirEtwoDfr$ and $+\WdirEthreeDfr$pp at $\eps{=}0.2,0.3$).
+Read together, the two sweeps show that saturation converts to FR only where
+headroom remains---factor~(b) of the criterion, now by intervention rather
+than correlation.
+
+\paragraph{Budget-unknown: the cross-budget matrix.}
+Training once at $a\in\{0.05,0.1,0.2,0.3\}$ and rescaling to
+$b\in\{0.1,0.2,0.3\}$ (the $a{=}0.05$ row reproduces the archived
+\texttt{reuse\_lws} FR within $\WcrossSanity$pp) gives the black-box FR (\%; 3-seed
+mean on two surrogates):
+\begin{center}\small
+\input{tables/walk_crossbudget}
+\end{center}
+Cells with $b<a$ are down-scaling and lie outside the primitive's definition
+($\eps\ge\eps_w$); they are shown to fill the interval and are not claims about
+scale-up. On ResNet-50 the low end is the minimax choice: $a{=}0.05$ maximises
+both the worst and the mean $b$ ($\WcbResMinOne/\WcbResMeanOne$), while
+ConvNeXt-T prefers $a{=}0.10$ by $\WcbConvGain$pp
+($\WcbConvMinTwo/\WcbConvMeanTwo$), a margin at the floor; training at the top
+budget is the worst in both models ($\WcbResMinFour$/$\WcbConvMinFour$). With
+two surrogates and three seeds, and with the two models disagreeing at the
+floor, we read this as an observation---the warm-start budget is where a
+deployment sweep should be anchored---and not as a recommendation.
+
+\paragraph{A $T{=}50$ screen: a monotonicity check, not a probe.}
+On $5$ optimizers $\times$ $2$ surrogates $\times$ $3$ budgets, the saturation
+after $50$ steps is the same run truncated (same seeds, optimizer and
+surrogate as the archived $T{=}200$ runs), and it rank-correlates with its
+$T{=}200$ value at $\rho_S{=}\WscrRho$ ($\WscrCell$ cells); the per-optimizer
+values rest on six points each, and UAP'17 and SSA pin to the floor and the
+ceiling at both horizons and carry no rank. The correlation is therefore a
+monotonicity property of the first-passage statistic, not an out-of-sample
+prediction. The calibration is biased ($\sat_{200}\approx\WscrSlope\,\sat_{50}+\WscrInt$,
+MAE $\WscrMae$, above the $0.05$ deficit threshold), so the screen orders
+optimizers and budgets but cannot replace the threshold test. This is
+consistent with the failed zero-step probes of the limitations: the only
+quantity that predicts $\sat$ at $T{=}200$ is an earlier time of the same
+trajectory.
+
+\paragraph{The criterion as a contingency table.}
+The counts quoted in Section~\ref{sec:exp} are the margins of one
+$2\times2$ table, $\Delta>1.2$\,pp against the deficit, at the two aggregation
+levels and both thresholds:
+\begin{center}\small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{$108$ cells (3-seed mean)} & \multicolumn{2}{c}{$324$ runs}\\
+ & $\Delta>1.2$ & $\Delta\le1.2$ & $\Delta>1.2$ & $\Delta\le1.2$\\
+\midrule
+deficit $>0.05$ & 54 & 15 & 154 & 51\\
+deficit $\le0.05$ & 2 & 37 & 11 & 108\\
+\midrule
+deficit $>0.02$ & 56 & 18 & 164 & 56\\
+deficit $\le0.02$ & 0 & 34 & 1 & 103\\
+\bottomrule
+\end{tabular}}
+\end{center}
+At $\theta{=}0.02$ the gain-without-deficit cell is empty at the seed-mean
+level and holds one run; at $\theta{=}0.05$ it holds the two named TSC cells
+and, at the run level, $11$ runs, four of them UAP'17. The opposite error
+(deficit above threshold, loss beyond the floor) is the smaller one at both
+levels: $6$ cells and $21$ runs at $\theta{=}0.05$.
+
+\paragraph{Budget-path dependence (remark).}
+$\sat(\theta)$ is read from the arm trained at $\theta$; it is not a function
+of $\theta$ alone. Reading $\sat(0.1)$ off a run trained at $\eps{=}0.3$
+over-counts by $+\WvggPath$ on VGG-16-BN and under-counts by $\WvitPath$ on ViT-B/16 at
+$\eta{=}0.01$; the effect vanishes at $\eta{=}0.05$ ($|\Delta|\le\WpathMax$), and a
+straight-through-gradient variant closes only $\WsteFrac$ of the VGG gap at
+$\eps{=}0.1$. Two coupled channels account for it---coordinates that hit the
+wall stop contributing gradient, and un-frozen coordinates carry a larger
+$|\delta|$ into the shared forward pass. We therefore quote every $\sat$ from a
+run trained at the budget it refers to.
+
+
+\section{Two missing arms: continuation and tuned scale-up}\label{app:missing}
+Two controls that a reviewer would ask for, and that we had not run, are a
+\emph{warm-start-then-finetune} arm---start from the rescaled solution and
+continue projected Adam at the deployed budget for the same $T{=}200$ steps as
+the per-budget baseline (the natural deployment protocol)---and a \emph{scale-up
+at the tuned step size}, whose $\eps_w$ solution is trained with lr $0.05$, the
+lr at which direct training escapes undersaturation. Both use the same six
+surrogates $\times$ three seeds; the \texttt{direct} and \texttt{direct\_lr0.05}
+controls are retrained in the same run, and the per-$\eps$ arms are sampled with
+the same $T{=}200$ and $2000$-image evaluation.
+
+\begin{table}[t]
+\centering\small
+\caption{The two missing arms (6 surrogates $\times$ 3 seeds; black-box FR,
+\%, and paired differences in pp, mean $\pm$ sd over the 18 runs). The
+$\eps_w$ solutions of the two scale-up rows are trained at lr $0.01$ and
+$0.05$ respectively; the finetune row continues the lr-$0.01$ scale-up
+solution at the target budget.}
+\label{tab:missing}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+ & $\eps{=}0.1$ & $0.2$ & $0.3$ \\
+\midrule
+\multicolumn{4}{l}{\emph{mean FR (\%)}} \\
+direct & 60.9 & 77.7 & 82.3 \\
+direct, lr $0.05$ & 64.8 & 90.1 & 97.7 \\
+scale-up & 61.8 & 87.5 & 97.0 \\
+scale-up, lr $0.05$ & 60.0 & 85.0 & 96.0 \\
+scale-up $+$ finetune & 62.0 & 88.8 & 97.0 \\
+\midrule
+\multicolumn{4}{l}{\emph{paired $\Delta$ (pp), mean $\pm$ sd}} \\
+finetune $-$ scale-up & $+0.2\pm3.4$ & $+1.2\pm2.6$ & $-0.0\pm1.1$ \\
+finetune $-$ direct & $+1.1\pm5.1$ & $+11.1\pm14.2$ & $+14.7\pm15.5$ \\
+scale-up $-$ direct & $+0.9\pm7.4$ & $+9.8\pm12.1$ & $+14.7\pm14.6$ \\
+scale-up$_{.05}$ $-$ direct$_{.05}$ & $-4.7\pm3.3$ & $-5.1\pm3.0$ & $-1.8\pm1.5$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Continuation buys nothing.} After rescaling, $200$ further
+projected-Adam steps at the deployed budget leave the fooling rate where it
+was: finetune $-$ scale-up $=+0.2/+1.2/-0.0$\,pp ($t=0.3/2.0/-0.2$). The
+$\eps{=}0.2$ cell is the only one above $1$\,pp and it is heterogeneous by
+surrogate (ResNet-50 $+5.1$, ResNet-101 $+3.7$, MobileNet-V2 $-2.3$, ConvNeXt-T
+$-0.3$, ViT-B/16 $-0.2$). The gain over direct is carried by the
+initialisation---the rescaled solution is already saturated, $\sat=0.92$ at
+every budget---and not by steps at the target budget: finetune $-$ direct
+$=+1.1/+11.1/+14.7$ equals scale-up $-$ direct $=+0.9/+9.8/+14.7$ within noise.
+
+\paragraph{Tuning both arms does not rescue scale-up.} Giving scale-up the
+tuned step size leaves it \emph{below} tuned direct by $4.7/5.1/1.8$\,pp
+($t=-6.1/-7.2/-5.0$; $0$ of $18$ runs positive at every budget), and slightly
+below \emph{untuned} scale-up ($-1.8/-2.5/-1.1$\,pp). The tuned per-budget arm
+is nearly saturated ($\sat=0.989/0.942/0.874$ against $0.735/0.394/0.214$ for
+direct), which is factor~(a) of the criterion; even the best arm here,
+finetune, is below tuned direct by $2.7/1.4/0.8$\,pp. Limitation~4 is therefore
+not an artefact of one-sided tuning, and we restate it with these arms
+(Appendix~\ref{app:scope}, item~4).
+
+\paragraph{RNG-policy sensitivity.} The same run re-implements the diagonal's
+\texttt{reuse\_lws}, \texttt{direct} and \texttt{direct\_lr0.05} under a
+different RNG policy (per-arm reseeding, needed because only two per-$\eps$ arms
+are trained). Against the archive, at the $3$-seed-mean cell level the
+deviations have sd $1.2/1.5/1.0$\,pp, median $|\Delta|=0.17/0.70/0.34$\,pp, and
+$3/5/2$ of $18$ cells move by more than $1.2$\,pp (max $4.1$), while the row
+means move by less than $0.5$\,pp (scale-up $-$ direct $+0.9/+9.8/+14.7$ here
+against $+1.4/+9.5/+15.1$ archived). The $1.2$\,pp floor is thus a same-process
+rule: aggregate claims are stable to the RNG policy, cell-level differences of
+one to two pp are not, in line with the seed-level sd of \S\ref{sec:exp}.
+
+\section{Scope: Limitations~3--9}\label{app:scope}
+The seven statements below continue the list of Section~\ref{sec:limits}; the
+numbering is maintained so that cross-references from the text remain valid.
+\begin{enumerate}
+\setcounter{enumi}{2}
+  \item \textbf{Surrogate dependence}: the effect is determined by the
+        surrogate family, not the target (vgg/mobilenet surrogates hit the
+        FR ceiling), and it is not uniformly signed across architectures:
+        against DM-UAP the scale-up-TSC margin changes sign per surrogate and
+        spans $-16.2$ to $+9.8$\,pp, reversing at $\eps{=}0.2$ on ViT-B/16
+        ($+9.8$ on ResNet-101, $+8.6$ on ResNet-50, $-2.4$ on ViT-B/16);
+        against
+        TSC-UAP it is $-3.3$ to $-3.7$ on ViT-B/16 at
+        $\eps\le0.2$ while positive on both ResNets; and in the diagonal of
+        Table~\ref{tab:diagonal} the TSC row itself runs from $-3.7$
+        (ViT-B/16) to $+6.6$ (MobileNet-V2) at $\eps{=}0.1$. Aggregates over
+        the surrogate grid therefore understate the spread, and every headline
+        claim in this paper is an aggregate claim;
+  \item \textbf{Loses to free hyperparameter tuning}: on the three-surrogate
+        pool, direct training with lr${=}0.05$ beats scale-up-SGD at
+        \emph{every} budget ($-9.2$, $-5.4$, $-2.4$\,pp at
+        $\eps{=}0.1/0.2/0.3$), because tuned direct training escapes the
+        undersaturated regime on its own. Widening to six surrogates keeps the
+        sign but not the size ($-3.5/-2.5/-0.9$\,pp, the last inside the floor),
+        and the per-surrogate cells are not all negative ($+4.8/+1.0/+0.8$ on
+        VGG-16-BN, MobileNet-V2 and ConvNeXt-T at $\eps{=}0.1$). The primitive
+        pays off in multi-budget deployment, not in beating a tuned
+        single-budget baseline. The missing arm closes the tuning asymmetry: at
+        lr $0.05$ scale-up also loses to tuned direct at every budget
+        ($-4.7/-5.1/-1.8$\,pp, $0/18$ positive), and a warm-start-then-finetune
+        arm ties scale-up ($+0.2/+1.2/-0.0$\,pp; Appendix~\ref{app:missing});
+  \item \textbf{Norm scope}: all headline results are $L_\infty$. An
+        $L_2$ spot-check (Table~\ref{tab:l2}) finds direct-$L_2$ and
+        scale-up-$L_2$ at parity at every tested radius ($|\Delta|\le1$\,pp),
+        i.e., the $L_\infty$-specific failure--rescue contrast does not
+        transfer to $L_2$ at these small budgets; norm-general claims
+        therefore require further study.
+  \item \textbf{Cross-job reproducibility}: recomputing the same nominal cell
+        in a different job moves it by up to $1.2$\,pp. The cause is not seed
+        noise (seeds are shared within a job) but surrogate re-instantiation
+        and single-run target noise, so the floor applies across artifacts and
+        not within one. We therefore interpret no difference below $1.2$\,pp,
+        which makes the sub-floor entries of Table~\ref{tab:clipdown} ties; the
+        same-process control of Table~\ref{tab:cifar}, which shares one
+        evaluation pass, is unaffected. A replication under a different RNG
+        policy moves $3$--$5$ of $18$ cell means by more than $1.2$\,pp (max
+        $4.1$) while the row aggregates move by under $0.5$\,pp
+        (Appendix~\ref{app:missing}): the floor is a same-process rule, not a
+        cross-protocol bound.
+  \item \textbf{Not budget-agnostic}: across the six optimizers of
+        Table~\ref{tab:diagonal} the primitive's own effect spans $-3.8$ to
+        $+35.0$\,pp, and two rows (FFA, GDUAP) lose by more than the floor. The
+        saving is
+        structural (one run instead of $B$); the accuracy is conditional on the
+        optimizer undersaturating at the deployed budget. We report the
+        condition rather than average over it.
+  \item \textbf{No cheap a-priori probe}: the criterion needs the per-budget
+        arm's $\sat_{\mathrm{pb}}$. Two zero-cost probes for it fail---a
+        closed-form gradient-drift formula ($\rho=0.17$) and an Adam-aware
+        sign-consistency probe ($\rho=0.49$, below our $0.70$ bar). A
+        per-budget rollout stopped at half its steps does rank the deficit
+        ($\rho=0.99$ at $T{=}100$ of $200$), so the criterion is diagnosable
+        at half cost but not predictable a priori;
+  \item \textbf{Out-of-sample optimizers}: a seventh optimizer (PD-UA, SGD
+        with momentum) gains up to $+34.6$\,pp while its deficit is $0.004$;
+        its per-$\eps$ arm never reaches the boundary ($\sat\approx0$), a
+        failure mode the $\sat$ statistic does not capture. The criterion
+        speaks about optimizers whose per-budget arm reaches the boundary.
+\end{enumerate}
+
 \section{Open Science}\label{app:openscience}
-We fully support the Open Science policy of ACM CCS 2027.
+We support the open-science and reproducibility guidelines of ICML 2027.
 \textbf{Artifacts.} The complete artifact is prepared and available for review.
 It enumerates every artifact needed to evaluate the paper's core contributions:
 (i) every training and evaluation
@@ -1110,11 +1291,12 @@ controls; (ii) the vendored official implementation of the DM-UAP baseline
 (mechanical adaptations only, algorithm unchanged) together with our
 re-implementations of the remaining 2017--2025 baselines; (iii) all raw
 result JSONs backing every table and figure of this paper; and (iv) the
-table/figure generators (\texttt{make\_tables.py}, \texttt{make\_figures.py})
-that reproduce every number in this paper directly from those JSONs, with no
-hand transcription. Pre-registered predictions for the CIFAR-10 control were
-recorded before the run was launched and are reproduced in \S\ref{sec:exp}
-verbatim; the pre-registration of the four optimizer rows added after the
+table/figure generators (\texttt{make\_tables.py}, \texttt{make\_figures.py},
+and for Appendix~\ref{app:walk} \texttt{theory/make\_walk\_tables.py}) that
+reproduce every table cell and plotted point from those JSONs; the handful of
+closed-form constants quoted in Appendix~\ref{app:walk} ($18$, $0.035$,
+$0.175$, $3.16\eta$) are simulation diagnostics recorded in
+\texttt{theory/checks\_report.md}. The pre-registration of the four optimizer rows added after the
 two-factor criterion was written is in the artifact file
 \texttt{PREREG\_scaleup\_opt.md}, which fixes the falsification conditions
 (F1--F3) before the runs and records the outcome in a separate postscript.
@@ -1123,8 +1305,15 @@ program committee at the anonymous repository
 \url{https://anonymous.4open.science/r/hello-D265/}. Verification is cheap:
 \texttt{make\_tables.py} and \texttt{make\_figures.py}
 require only \texttt{numpy} and \texttt{matplotlib}, run in seconds on CPU, and
-reproduce the twelve tables of this paper byte-for-byte from the shipped
-JSONs, so no GPU and no dataset download are needed to audit every number.
+reproduce every machine-generated table of this paper byte-for-byte from the
+shipped JSONs (all tables except the hand-written protocol table),
+so no GPU and no dataset download are needed to audit them; the
+trajectory, sweep and criterion numbers of Appendix~\ref{app:walk} and
+Section~\ref{sec:exp} are computed by the attached \texttt{theory/analyze\_*.py}
+and \texttt{theory/analyze\_criterion.py} scripts from the corresponding
+\texttt{results\_*/} JSONs (the $965$\,MB per-coordinate trajectory arrays are
+replaced by a $23$\,KB summary, \texttt{walk2\_derived.json}, from which the
+same macros are generated).
 \textbf{Artifacts that cannot be shared.} The pretrained model weights and the
 ImageNet-mini / CIFAR-10 datasets are publicly available and are loaded
 on-the-fly rather than bundled, so there is no artifact we are unable to share;
@@ -1163,5 +1352,14 @@ evaluated against any deployed defense. We release code and results to
 support reproducible robustness evaluation rather than to enable misuse, and
 we consider the standard responsible-disclosure process inapplicable because
 no specific vulnerable system is identified.
+
+
+% ----------------------------------------------------------------------------
+% Supplementary tables moved out of the 8-page main body (unchanged content;
+% all numbers come from the same shipped JSONs as the body tables).
+% ----------------------------------------------------------------------------
+
+
+
 
 \end{document}

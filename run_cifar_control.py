@@ -81,6 +81,16 @@ def train_method(a, name, model, few_imgs, few_lbls, eps):
 def run_seed(a, surrogate, seed, device, all_names):
     set_seed(seed)
     models = create_all_models(all_names, Config().num_classes, Config().image_size)
+    # [BUG FIX 2026-12-24] 之前从没加载过训练权重 -> 随机初始化（clean_acc~0.10，
+    # 产出 tab:cifar 的 91.1 全是"10% 猜对"的补数）。这里与 experiments.py /
+    # x1_cross_budget.py 一样从 checkpoints/{name}.pt 读权重。
+    _ck_dir = Path(Config().save_dir)
+    for n in all_names:
+        ck = _ck_dir / f"{n}.pt"
+        if ck.exists():
+            models[n].load_state_dict(torch.load(ck, map_location="cpu", weights_only=False))
+        else:
+            print(f"  [WARN] {n}: missing checkpoint {ck} -- random init!", flush=True)
     for n in all_names:
         models[n] = models[n].to(device).eval()
 

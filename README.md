@@ -101,7 +101,7 @@ Compiling the paper itself (optional): `cd paper && pdflatex main` twice, or upl
 pip install -r requirements.txt
 ```
 
-Tested with Python 3.9, PyTorch 1.13 + CUDA 11.7, one NVIDIA A100-40GB (a 24GB
+Tested with Python 3.9, PyTorch 1.13 + CUDA 11.7, one NVIDIA RTX 3080 Ti (a 24GB
 card is sufficient for every configuration in the paper). Total compute for the
 full grid is roughly 60 GPU-hours.
 

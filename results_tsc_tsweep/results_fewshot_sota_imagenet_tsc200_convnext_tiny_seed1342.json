@@ -1,0 +1,151 @@
+{
+  "surrogate": "convnext_tiny",
+  "seed": 1342,
+  "config": {
+    "dataset": "imagenet",
+    "surrogate": "convnext_tiny",
+    "models": "resnet50,vgg16_bn,resnet101,mobilenet_v2,vit_b_16,convnext_tiny",
+    "eps_targets": "0.1,0.2,0.3",
+    "eps_w": 0.05,
+    "few_k": 200,
+    "many": 2000,
+    "steps": 200,
+    "steps_ceiling": 500,
+    "lr": 0.01,
+    "lr_uap2017": 0.02,
+    "lr_df": 0.02,
+    "df_layers": 5,
+    "batch_size": 128,
+    "batch_df": 16,
+    "tsc_alpha": 4,
+    "skip_modern": true,
+    "dm_steps": 60,
+    "dm_batch": 50,
+    "dm_beta": 9.0,
+    "dm_step_decay": 0.1,
+    "dm_rho": 4.0,
+    "dm_aa": 25.0,
+    "dm_cc": 10,
+    "dm_theta_steps": 10,
+    "dm_smooth": 0.2,
+    "dm_momentum": 0,
+    "dm_cross_loss": 1,
+    "seeds": "42,1342,2342",
+    "scaleup_opt": "",
+    "skip_per_eps": false,
+    "skip_ceiling": true,
+    "per_eps_only": "tsc",
+    "control_opt": "",
+    "reseed_per_method": false,
+    "eval_n": 2000,
+    "eval_batch": 0,
+    "out_dir": "results_tsc_tsweep",
+    "out_tag": "tsc200_convnext_tiny"
+  },
+  "methods": {
+    "tsc": {
+      "0.1": {
+        "resnet50": {
+          "fr_all": 0.9065,
+          "asr_correct": 0.8835208471211119,
+          "sat_frac": 0.9148596525192261
+        },
+        "vgg16_bn": {
+          "fr_all": 0.96,
+          "asr_correct": 0.9474043715846995,
+          "sat_frac": 0.9148596525192261
+        },
+        "resnet101": {
+          "fr_all": 0.85,
+          "asr_correct": 0.8143790849673203,
+          "sat_frac": 0.9148596525192261
+        },
+        "mobilenet_v2": {
+          "fr_all": 0.9785,
+          "asr_correct": 0.9730290456431535,
+          "sat_frac": 0.9148596525192261
+        },
+        "vit_b_16": {
+          "fr_all": 0.3555,
+          "asr_correct": 0.23496590204587725,
+          "sat_frac": 0.9148596525192261
+        },
+        "convnext_tiny": {
+          "fr_all": 0.9955,
+          "asr_correct": 0.9950402975821451,
+          "sat_frac": 0.9148596525192261
+        }
+      },
+      "0.2": {
+        "resnet50": {
+          "fr_all": 0.9665,
+          "asr_correct": 0.9589675711449371,
+          "sat_frac": 0.7582908272743225
+        },
+        "vgg16_bn": {
+          "fr_all": 0.993,
+          "asr_correct": 0.9918032786885246,
+          "sat_frac": 0.7582908272743225
+        },
+        "resnet101": {
+          "fr_all": 0.9495,
+          "asr_correct": 0.9379084967320261,
+          "sat_frac": 0.7582908272743225
+        },
+        "mobilenet_v2": {
+          "fr_all": 0.994,
+          "asr_correct": 0.9923928077455049,
+          "sat_frac": 0.7582908272743225
+        },
+        "vit_b_16": {
+          "fr_all": 0.687,
+          "asr_correct": 0.6305021698698078,
+          "sat_frac": 0.7582908272743225
+        },
+        "convnext_tiny": {
+          "fr_all": 0.9985,
+          "asr_correct": 0.9987600743955363,
+          "sat_frac": 0.7582908272743225
+        }
+      },
+      "0.3": {
+        "resnet50": {
+          "fr_all": 0.991,
+          "asr_correct": 0.9900727994705493,
+          "sat_frac": 0.47746598720550537
+        },
+        "vgg16_bn": {
+          "fr_all": 0.996,
+          "asr_correct": 0.994535519125683,
+          "sat_frac": 0.47746598720550537
+        },
+        "resnet101": {
+          "fr_all": 0.9885,
+          "asr_correct": 0.9869281045751634,
+          "sat_frac": 0.47746598720550537
+        },
+        "mobilenet_v2": {
+          "fr_all": 0.9975,
+          "asr_correct": 0.9972337482710927,
+          "sat_frac": 0.47746598720550537
+        },
+        "vit_b_16": {
+          "fr_all": 0.832,
+          "asr_correct": 0.8065716057036578,
+          "sat_frac": 0.47746598720550537
+        },
+        "convnext_tiny": {
+          "fr_all": 0.9985,
+          "asr_correct": 0.9987600743955363,
+          "sat_frac": 0.47746598720550537
+        }
+      }
+    }
+  },
+  "ceiling": {},
+  "meta": {
+    "tsc_train_time_total": 129.92970490455627,
+    "tsc_n_train_runs": 3
+  },
+  "errors": {}
+}

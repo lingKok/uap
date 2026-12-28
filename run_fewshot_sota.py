@@ -35,9 +35,9 @@ from pathlib import Path
 from config import Config
 from models import create_all_models, create_all_imagenet_models
 from utils.data import get_cifar10_samples, get_imagenet_mini_samples
-from experiments import uap_sgd
+from experiments import uap_sgd, pd_ua
 from utils.losses import clamp_uap
-from fewshot_uap_method import eval_on_models
+from fewshot_uap_method import eval_on_models, uap_sgd_warm
 from sota_uap_baselines import uap2017_md, ffa, ssa, tsc_uap, tsc_patch, tsc_assemble
 from sota_modern import dmuap
 
@@ -91,6 +91,8 @@ def build_trainers(a, model, few_imgs, few_lbls, shape, device):
         "direct": lambda eps: uap_sgd(model, few_imgs, few_lbls, eps, steps=a.steps, lr=a.lr),
         "direct_lr0.05": lambda eps: uap_sgd(model, few_imgs, few_lbls, eps,
                                              steps=a.steps, lr=0.05),
+        "lws_lr05": lambda eps: uap_sgd(model, few_imgs, few_lbls, eps,
+                                        steps=a.steps, lr=0.05),
         "uap2017": lambda eps: uap2017_md(model, few_imgs, few_lbls, eps, steps=a.steps,
                                           lr=a.lr_uap2017, batch_size=a.batch_size),
         "ffa": lambda eps: ffa(model, shape, eps, steps=a.steps, lr=a.lr_df,
@@ -99,6 +101,9 @@ def build_trainers(a, model, few_imgs, few_lbls, shape, device):
                                       n_layers=a.df_layers, batch=a.batch_df, device=device),
         "tsc": lambda eps: tsc_patch(model, few_imgs, few_lbls, eps, alpha=a.tsc_alpha,
                                      steps=a.steps, lr=a.lr),
+        # 第 7 个优化器（out-of-sample 检验用）：Moosavi-Dezfooli 投影梯度+动量
+        "pd_ua": lambda eps: pd_ua(model, few_imgs, few_lbls, eps, steps=a.steps,
+                                   lr=a.lr, momentum=0.9, batch_size=a.batch_size),
     }
     if not a.skip_modern:
         t["dmuap"] = lambda eps: dmuap(
@@ -156,6 +161,7 @@ def run_seed(a, surrogate, seed, device, all_names):
     # 默认值 "lws,tsc" 复现旧版逐字节相同的两格（reuse_lws / reuse_tsc）。
     trainers = build_trainers(a, model, few_imgs, few_lbls, shape, device)
     scale_names = [s.strip() for s in a.scaleup_opt.split(",") if s.strip()]
+    delta_w_lws = None
     for name in scale_names:
         if name not in trainers:
             raise SystemExit(f"--scaleup_opt 含未知优化器 {name!r}；可用：{sorted(trainers)}")
@@ -172,6 +178,8 @@ def run_seed(a, surrogate, seed, device, all_names):
             continue
         result["meta"][f"{stem}_train_time_w"] = time.time() - t0
         result["meta"][f"{stem}_n_train_runs"] = 1
+        if name == "lws":
+            delta_w_lws = delta_w
         result["methods"][key] = {}
         for tgt in targets:
             try:
@@ -186,11 +194,47 @@ def run_seed(a, surrogate, seed, device, all_names):
                 result["errors"][f"{key}@{tgt}"] = f"{type(exc).__name__}: {exc}"
                 print(f"!! [{surrogate}] seed{seed} {key} ε={tgt:.2f} 评估失败：{exc}", flush=True)
 
+    # ---- 1b) warm-start-then-finetune 臂（R1 要求的缺失对照）----
+    # 从同一 seed 的 ε_w 解出发，缩放到目标 ε 后以同一优化器在 ε 上继续投影上升
+    # warmft_steps 步。与 reuse_lws 只差这一步续训，因此 Δ(warmft − direct) 就是
+    # 「热启动 + 少量微调」相对逐预算重训的效应。当前只对 SGD 对角元 (lws) 实现。
+    if a.warmft_steps > 0 and "lws" in scale_names:
+        key = "warmft_lws"
+        if a.reseed_per_method:
+            set_seed(seed)
+        # 与 reuse_lws 共享同一个 ε_w 解（同 seed、同一次训练），只加续训这一步。
+        if delta_w_lws is None:
+            delta_w = trainers["lws"](a.eps_w)
+        else:
+            delta_w = delta_w_lws
+        result["methods"][key] = {}
+        result["meta"][f"{key}_train_time_w"] = 0.0
+        result["meta"][f"{key}_n_train_runs"] = 1
+        for tgt in targets:
+            try:
+                uap_t = scale_from_w("lws", delta_w, tgt, a)
+                t0 = time.time()
+                uap_t = uap_sgd_warm(model, few_imgs, few_lbls, tgt, uap_t,
+                                     steps=a.warmft_steps, lr=a.lr)
+                print(f"  [{surrogate}] seed{seed} {key} ε={tgt:.2f} 热启动续训 {a.warmft_steps} 步 "
+                      f"({time.time()-t0:.0f}s)，评估中 ...", flush=True)
+                result["methods"][key][str(tgt)] = eval_on_models(
+                    uap_t, tgt, models, eval_imgs, eval_lbls, eb)
+                print(f"  [{surrogate}] seed{seed} {key} ε={tgt:.2f} "
+                      f"白盒FR={result['methods'][key][str(tgt)][surrogate]['fr_all']:.3f}",
+                      flush=True)
+            except Exception as exc:
+                result["errors"][f"{key}@{tgt}"] = f"{type(exc).__name__}: {exc}"
+                print(f"!! [{surrogate}] seed{seed} {key} ε={tgt:.2f} 失败：{exc}", flush=True)
+
     # ---- 2) 需要按 ε 重训的基线 ----
     if not a.skip_per_eps:
-        per_eps_names = ["direct", "direct_lr0.05", "uap2017", "ffa", "ssa_energy", "tsc"]
-        if not a.skip_modern:
-            per_eps_names.append("dmuap")
+        if getattr(a, "per_eps_only", ""):
+            per_eps_names = [s.strip() for s in a.per_eps_only.split(",") if s.strip()]
+        else:
+            per_eps_names = ["direct", "direct_lr0.05", "uap2017", "ffa", "ssa_energy", "tsc"]
+            if not a.skip_modern:
+                per_eps_names.append("dmuap")
         for m_name in per_eps_names:
             if a.reseed_per_method:
                 set_seed(seed)
@@ -302,9 +346,15 @@ def main():
     p.add_argument("--skip_per_eps", action="store_true",
                    help="跳过逐预算重训基线（逐预算臂已归档时用，省 3× 训练与评估）")
     p.add_argument("--skip_ceiling", action="store_true", help="跳过 2000-shot 天花板")
+    p.add_argument("--per_eps_only", default="",
+                   help="只跑这些逐预算臂（逗号分隔）。留空=默认六个/七个全跑。"
+                        "加新优化器时配合 --skip_per_eps 之外的用法：只想要 pd_ua 就传 pd_ua")
     p.add_argument("--control_opt", default="",
                    help="把这些优化器的逐预算重训在同 seed 下重跑一遍，存 result['control']，"
                         "用于估计「新臂 − 归档臂」里混入的 run-to-run 噪声")
+    p.add_argument("--warmft_steps", type=int, default=0,
+                   help=">0 时额外跑 warm-start-finetune 臂：ε_w 解缩放到目标 ε 后"
+                        "用同一优化器续训这么多步（只对 lws 实现）")
     p.add_argument("--reseed_per_method", action="store_true",
                    help="每个方法训练前重置 RNG。只跑臂子集时必须开，否则会继承被跳过方法的 RNG 状态")
     p.add_argument("--eval_n", type=int, default=2000,
