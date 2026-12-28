@@ -29,7 +29,7 @@ vit_probe.py — ViT-B/16 0-step 迁移探针（Wave 0d / 方向二前提确认 
       --checkpoint checkpoints_imagenet_3m/meta_uap_imagenet_3m_ensemble3.pt \
       --eval_split val --eval_samples 2000 --eval_seed 42 \
       --epsilons 0.05,0.1,0.2 --train_epsilon 0.05 \
-      --data_root /data/public/imagenet-mini \
+      --data_root /path/to/data/imagenet-mini \
       --out_dir results_wave0
 
 输出: results_wave0/vit_probe.json
@@ -165,7 +165,7 @@ def parse_args():
     p.add_argument("--checkpoint", type=str,
                    default="checkpoints_imagenet_3m/meta_uap_imagenet_3m_ensemble3.pt",
                    help="meta UAP checkpoint（含 uap_init 键或纯张量）")
-    p.add_argument("--data_root", type=str, default="/data/public/imagenet-mini")
+    p.add_argument("--data_root", type=str, default="/path/to/data/imagenet-mini")
     p.add_argument("--eval_split", type=str, default="val", choices=["train", "val"])
     p.add_argument("--eval_samples", type=int, default=2000)
     p.add_argument("--eval_seed", type=int, default=42)

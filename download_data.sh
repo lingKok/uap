@@ -10,7 +10,7 @@ conda activate meta_uap
 
 # [协议修复 P0-1.1] 数据根目录统一：优先位置参数 $1，其次 DATA_ROOT 环境变量，最后默认值
 # 与 config.py / utils/data.py 的默认路径保持一致
-ROOT="${1:-${DATA_ROOT:-/data/public/cifar}}"
+ROOT="${1:-${DATA_ROOT:-/path/to/data/cifar}}"
 echo "===== 下载 CIFAR-10 数据集到: $ROOT ====="
 python -c "
 from torchvision import datasets

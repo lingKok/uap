@@ -10,7 +10,7 @@ import numpy as np
 from typing import Tuple
 
 # 默认数据路径，可通过环境变量覆盖
-DATA_ROOT = os.environ.get("DATA_ROOT", "/data/public/cifar")
+DATA_ROOT = os.environ.get("DATA_ROOT", "/path/to/data/cifar")
 
 
 def get_cifar10_loaders(
@@ -83,7 +83,7 @@ _VAL_HOLDOUT_TRAIN_POOL = 2000
 
 
 def get_imagenet_mini_samples(
-    data_root: str = "/data/public/imagenet-mini",
+    data_root: str = "/path/to/data/imagenet-mini",
     num_samples: int = 500,
     split: str = "val",
     image_size: int = 224,

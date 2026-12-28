@@ -128,6 +128,15 @@ def main():
     out["exceptions_005_108"] = [dict(label=c["label"], surr=c["surr"], eps=c["eps"],
                                       delta=round(c["delta"], 2), deficit=round(c["deficit"], 3))
                                  for c in q["viol"] + q["conv"]]
+    # target-pool check: drop the one surrogate whose run averages five targets
+    mean90 = [c for c in mean108 if c["surr"] != "convnext_tiny"]
+    for theta in (0.05, 0.02):
+        q90 = counts(mean90, theta)
+        out[f"theta{theta:.2f}_90_excl_convnext"] = dict(
+            n=q90["n"], violations=len(q90["viol"]), converse=len(q90["conv"]),
+            both=q90["both"])
+        print(f"theta={theta:.2f} 90 (excl convnext): viol={len(q90['viol'])} "
+              f"conv={len(q90['conv'])} both={q90['both']}/{q90['n']}")
     q324 = counts(cells, 0.05)
     out["viol_005_324_by_opt"] = defaultdict(int)
     for c in q324["viol"]:

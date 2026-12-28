@@ -36,7 +36,7 @@ Arms:
 | direct(lr.05) − direct | +3.9 ± 14.7 | +12.4 ± 15.7 (t=3.4) | +15.4 ± 16.5 (t=4.0) |
 
 Sign counts (|Δ|>1.2): warmft−reuse at .1: 8 positive / 8 negative; .2: 8 / 3; .3: 4 / 3.
-reuse_lr05−direct_lr05: 0 positive / 15, 0 / 17, 0 / 12.
+reuse_lr05−direct_lr05: positive 1/18, 0/18, 3/18; beyond the floor 0/15, 0/17, 0/12 (neg).
 
 ## Reading
 
@@ -57,10 +57,14 @@ reuse_lr05−direct_lr05: 0 positive / 15, 0 / 17, 0 / 12.
 
 3. **Tuning both arms does not rescue scale-up.** Giving scale-up the tuned lr
    still leaves it **below** tuned direct by 4.7 / 5.1 / 1.8 pp (t = −6.1 / −7.2
-   / −5.0; 0 of 18 positive at every budget), and also ~1.8 / 2.5 / 1.1 pp below
-   *untuned* scale-up. Limitation 4 is therefore not an artefact of one-sided
-   tuning; the tuned baseline wins at every budget. Even the best new arm
-   (warmft) loses to tuned direct by 2.7 / 1.4 / 0.8 pp.
+   / −5.0; positive in only 1 / 0 / 3 of 18 runs, none by more than the floor),
+   and also ~1.8 / 2.5 / 1.1 pp below *untuned* scale-up. Limitation 4 is
+   therefore not an artefact of one-sided tuning; the tuned baseline wins at
+   every budget. Even the best new arm (warmft) loses to tuned direct by
+   2.7 / 1.4 / 0.8 pp. This arm also lands on the converse side of the rule:
+   its deficit is positive in all 18 cell means (≥0.05 in 9), yet 17 of the 18
+   gaps are negative and 7 of the 9 are beyond the floor (worst: VGG-16-BN
+   ε=.2, D=.117, Δ=−10.2).
 
 4. **Replication / RNG-policy sensitivity (new, must be disclosed).** This run
    re-implements the diagonal's `reuse_lws`, `direct`, `direct_lr0.05` under a

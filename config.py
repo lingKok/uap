@@ -12,9 +12,9 @@ from typing import List, Tuple
 class Config:
     # ==================== 数据 ====================
     dataset: str = "cifar10"          # cifar10 / imagenet-subset
-    # [协议修复 P0-1.1] data_root 改读 DATA_ROOT 环境变量（默认 /data/public/cifar），
+    # [协议修复 P0-1.1] data_root 改读 DATA_ROOT 环境变量（默认 /path/to/data/cifar），
     # 与 utils/data.py 的 DATA_ROOT 及 download_data.sh 统一；显式传参仍可覆盖
-    data_root: str = os.environ.get("DATA_ROOT", "/data/public/cifar")
+    data_root: str = os.environ.get("DATA_ROOT", "/path/to/data/cifar")
     num_classes: int = 10
     image_size: int = 32             # 32 for CIFAR-10, 224 for ImageNet
     support_size: int = 500           # 每个 meta-task 的 support set 大小

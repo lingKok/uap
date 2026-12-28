@@ -30,7 +30,7 @@ for subset in 3m 4m 4md; do
     echo "--- gradient_conflict: subset=${subset}, data_seed=${seed} ---"
     python gradient_conflict.py --model_subset ${subset} \
         --data_seed ${seed} --grad_samples 32 --epsilon 0.05 \
-        --data_root /data/public/imagenet-mini --out_dir results_wave0 \
+        --data_root /path/to/data/imagenet-mini --out_dir results_wave0 \
       || echo "[错误] subset=${subset} seed=${seed} 失败, 详见日志"
   done
 done

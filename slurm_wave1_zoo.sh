@@ -39,8 +39,8 @@ module load miniforge/24.9.2
 eval "$(conda shell.bash hook 2>/dev/null)"
 conda activate meta_uap
 
-# CIFAR 数据路径（config.py 读环境变量, 默认 /data/public/cifar）
-export DATA_ROOT="${DATA_ROOT:-/data/public/cifar}"
+# CIFAR 数据路径（config.py 读环境变量, 默认 /path/to/data/cifar）
+export DATA_ROOT="${DATA_ROOT:-/path/to/data/cifar}"
 
 echo "============================================"
 echo "Wave 1 zoo: 代理集消融 + ensemble 3v5 (CIFAR-10, 修复协议)"

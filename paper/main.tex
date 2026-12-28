@@ -56,14 +56,11 @@
   \icmlsetsymbol{equal}{*}
 
   \begin{icmlauthorlist}
-    \icmlauthor{Dejian Guan}{nudt}
-    \icmlauthor{Wentao Zhao}{nudt}
-    \icmlauthor{Zihan Chen}{nudt}
-    \icmlauthor{Yingqiu Wang}{nudt}
+    \icmlauthor{Anonymous Author(s)}{anon}
   \end{icmlauthorlist}
 
-  \icmlaffiliation{nudt}{National University of Defense Technology, Changsha, China}
-  \icmlcorrespondingauthor{Dejian Guan}{guandejian20@alumni.nudt.edu.cn}
+  \icmlaffiliation{anon}{Anonymous Affiliation}
+  \icmlcorrespondingauthor{Anonymous Author(s)}{anon@example.com}
 
   \icmlkeywords{universal adversarial perturbations, few-shot adversarial
   optimization, budget-decoupled deployment, transferability, adversarial
@@ -161,7 +158,7 @@ independent test: UAP'17, $19$--$27$\,pp below the ceiling at every budget,
 gains $+15$--$19$\,pp on $9/9$ runs, while the three optimizers that approach
 the ceiling gain at most $3.7$\,pp (sign varying by surrogate) and
 $\le1.8$\,pp once at it. The claims are conditioned, not universal. Nine
-explicit boundaries in \S\ref{sec:limits}.
+explicit boundaries in \S\ref{sec:limits} and Appendix~\ref{app:scope}.
 
 \medskip
 \noindent\textbf{Contributions.}
@@ -333,7 +330,7 @@ $\Delta = \text{scale-up} - \text{direct}$ \emph{requires}
 $\Delta>0$ in $12/15$ dataset--pair cells, the three exceptions being exactly
 the ceiling-hit models. Evidence: ImageNet (both factors)
 $6/6$ strongly positive; CIFAR-10 (measured $2000$-shot ceiling
-$82.0/87.7/88.7$) orders as the criterion predicts: UAP'17, $19$--$27$\,pp
+$82.0/87.7/88.7$) orders as the two factors specify: UAP'17, $19$--$27$\,pp
 below the ceiling at every budget, gains $+15.2/+18.0/+19.2$ ($9/9$ runs
 each), while the three within $7$\,pp of it at $\eps{=}0.1$ gain at most
 $3.7$\,pp with surrogate-dependent sign and $\le1.8$\,pp once they reach the
@@ -365,9 +362,10 @@ the $1.2$\,pp floor ($11$ positive, $5$ negative). At the level of individual
 surrogates the spread is wider still---$-12.8$ to $+46.9$\,pp---and across
 seeds a row cell (three seed means, each a mean over six surrogates) has sd
 $0.1$--$2.0$\,pp (median $0.5$; the TSC row, whose cells decide ties,
-$0.6$--$0.8$). The $1.2$\,pp floor is a protocol rule (roughly twice the largest
-same-process rerun deviation we measured, $0.7$\,pp), not a confidence
-interval; sub-floor cells are ties, not zeros.
+$0.6$--$0.8$). The $1.2$\,pp floor is a protocol rule (twice the largest same-process rerun
+deviation, $0.7$\,pp), not a confidence interval; a changed RNG policy moves
+cell means by up to $4.1$\,pp (Appendix~\ref{app:missing}); sub-floor cells are
+ties, not zeros.
 
 The deficit is necessary; it is not sufficient, and it does not set the size.
 Pooling all six rows over six surrogates and three budgets gives $108$ cells,
@@ -386,8 +384,7 @@ level---$324$ cells, no seed averaging---the same rule passes in $292$, the $32$
 exceptions being $11$ cells that gain beyond the floor with a deficit of at most
 $0.05$ (four of them UAP'17, whose $\eps{=}0.1$ mean hides seeds that fall on
 either side) and $21$ the other way; the $100/108$ figure is a statement about the
-$3$-seed mean, the unit at which a deployment decision is taken, not a per-run
-guarantee. Nor does
+$3$-seed mean, the decision unit, not a per-run guarantee (target-pool check: Appendix~\ref{app:walk}). Nor does
 the deficit order the magnitudes. At
 $\eps{=}0.3$ UAP'17 has a deficit of $0.16$ and the largest gain ($+35.0$\,pp),
 while TSC-UAP's deficit is twice as large ($0.35$) and its gain is $1.2$; the
@@ -396,9 +393,9 @@ UAP'17 against $97.4\%$ for TSC-UAP, so the headroom is large in the first
 case and nearly exhausted in the second. Over the $108$ cells Pearson
 $r=0.41$ ($t{=}4.7$) and Spearman $0.67$, and the binned means are not monotone
 in the deficit ($-2.1$, $+0.8$, $+13.8$, $+6.2$, $+19.9$\,pp for deficits below
-$0.01$, $0.01$--$0.10$, $0.10$--$0.30$, $0.30$--$0.60$, and $0.60$--$1.00$). The deficit
-says whether the primitive pays; what is left above the per-budget arm says how
-much it can pay. For the four rows added after the criterion was written
+$0.01$, $0.01$--$0.10$, $0.10$--$0.30$, $0.30$--$0.60$, and $0.60$--$1.00$). The deficit is
+necessary and the headroom above the per-budget arm caps the size; neither alone
+decides, as the tuned-lr arm of Appendix~\ref{app:missing} shows. For the four rows added after the criterion was written
 down---and on the three-surrogate pool the predictions were written
 against---all twelve predicted signs were correct and five of the twelve
 predicted magnitude bands, the bands having been derived from the deficit alone,
@@ -569,7 +566,7 @@ per-budget retraining (99.2 vs.\ 99.1). (2) At
 $\eps{=}0.1$ DM-UAP leads; scale-up-SGD trails it by
 $16.5$\,pp ($t{=}-19.2$, $0\%$ positive), while scale-up-TSC is at
 parity ($-1.4$\,pp, $t{=}-0.4$, n.s.). The $\eps{=}0.1$ regime is precisely where the
-two-factor criterion predicts weak or no advantage---DM-UAP's dynamic
+two-factor criterion implies weak or no advantage---DM-UAP's dynamic
 optimization keeps directions well-structured, leaving no undersaturation
 gap for scale-up to exploit. (3) The ceiling row ($81.7$ at $\eps{=}0.1$)
 compresses all differences; with one run, scale-up-TSC reaches
@@ -602,14 +599,14 @@ $+3.7/+1.0/+1.0$ for direct/TSC/DM-UAP, positive on $4$, $5$ and $5$ of nine
 runs); at $\eps\ge0.2$, within $1.7$\,pp of the ceiling, they gain
 $\le1.8$\,pp (one cell, TSC at $\eps{=}0.2$, is $+1.8$\,pp, above the floor).
 Since only one optimizer leaves the ceiling here, this is the
-ordering the criterion predicts and not an independent test of it.
+ordering the two factors specify and not an independent test of it.
 
 
 \subsection{Cost accounting}
 Table~\ref{tab:cost} reports measured GPU-seconds. Covering all three budgets
 takes $78$\,s once for scale-up, against $231$\,s ($2.9\times$) and $232$\,s
 ($3.0\times$) for per-budget SGD and TSC retraining of the same perturbation
-family, which is the $3.0\times$ quoted in the Introduction (P3). The
+family, which is the $3.0\times$ quoted in the Introduction. The
 saving itself is arithmetic in the number of deployed budgets $B$: covering $B$
 budgets takes one run instead of $B$, i.e.\ $(B-1)/B$, and it is independent of
 the method; Table~\ref{tab:bsweep} sweeps $B$ and shows the saving following
@@ -635,11 +632,11 @@ scale-up still recovers $81$--$94\%$ of the achievable ceiling---e.g.,
 $94.1\%$ ceiling attainment vs.\ $62.0\%$ for direct at $\eps{=}0.3$---while
 ViT$\to$CNN transfers strongly ($0.73$--$0.99$). These gains, too, are
 measured against the default-lr direct baseline and shrink or vanish against
-a tuned lr$=0.05$ baseline (\S\ref{sec:limits}, item 4). The two controls this
+a tuned lr$=0.05$ baseline (Appendix~\ref{app:scope}, item~4). The two controls this
 invites (Appendix~\ref{app:missing}) close the asymmetry: a warm-start-then-finetune
 arm ties scale-up ($+0.2/+1.2/-0.0$\,pp), so continuation adds nothing, and
 scale-up at the tuned lr still loses to tuned direct by $4.7/5.1/1.8$\,pp
-($0/18$ positive).
+(only $1/0/3$ of $18$ runs positive, none beyond the floor).
 
 \subsection{Does the budget axis protect?}
 A defender meets the same axis. UAP adversarial training (15 epochs, bank of
@@ -686,7 +683,7 @@ used.
 \section{Conclusion}
 Deployment--training budget decoupling is a previously unexamined degree of
 freedom in UAP practice. Scale-up realizes it as a one-training-for-any-budget
-primitive whose applicability is settled ahead of time by the saturation
+primitive whose applicability is governed by the saturation
 deficit and bounded by the headroom above the per-budget arm; over six
 optimizers the effect spans $-3.8$ to $+35.0$\,pp, so it is a bet on the
 optimizer undersaturating rather than a budget-agnostic upgrade. The cost side
@@ -1105,27 +1102,32 @@ quantity that predicts $\sat$ at $T{=}200$ is an earlier time of the same
 trajectory.
 
 \paragraph{The criterion as a contingency table.}
-The counts quoted in Section~\ref{sec:exp} are the margins of one
-$2\times2$ table, $\Delta>1.2$\,pp against the deficit, at the two aggregation
-levels and both thresholds:
+The counts quoted in Section~\ref{sec:exp} are the margins of one table,
+the deficit against the sign of the gap---gain ($\Delta>1.2$\,pp), tie
+($|\Delta|\le1.2$) and loss ($\Delta<-1.2$)---at the two aggregation levels and
+both thresholds:
 \begin{center}\small
 \resizebox{\columnwidth}{!}{%
-\begin{tabular}{lcccc}
+\begin{tabular}{lcccccc}
 \toprule
- & \multicolumn{2}{c}{$108$ cells (3-seed mean)} & \multicolumn{2}{c}{$324$ runs}\\
- & $\Delta>1.2$ & $\Delta\le1.2$ & $\Delta>1.2$ & $\Delta\le1.2$\\
+ & \multicolumn{3}{c}{$108$ cells (3-seed mean)} & \multicolumn{3}{c}{$324$ runs}\\
+ & gain & tie & loss & gain & tie & loss\\
 \midrule
-deficit $>0.05$ & 54 & 15 & 154 & 51\\
-deficit $\le0.05$ & 2 & 37 & 11 & 108\\
+deficit $>0.05$ & 54 & 9 & 6 & 154 & 30 & 21\\
+deficit $\le0.05$ & 2 & 18 & 19 & 11 & 49 & 59\\
 \midrule
-deficit $>0.02$ & 56 & 18 & 164 & 56\\
-deficit $\le0.02$ & 0 & 34 & 1 & 103\\
+deficit $>0.02$ & 56 & 11 & 7 & 164 & 32 & 24\\
+deficit $\le0.02$ & 0 & 16 & 18 & 1 & 47 & 56\\
 \bottomrule
 \end{tabular}}
 \end{center}
 At $\theta{=}0.02$ the gain-without-deficit cell is empty at the seed-mean
 level and holds one run; at $\theta{=}0.05$ it holds the two named TSC cells
-and, at the run level, $11$ runs, four of them UAP'17. The opposite error
+and, at the run level, $11$ runs, four of them UAP'17. Dropping ConvNeXt-T (the
+only surrogate whose runs average five targets rather than four) leaves $90$
+cells: at $\theta{=}0.05$ they give $83/90$ (the same two forward exceptions,
+five converse), and at $\theta{=}0.02$ $84/90$ (none forward, six converse)---the
+composition of the target pool does not drive the count. The opposite error
 (deficit above threshold, loss beyond the floor) is the smaller one at both
 levels: $6$ cells and $21$ runs at $\theta{=}0.05$.
 
@@ -1152,34 +1154,7 @@ surrogates $\times$ three seeds; the \texttt{direct} and \texttt{direct\_lr0.05}
 controls are retrained in the same run, and the per-$\eps$ arms are sampled with
 the same $T{=}200$ and $2000$-image evaluation.
 
-\begin{table}[t]
-\centering\small
-\caption{The two missing arms (6 surrogates $\times$ 3 seeds; black-box FR,
-\%, and paired differences in pp, mean $\pm$ sd over the 18 runs). The
-$\eps_w$ solutions of the two scale-up rows are trained at lr $0.01$ and
-$0.05$ respectively; the finetune row continues the lr-$0.01$ scale-up
-solution at the target budget.}
-\label{tab:missing}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{lccc}
-\toprule
- & $\eps{=}0.1$ & $0.2$ & $0.3$ \\
-\midrule
-\multicolumn{4}{l}{\emph{mean FR (\%)}} \\
-direct & 60.9 & 77.7 & 82.3 \\
-direct, lr $0.05$ & 64.8 & 90.1 & 97.7 \\
-scale-up & 61.8 & 87.5 & 97.0 \\
-scale-up, lr $0.05$ & 60.0 & 85.0 & 96.0 \\
-scale-up $+$ finetune & 62.0 & 88.8 & 97.0 \\
-\midrule
-\multicolumn{4}{l}{\emph{paired $\Delta$ (pp), mean $\pm$ sd}} \\
-finetune $-$ scale-up & $+0.2\pm3.4$ & $+1.2\pm2.6$ & $-0.0\pm1.1$ \\
-finetune $-$ direct & $+1.1\pm5.1$ & $+11.1\pm14.2$ & $+14.7\pm15.5$ \\
-scale-up $-$ direct & $+0.9\pm7.4$ & $+9.8\pm12.1$ & $+14.7\pm14.6$ \\
-scale-up$_{.05}$ $-$ direct$_{.05}$ & $-4.7\pm3.3$ & $-5.1\pm3.0$ & $-1.8\pm1.5$ \\
-\bottomrule
-\end{tabular}}
-\end{table}
+\input{tables/missing_arms.tex}
 
 \paragraph{Continuation buys nothing.} After rescaling, $200$ further
 projected-Adam steps at the deployed budget leave the fooling rate where it
@@ -1193,13 +1168,24 @@ $=+1.1/+11.1/+14.7$ equals scale-up $-$ direct $=+0.9/+9.8/+14.7$ within noise.
 
 \paragraph{Tuning both arms does not rescue scale-up.} Giving scale-up the
 tuned step size leaves it \emph{below} tuned direct by $4.7/5.1/1.8$\,pp
-($t=-6.1/-7.2/-5.0$; $0$ of $18$ runs positive at every budget), and slightly
+($t=-6.1/-7.2/-5.0$; only $1/0/3$ of $18$ runs positive, none by more than
+the floor), and slightly
 below \emph{untuned} scale-up ($-1.8/-2.5/-1.1$\,pp). The tuned per-budget arm
 is nearly saturated ($\sat=0.989/0.942/0.874$ against $0.735/0.394/0.214$ for
 direct), which is factor~(a) of the criterion; even the best arm here,
 finetune, is below tuned direct by $2.7/1.4/0.8$\,pp. Limitation~4 is therefore
 not an artefact of one-sided tuning, and we restate it with these arms
-(Appendix~\ref{app:scope}, item~4).
+(Appendix~\ref{app:scope}, item~4). Its deficit is positive in all $18$ cell
+means (above $0.05$ in $9$), yet the gap is negative in $17$ of the $18$ and
+beyond the floor in $7$ of the $9$ (worst: VGG-16-BN, $\eps{=}0.2$,
+$D{=}0.117$, $\Delta=-10.2$\,pp). With the ceiling restored this is not a
+counterexample but a confirmation: the $2000$-shot ceiling was archived for the
+three original surrogates only (pooled $81.7/94.9/98.9$), and on exactly those
+tuned direct is $72.4/93.3/98.8$---headroom $9.3/1.6/0.1$\,pp (per surrogate
+$8.1$--$11.6$ / $0.9$--$2.3$ / $0.1$--$0.2$). At $\eps{=}0.2$ and $0.3$
+factor~(b) binds, at $\eps{=}0.1$ factor~(a) fails ($D{=}0.011<0.02$), so the
+two-factor rule predicts no gain at any budget, as observed. What the arm does
+kill is the one-line reading that a positive deficit alone would pay.
 
 \paragraph{RNG-policy sensitivity.} The same run re-implements the diagonal's
 \texttt{reuse\_lws}, \texttt{direct} and \texttt{direct\_lr0.05} under a
@@ -1208,7 +1194,11 @@ are trained). Against the archive, at the $3$-seed-mean cell level the
 deviations have sd $1.2/1.5/1.0$\,pp, median $|\Delta|=0.17/0.70/0.34$\,pp, and
 $3/5/2$ of $18$ cells move by more than $1.2$\,pp (max $4.1$), while the row
 means move by less than $0.5$\,pp (scale-up $-$ direct $+0.9/+9.8/+14.7$ here
-against $+1.4/+9.5/+15.1$ archived). The $1.2$\,pp floor is thus a same-process
+against $+1.4/+9.5/+15.1$ archived). The replication is effectively over five
+surrogates: on ConvNeXt-T all three arms reproduced the archive bit-for-bit
+($9/9$ cells each, so its deviations are structural zeros); dropping it leaves
+the picture unchanged (sd $1.3/1.6/1.1$\,pp, the same $3/5/2$ of $15$ cells
+beyond the floor). The $1.2$\,pp floor is thus a same-process
 rule: aggregate claims are stable to the RNG policy, cell-level differences of
 one to two pp are not, in line with the seed-level sd of \S\ref{sec:exp}.
 
@@ -1241,7 +1231,8 @@ numbering is maintained so that cross-references from the text remain valid.
         pays off in multi-budget deployment, not in beating a tuned
         single-budget baseline. The missing arm closes the tuning asymmetry: at
         lr $0.05$ scale-up also loses to tuned direct at every budget
-        ($-4.7/-5.1/-1.8$\,pp, $0/18$ positive), and a warm-start-then-finetune
+        ($-4.7/-5.1/-1.8$\,pp; $1/0/3$ of $18$ positive, none beyond the floor),
+        and a warm-start-then-finetune
         arm ties scale-up ($+0.2/+1.2/-0.0$\,pp; Appendix~\ref{app:missing});
   \item \textbf{Norm scope}: all headline results are $L_\infty$. An
         $L_2$ spot-check (Table~\ref{tab:l2}) finds direct-$L_2$ and
@@ -1257,10 +1248,12 @@ numbering is maintained so that cross-references from the text remain valid.
         which makes the sub-floor entries of Table~\ref{tab:clipdown} ties; the
         same-process control of Table~\ref{tab:cifar}, which shares one
         evaluation pass, is unaffected. A replication under a different RNG
-        policy moves $3$--$5$ of $18$ cell means by more than $1.2$\,pp (max
-        $4.1$) while the row aggregates move by under $0.5$\,pp
+        policy moves $3$, $5$ and $2$ of $18$ cell means (per arm) by more than
+        $1.2$\,pp (max $4.1$) while the row aggregates move by under $0.5$\,pp
         (Appendix~\ref{app:missing}): the floor is a same-process rule, not a
-        cross-protocol bound.
+        cross-protocol bound. The count of $18$ row cells beyond the floor is
+        $16$ at $1.2$\,pp, $12$ at $2$\,pp, $9$ at $3$\,pp and $8$ at $4$\,pp, so
+        the headline is not an artefact of the $1.2$ choice.
   \item \textbf{Not budget-agnostic}: across the six optimizers of
         Table~\ref{tab:diagonal} the primitive's own effect spans $-3.8$ to
         $+35.0$\,pp, and two rows (FFA, GDUAP) lose by more than the floor. The

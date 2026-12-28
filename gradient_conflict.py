@@ -18,7 +18,7 @@ gradient_conflict.py — 元训练内循环梯度余弦冲突矩阵（Wave 1 / �
 用法:
   python gradient_conflict.py --model_subset 3m \
       --data_split train --data_seed 42 --epsilon 0.05 --grad_samples 32 \
-      --data_root /data/public/imagenet-mini --out_dir results_wave0
+      --data_root /path/to/data/imagenet-mini --out_dir results_wave0
 
 输出: results_wave0/grad_conflict_{3m|4m|4md}.json
 
@@ -153,7 +153,7 @@ def parse_args():
                    help="surrogate 集合: 3/3m=[r18,r34,r50]; 4m=+vgg16_bn; 4md=+densenet121")
     p.add_argument("--checkpoint", type=str, default=None,
                    help="默认按 subset 选择修复协议 ensemble checkpoint")
-    p.add_argument("--data_root", type=str, default="/data/public/imagenet-mini")
+    p.add_argument("--data_root", type=str, default="/path/to/data/imagenet-mini")
     p.add_argument("--data_split", type=str, default="train", choices=["train", "val"],
                    help="计算梯度所用的数据 split（默认 train，与元训练口径一致）")
     p.add_argument("--data_seed", type=int, default=42)

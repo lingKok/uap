@@ -43,7 +43,7 @@ def train_single_model(
     ])
     transform_test = transforms.Compose([transforms.ToTensor()])
 
-    data_root = os.environ.get("DATA_ROOT", "/data/public/cifar")
+    data_root = os.environ.get("DATA_ROOT", "/path/to/data/cifar")
     train_set = datasets.CIFAR10(root=data_root, train=True, download=False, transform=transform_train)
     test_set = datasets.CIFAR10(root=data_root, train=False, download=False, transform=transform_test)
 

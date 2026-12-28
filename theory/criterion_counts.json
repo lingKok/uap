@@ -105,6 +105,18 @@
    "deficit": 0.12
   }
  ],
+ "theta0.05_90_excl_convnext": {
+  "n": 90,
+  "violations": 2,
+  "converse": 5,
+  "both": 83
+ },
+ "theta0.02_90_excl_convnext": {
+  "n": 90,
+  "violations": 0,
+  "converse": 6,
+  "both": 84
+ },
  "viol_005_324_by_opt": {
   "uap2017": 4,
   "tsc": 7
