@@ -63,6 +63,7 @@ python make_tables.py                 # writes paper/tables/*.tex
 python make_figures.py                # writes paper/figs/*.pdf and *.png
 python theory/make_walk_tables.py     # App. F macros/tables from results_*
 python theory/analyze_criterion.py    # the criterion counts of Sec. 5
+python theory/make_theory_fig.py      # Fig. 1/4, the minimal-model simulation
 ```
 
 Expected output: 12 table files plus `figs/clipfrac_scatter.pdf`,
