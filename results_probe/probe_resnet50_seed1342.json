@@ -1,0 +1,205 @@
+{
+  "surrogate": "resnet50",
+  "seed": 1342,
+  "dataset": "imagenet",
+  "K": 4,
+  "T_probe": [
+    5,
+    10,
+    20
+  ],
+  "cells": {
+    "sgd_lr0.01|0.1": {
+      "eps": 0.1,
+      "eta": 0.01,
+      "T": 200,
+      "sat_hat": 0.0,
+      "probe_T": {
+        "5": 0.0,
+        "10": 0.0,
+        "20": 0.061071693897247314
+      },
+      "mu_abs_mean": 0.002498595044016838,
+      "sigma_mean": 0.002215496264398098,
+      "sat_true": 0.5334887504577637
+    },
+    "sgd_lr0.01|0.2": {
+      "eps": 0.2,
+      "eta": 0.01,
+      "T": 200,
+      "sat_hat": 0.0,
+      "probe_T": {
+        "5": 0.0,
+        "10": 0.0,
+        "20": 0.0
+      },
+      "mu_abs_mean": 0.002695302478969097,
+      "sigma_mean": 0.0023333963472396135,
+      "sat_true": 0.12711256742477417
+    },
+    "sgd_lr0.01|0.3": {
+      "eps": 0.3,
+      "eta": 0.01,
+      "T": 200,
+      "sat_hat": 0.0,
+      "probe_T": {
+        "5": 0.0,
+        "10": 0.0,
+        "20": 0.0
+      },
+      "mu_abs_mean": 0.0018765376880764961,
+      "sigma_mean": 0.002020096406340599,
+      "sat_true": 0.027224170044064522
+    },
+    "uap2017|0.1": {
+      "eps": 0.1,
+      "eta": 0.02,
+      "T": 200,
+      "sat_hat": 1.6601363313384354e-05,
+      "probe_T": {},
+      "mu_abs_mean": 0.002308841561898589,
+      "sigma_mean": 0.002524944022297859,
+      "sat_true": 0.08367878198623657
+    },
+    "uap2017|0.2": {
+      "eps": 0.2,
+      "eta": 0.02,
+      "T": 200,
+      "sat_hat": 8.135654752550181e-06,
+      "probe_T": {},
+      "mu_abs_mean": 0.0019456103909760714,
+      "sigma_mean": 0.002524811076000333,
+      "sat_true": 0.003162202425301075
+    },
+    "uap2017|0.3": {
+      "eps": 0.3,
+      "eta": 0.02,
+      "T": 200,
+      "sat_hat": 0.0,
+      "probe_T": {},
+      "mu_abs_mean": 0.0019286152673885226,
+      "sigma_mean": 0.0021128286607563496,
+      "sat_true": 0.00015279548824764788
+    },
+    "ffa|0.1": {
+      "eps": 0.1,
+      "eta": null,
+      "T": 200,
+      "sat_hat": null,
+      "probe_T": {},
+      "mu_abs_mean": null,
+      "sigma_mean": null,
+      "sat_true": 0.999647855758667
+    },
+    "ffa|0.2": {
+      "eps": 0.2,
+      "eta": null,
+      "T": 200,
+      "sat_hat": null,
+      "probe_T": {},
+      "mu_abs_mean": null,
+      "sigma_mean": null,
+      "sat_true": 0.9950640201568604
+    },
+    "ffa|0.3": {
+      "eps": 0.3,
+      "eta": null,
+      "T": 200,
+      "sat_hat": null,
+      "probe_T": {},
+      "mu_abs_mean": null,
+      "sigma_mean": null,
+      "sat_true": 0.9860225319862366
+    },
+    "gduap|0.1": {
+      "eps": 0.1,
+      "eta": null,
+      "T": 200,
+      "sat_hat": null,
+      "probe_T": {},
+      "mu_abs_mean": null,
+      "sigma_mean": null,
+      "sat_true": 1.0
+    },
+    "gduap|0.2": {
+      "eps": 0.2,
+      "eta": null,
+      "T": 200,
+      "sat_hat": null,
+      "probe_T": {},
+      "mu_abs_mean": null,
+      "sigma_mean": null,
+      "sat_true": 1.0
+    },
+    "gduap|0.3": {
+      "eps": 0.3,
+      "eta": null,
+      "T": 200,
+      "sat_hat": null,
+      "probe_T": {},
+      "mu_abs_mean": null,
+      "sigma_mean": null,
+      "sat_true": 1.0
+    },
+    "dmuap|0.1": {
+      "eps": 0.1,
+      "eta": null,
+      "T": null,
+      "sat_hat": null,
+      "probe_T": {},
+      "mu_abs_mean": null,
+      "sigma_mean": null,
+      "sat_true": 0.5553850531578064
+    },
+    "dmuap|0.2": {
+      "eps": 0.2,
+      "eta": null,
+      "T": null,
+      "sat_hat": null,
+      "probe_T": {},
+      "mu_abs_mean": null,
+      "sigma_mean": null,
+      "sat_true": 0.3490845561027527
+    },
+    "dmuap|0.3": {
+      "eps": 0.3,
+      "eta": null,
+      "T": null,
+      "sat_hat": null,
+      "probe_T": {},
+      "mu_abs_mean": null,
+      "sigma_mean": null,
+      "sat_true": 0.2652197480201721
+    },
+    "tsc|0.1": {
+      "eps": 0.1,
+      "eta": 0.01,
+      "T": 200,
+      "sat_hat": 0.0,
+      "probe_T": {},
+      "mu_abs_mean": 0.0018413187935948372,
+      "sigma_mean": 0.0015934300608932972,
+      "sat_true": 0.9157100319862366
+    },
+    "tsc|0.2": {
+      "eps": 0.2,
+      "eta": 0.01,
+      "T": 200,
+      "sat_hat": 0.0,
+      "probe_T": {},
+      "mu_abs_mean": 0.0024166652001440525,
+      "sigma_mean": 0.002837701002135873,
+      "sat_true": 0.7978315949440002
+    },
+    "tsc|0.3": {
+      "eps": 0.3,
+      "eta": 0.01,
+      "T": 200,
+      "sat_hat": 0.0,
+      "probe_T": {},
+      "mu_abs_mean": 0.002269050804898143,
+      "sigma_mean": 0.002127026440575719,
+      "sat_true": 0.6941964030265808
+    }
+  }
+}

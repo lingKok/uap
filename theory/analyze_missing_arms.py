@@ -153,6 +153,8 @@ def main():
             rows[("reuse_lws", e)].append(vals["reuse_lws"])
             rows[("warmft_lws", e)].append(vals["warmft_lws"])
             rows[("direct", e)].append(vals["direct"])
+            if "direct_lr0.05" in vals:
+                rows[("direct_lr0.05", e)].append(vals["direct_lr0.05"])
             paired[("warmft_lws", "direct", e)].append(vals["warmft_lws"] - vals["direct"])
             paired[("warmft_lws", "reuse_lws", e)].append(vals["warmft_lws"] - vals["reuse_lws"])
             paired[("reuse_lws", "direct", e)].append(vals["reuse_lws"] - vals["direct"])

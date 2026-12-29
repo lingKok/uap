@@ -45,384 +45,384 @@
       "0.1": {
         "pereps": {
           "resnet18": {
-            "fr_all": 0.8985,
-            "asr_correct": 0.0,
-            "sat_frac": 0.6975911855697632
+            "fr_all": 0.851,
+            "asr_correct": 0.8444084278768234,
+            "sat_frac": 0.9013671875
           },
           "resnet34": {
-            "fr_all": 0.889,
-            "asr_correct": 0.03982300884955752,
-            "sat_frac": 0.6975911855697632
+            "fr_all": 0.837,
+            "asr_correct": 0.8310085836909872,
+            "sat_frac": 0.9013671875
           },
           "resnet50": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.6975911855697632
+            "fr_all": 0.85,
+            "asr_correct": 0.8454496499730748,
+            "sat_frac": 0.9013671875
           },
           "vgg16_bn": {
-            "fr_all": 0.9065,
-            "asr_correct": 0.0,
-            "sat_frac": 0.6975911855697632
+            "fr_all": 0.8935,
+            "asr_correct": 0.8916309012875536,
+            "sat_frac": 0.9013671875
           },
           "densenet121": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.6975911855697632
+            "fr_all": 0.6115,
+            "asr_correct": 0.5785953177257525,
+            "sat_frac": 0.9013671875
           },
           "resnet101": {
-            "fr_all": 0.8935,
-            "asr_correct": 0.0,
-            "sat_frac": 0.6975911855697632
+            "fr_all": 0.851,
+            "asr_correct": 0.8459488272921108,
+            "sat_frac": 0.9013671875
           },
           "mobilenet_v2": {
-            "fr_all": 0.8995,
-            "asr_correct": 0.0,
-            "sat_frac": 0.6975911855697632
+            "fr_all": 0.8225,
+            "asr_correct": 0.8050694025347013,
+            "sat_frac": 0.9013671875
           },
           "shufflenet_v2_x1_0": {
-            "fr_all": 1.0,
-            "asr_correct": null,
-            "sat_frac": 0.6975911855697632
+            "fr_all": 0.814,
+            "asr_correct": 0.7944272445820434,
+            "sat_frac": 0.9013671875
           }
         },
         "clipdown": {
           "resnet18": {
-            "fr_all": 0.8985,
-            "asr_correct": 0.0,
-            "sat_frac": 0.6910807490348816
+            "fr_all": 0.792,
+            "asr_correct": 0.7817396002160995,
+            "sat_frac": 0.8658854365348816
           },
           "resnet34": {
-            "fr_all": 0.8885,
-            "asr_correct": 0.048672566371681415,
-            "sat_frac": 0.6910807490348816
+            "fr_all": 0.7675,
+            "asr_correct": 0.7569742489270386,
+            "sat_frac": 0.8658854365348816
           },
           "resnet50": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.6910807490348816
+            "fr_all": 0.7815,
+            "asr_correct": 0.7743672590199246,
+            "sat_frac": 0.8658854365348816
           },
           "vgg16_bn": {
-            "fr_all": 0.9065,
-            "asr_correct": 0.0,
-            "sat_frac": 0.6910807490348816
+            "fr_all": 0.892,
+            "asr_correct": 0.8900214592274678,
+            "sat_frac": 0.8658854365348816
           },
           "densenet121": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.6910807490348816
+            "fr_all": 0.5605,
+            "asr_correct": 0.5239687848383501,
+            "sat_frac": 0.8658854365348816
           },
           "resnet101": {
-            "fr_all": 0.8935,
-            "asr_correct": 0.0,
-            "sat_frac": 0.6910807490348816
+            "fr_all": 0.7945,
+            "asr_correct": 0.7883795309168443,
+            "sat_frac": 0.8658854365348816
           },
           "mobilenet_v2": {
-            "fr_all": 0.8995,
-            "asr_correct": 0.0,
-            "sat_frac": 0.6910807490348816
+            "fr_all": 0.807,
+            "asr_correct": 0.7851538925769463,
+            "sat_frac": 0.8658854365348816
           },
           "shufflenet_v2_x1_0": {
-            "fr_all": 1.0,
-            "asr_correct": null,
-            "sat_frac": 0.6910807490348816
+            "fr_all": 0.741,
+            "asr_correct": 0.7108359133126935,
+            "sat_frac": 0.8658854365348816
           }
         },
         "scaleup": {
           "resnet18": {
-            "fr_all": 0.8985,
-            "asr_correct": 0.0,
-            "sat_frac": 0.8863932490348816
+            "fr_all": 0.8555,
+            "asr_correct": 0.8508914100486223,
+            "sat_frac": 0.9860026240348816
           },
           "resnet34": {
-            "fr_all": 0.8875,
-            "asr_correct": 0.030973451327433628,
-            "sat_frac": 0.8863932490348816
+            "fr_all": 0.854,
+            "asr_correct": 0.8492489270386266,
+            "sat_frac": 0.9860026240348816
           },
           "resnet50": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.8863932490348816
+            "fr_all": 0.863,
+            "asr_correct": 0.8610662358642972,
+            "sat_frac": 0.9860026240348816
           },
           "vgg16_bn": {
-            "fr_all": 0.9065,
-            "asr_correct": 0.0,
-            "sat_frac": 0.8863932490348816
+            "fr_all": 0.892,
+            "asr_correct": 0.8900214592274678,
+            "sat_frac": 0.9860026240348816
           },
           "densenet121": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.8863932490348816
+            "fr_all": 0.599,
+            "asr_correct": 0.5668896321070234,
+            "sat_frac": 0.9860026240348816
           },
           "resnet101": {
-            "fr_all": 0.8935,
-            "asr_correct": 0.0,
-            "sat_frac": 0.8863932490348816
+            "fr_all": 0.86,
+            "asr_correct": 0.855543710021322,
+            "sat_frac": 0.9860026240348816
           },
           "mobilenet_v2": {
-            "fr_all": 0.8995,
-            "asr_correct": 0.0,
-            "sat_frac": 0.8863932490348816
+            "fr_all": 0.819,
+            "asr_correct": 0.8014484007242003,
+            "sat_frac": 0.9860026240348816
           },
           "shufflenet_v2_x1_0": {
-            "fr_all": 1.0,
-            "asr_correct": null,
-            "sat_frac": 0.8863932490348816
+            "fr_all": 0.8185,
+            "asr_correct": 0.7981424148606812,
+            "sat_frac": 0.9860026240348816
           }
         }
       },
       "0.2": {
         "pereps": {
           "resnet18": {
-            "fr_all": 0.8985,
-            "asr_correct": 0.0,
-            "sat_frac": 0.453125
+            "fr_all": 0.8865,
+            "asr_correct": 0.8914100486223663,
+            "sat_frac": 0.6588541865348816
           },
           "resnet34": {
-            "fr_all": 0.888,
-            "asr_correct": 0.04424778761061947,
-            "sat_frac": 0.453125
+            "fr_all": 0.877,
+            "asr_correct": 0.8739270386266095,
+            "sat_frac": 0.6588541865348816
           },
           "resnet50": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.453125
+            "fr_all": 0.869,
+            "asr_correct": 0.8707592891760905,
+            "sat_frac": 0.6588541865348816
           },
           "vgg16_bn": {
-            "fr_all": 0.9065,
-            "asr_correct": 0.0,
-            "sat_frac": 0.453125
+            "fr_all": 0.8995,
+            "asr_correct": 0.9028969957081545,
+            "sat_frac": 0.6588541865348816
           },
           "densenet121": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.453125
+            "fr_all": 0.8435,
+            "asr_correct": 0.8322185061315496,
+            "sat_frac": 0.6588541865348816
           },
           "resnet101": {
-            "fr_all": 0.8935,
-            "asr_correct": 0.0,
-            "sat_frac": 0.453125
+            "fr_all": 0.8695,
+            "asr_correct": 0.8651385927505331,
+            "sat_frac": 0.6588541865348816
           },
           "mobilenet_v2": {
-            "fr_all": 0.8995,
-            "asr_correct": 0.0,
-            "sat_frac": 0.453125
+            "fr_all": 0.7765,
+            "asr_correct": 0.7634278817139408,
+            "sat_frac": 0.6588541865348816
           },
           "shufflenet_v2_x1_0": {
-            "fr_all": 1.0,
-            "asr_correct": null,
-            "sat_frac": 0.453125
+            "fr_all": 0.8605,
+            "asr_correct": 0.8513931888544891,
+            "sat_frac": 0.6588541865348816
           }
         },
         "clipdown": {
           "resnet18": {
-            "fr_all": 0.8985,
-            "asr_correct": 0.0,
-            "sat_frac": 0.4293619990348816
+            "fr_all": 0.8885,
+            "asr_correct": 0.8843868179362506,
+            "sat_frac": 0.7275390625
           },
           "resnet34": {
-            "fr_all": 0.888,
-            "asr_correct": 0.04424778761061947,
-            "sat_frac": 0.4293619990348816
+            "fr_all": 0.8895,
+            "asr_correct": 0.8873390557939914,
+            "sat_frac": 0.7275390625
           },
           "resnet50": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.4293619990348816
+            "fr_all": 0.8745,
+            "asr_correct": 0.8739903069466882,
+            "sat_frac": 0.7275390625
           },
           "vgg16_bn": {
-            "fr_all": 0.9065,
-            "asr_correct": 0.0,
-            "sat_frac": 0.4293619990348816
+            "fr_all": 0.8935,
+            "asr_correct": 0.8916309012875536,
+            "sat_frac": 0.7275390625
           },
           "densenet121": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.4293619990348816
+            "fr_all": 0.8735,
+            "asr_correct": 0.8634336677814939,
+            "sat_frac": 0.7275390625
           },
           "resnet101": {
-            "fr_all": 0.8935,
-            "asr_correct": 0.0,
-            "sat_frac": 0.4293619990348816
+            "fr_all": 0.892,
+            "asr_correct": 0.8901918976545842,
+            "sat_frac": 0.7275390625
           },
           "mobilenet_v2": {
-            "fr_all": 0.8995,
-            "asr_correct": 0.0,
-            "sat_frac": 0.4293619990348816
+            "fr_all": 0.871,
+            "asr_correct": 0.8630054315027158,
+            "sat_frac": 0.7275390625
           },
           "shufflenet_v2_x1_0": {
-            "fr_all": 1.0,
-            "asr_correct": null,
-            "sat_frac": 0.4293619990348816
+            "fr_all": 0.8825,
+            "asr_correct": 0.8736842105263158,
+            "sat_frac": 0.7275390625
           }
         },
         "scaleup": {
           "resnet18": {
-            "fr_all": 0.8985,
-            "asr_correct": 0.0,
-            "sat_frac": 0.8863932490348816
+            "fr_all": 0.889,
+            "asr_correct": 0.8854673149648838,
+            "sat_frac": 0.9860026240348816
           },
           "resnet34": {
-            "fr_all": 0.888,
-            "asr_correct": 0.03982300884955752,
-            "sat_frac": 0.8863932490348816
+            "fr_all": 0.891,
+            "asr_correct": 0.8884120171673819,
+            "sat_frac": 0.9860026240348816
           },
           "resnet50": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.8863932490348816
+            "fr_all": 0.888,
+            "asr_correct": 0.8874528809908454,
+            "sat_frac": 0.9860026240348816
           },
           "vgg16_bn": {
-            "fr_all": 0.9065,
-            "asr_correct": 0.0,
-            "sat_frac": 0.8863932490348816
+            "fr_all": 0.8935,
+            "asr_correct": 0.8916309012875536,
+            "sat_frac": 0.9860026240348816
           },
           "densenet121": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.8863932490348816
+            "fr_all": 0.881,
+            "asr_correct": 0.8717948717948718,
+            "sat_frac": 0.9860026240348816
           },
           "resnet101": {
-            "fr_all": 0.8935,
-            "asr_correct": 0.0,
-            "sat_frac": 0.8863932490348816
+            "fr_all": 0.8925,
+            "asr_correct": 0.8901918976545842,
+            "sat_frac": 0.9860026240348816
           },
           "mobilenet_v2": {
-            "fr_all": 0.8995,
-            "asr_correct": 0.0,
-            "sat_frac": 0.8863932490348816
+            "fr_all": 0.8455,
+            "asr_correct": 0.8340374170187085,
+            "sat_frac": 0.9860026240348816
           },
           "shufflenet_v2_x1_0": {
-            "fr_all": 1.0,
-            "asr_correct": null,
-            "sat_frac": 0.8863932490348816
+            "fr_all": 0.8845,
+            "asr_correct": 0.8755417956656347,
+            "sat_frac": 0.9860026240348816
           }
         }
       },
       "0.3": {
         "pereps": {
           "resnet18": {
-            "fr_all": 0.8985,
-            "asr_correct": 0.0,
-            "sat_frac": 0.2747395932674408
+            "fr_all": 0.8935,
+            "asr_correct": 0.8897893030794165,
+            "sat_frac": 0.6165364980697632
           },
           "resnet34": {
-            "fr_all": 0.8875,
-            "asr_correct": 0.03982300884955752,
-            "sat_frac": 0.2747395932674408
+            "fr_all": 0.8915,
+            "asr_correct": 0.8894849785407726,
+            "sat_frac": 0.6165364980697632
           },
           "resnet50": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.2747395932674408
+            "fr_all": 0.8765,
+            "asr_correct": 0.877221324717286,
+            "sat_frac": 0.6165364980697632
           },
           "vgg16_bn": {
-            "fr_all": 0.9065,
-            "asr_correct": 0.0,
-            "sat_frac": 0.2747395932674408
+            "fr_all": 0.8935,
+            "asr_correct": 0.8916309012875536,
+            "sat_frac": 0.6165364980697632
           },
           "densenet121": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.2747395932674408
+            "fr_all": 0.89,
+            "asr_correct": 0.8823857302118172,
+            "sat_frac": 0.6165364980697632
           },
           "resnet101": {
-            "fr_all": 0.8935,
-            "asr_correct": 0.0,
-            "sat_frac": 0.2747395932674408
+            "fr_all": 0.893,
+            "asr_correct": 0.8912579957356077,
+            "sat_frac": 0.6165364980697632
           },
           "mobilenet_v2": {
-            "fr_all": 0.8995,
-            "asr_correct": 0.0,
-            "sat_frac": 0.2747395932674408
+            "fr_all": 0.881,
+            "asr_correct": 0.8744719372359686,
+            "sat_frac": 0.6165364980697632
           },
           "shufflenet_v2_x1_0": {
-            "fr_all": 1.0,
-            "asr_correct": null,
-            "sat_frac": 0.2747395932674408
+            "fr_all": 0.8905,
+            "asr_correct": 0.8829721362229103,
+            "sat_frac": 0.6165364980697632
           }
         },
         "clipdown": {
           "resnet18": {
-            "fr_all": 0.8985,
-            "asr_correct": 0.0,
-            "sat_frac": 0.2747395932674408
+            "fr_all": 0.8935,
+            "asr_correct": 0.8897893030794165,
+            "sat_frac": 0.6165364980697632
           },
           "resnet34": {
-            "fr_all": 0.8875,
-            "asr_correct": 0.03982300884955752,
-            "sat_frac": 0.2747395932674408
+            "fr_all": 0.8915,
+            "asr_correct": 0.8894849785407726,
+            "sat_frac": 0.6165364980697632
           },
           "resnet50": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.2747395932674408
+            "fr_all": 0.8765,
+            "asr_correct": 0.877221324717286,
+            "sat_frac": 0.6165364980697632
           },
           "vgg16_bn": {
-            "fr_all": 0.9065,
-            "asr_correct": 0.0,
-            "sat_frac": 0.2747395932674408
+            "fr_all": 0.8935,
+            "asr_correct": 0.8916309012875536,
+            "sat_frac": 0.6165364980697632
           },
           "densenet121": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.2747395932674408
+            "fr_all": 0.89,
+            "asr_correct": 0.8823857302118172,
+            "sat_frac": 0.6165364980697632
           },
           "resnet101": {
-            "fr_all": 0.8935,
-            "asr_correct": 0.0,
-            "sat_frac": 0.2747395932674408
+            "fr_all": 0.893,
+            "asr_correct": 0.8912579957356077,
+            "sat_frac": 0.6165364980697632
           },
           "mobilenet_v2": {
-            "fr_all": 0.8995,
-            "asr_correct": 0.0,
-            "sat_frac": 0.2747395932674408
+            "fr_all": 0.881,
+            "asr_correct": 0.8744719372359686,
+            "sat_frac": 0.6165364980697632
           },
           "shufflenet_v2_x1_0": {
-            "fr_all": 1.0,
-            "asr_correct": null,
-            "sat_frac": 0.2747395932674408
+            "fr_all": 0.8905,
+            "asr_correct": 0.8829721362229103,
+            "sat_frac": 0.6165364980697632
           }
         },
         "scaleup": {
           "resnet18": {
-            "fr_all": 0.8985,
-            "asr_correct": 0.0,
-            "sat_frac": 0.8863932490348816
+            "fr_all": 0.8605,
+            "asr_correct": 0.8616963803349541,
+            "sat_frac": 0.9860026240348816
           },
           "resnet34": {
-            "fr_all": 0.887,
-            "asr_correct": 0.03982300884955752,
-            "sat_frac": 0.8863932490348816
+            "fr_all": 0.8885,
+            "asr_correct": 0.8868025751072961,
+            "sat_frac": 0.9860026240348816
           },
           "resnet50": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.8863932490348816
+            "fr_all": 0.903,
+            "asr_correct": 0.9116855142703285,
+            "sat_frac": 0.9860026240348816
           },
           "vgg16_bn": {
-            "fr_all": 0.9065,
-            "asr_correct": 0.0,
-            "sat_frac": 0.8863932490348816
+            "fr_all": 0.8935,
+            "asr_correct": 0.8916309012875536,
+            "sat_frac": 0.9860026240348816
           },
           "densenet121": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.8863932490348816
+            "fr_all": 0.8895,
+            "asr_correct": 0.8823857302118172,
+            "sat_frac": 0.9860026240348816
           },
           "resnet101": {
             "fr_all": 0.8935,
-            "asr_correct": 0.0,
-            "sat_frac": 0.8863932490348816
+            "asr_correct": 0.8912579957356077,
+            "sat_frac": 0.9860026240348816
           },
           "mobilenet_v2": {
-            "fr_all": 0.8995,
-            "asr_correct": 0.0,
-            "sat_frac": 0.8863932490348816
+            "fr_all": 0.839,
+            "asr_correct": 0.8286059143029572,
+            "sat_frac": 0.9860026240348816
           },
           "shufflenet_v2_x1_0": {
-            "fr_all": 1.0,
-            "asr_correct": null,
-            "sat_frac": 0.8863932490348816
+            "fr_all": 0.876,
+            "asr_correct": 0.8755417956656347,
+            "sat_frac": 0.9860026240348816
           }
         }
       }
@@ -431,384 +431,384 @@
       "0.1": {
         "pereps": {
           "resnet18": {
-            "fr_all": 0.8985,
-            "asr_correct": 0.0,
-            "sat_frac": 0.8229166865348816
+            "fr_all": 0.829,
+            "asr_correct": 0.8227984873041599,
+            "sat_frac": 0.9322916865348816
           },
           "resnet34": {
-            "fr_all": 0.888,
-            "asr_correct": 0.03982300884955752,
-            "sat_frac": 0.8229166865348816
+            "fr_all": 0.821,
+            "asr_correct": 0.8149141630901288,
+            "sat_frac": 0.9322916865348816
           },
           "resnet50": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.8229166865348816
+            "fr_all": 0.819,
+            "asr_correct": 0.81421647819063,
+            "sat_frac": 0.9322916865348816
           },
           "vgg16_bn": {
-            "fr_all": 0.9065,
-            "asr_correct": 0.0,
-            "sat_frac": 0.8229166865348816
+            "fr_all": 0.8845,
+            "asr_correct": 0.8825107296137339,
+            "sat_frac": 0.9322916865348816
           },
           "densenet121": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.8229166865348816
+            "fr_all": 0.696,
+            "asr_correct": 0.6700111482720178,
+            "sat_frac": 0.9322916865348816
           },
           "resnet101": {
-            "fr_all": 0.8935,
-            "asr_correct": 0.0,
-            "sat_frac": 0.8229166865348816
+            "fr_all": 0.8235,
+            "asr_correct": 0.8166311300639659,
+            "sat_frac": 0.9322916865348816
           },
           "mobilenet_v2": {
-            "fr_all": 0.8995,
-            "asr_correct": 0.0,
-            "sat_frac": 0.8229166865348816
+            "fr_all": 0.736,
+            "asr_correct": 0.7018708509354254,
+            "sat_frac": 0.9322916865348816
           },
           "shufflenet_v2_x1_0": {
-            "fr_all": 1.0,
-            "asr_correct": null,
-            "sat_frac": 0.8229166865348816
+            "fr_all": 0.767,
+            "asr_correct": 0.7386996904024767,
+            "sat_frac": 0.9322916865348816
           }
         },
         "clipdown": {
           "resnet18": {
-            "fr_all": 0.8985,
-            "asr_correct": 0.0,
-            "sat_frac": 0.765625
+            "fr_all": 0.7705,
+            "asr_correct": 0.7612101566720691,
+            "sat_frac": 0.7395833730697632
           },
           "resnet34": {
-            "fr_all": 0.888,
-            "asr_correct": 0.04424778761061947,
-            "sat_frac": 0.765625
+            "fr_all": 0.74,
+            "asr_correct": 0.73068669527897,
+            "sat_frac": 0.7395833730697632
           },
           "resnet50": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.765625
+            "fr_all": 0.786,
+            "asr_correct": 0.7819063004846527,
+            "sat_frac": 0.7395833730697632
           },
           "vgg16_bn": {
-            "fr_all": 0.9065,
-            "asr_correct": 0.0,
-            "sat_frac": 0.765625
+            "fr_all": 0.835,
+            "asr_correct": 0.8353004291845494,
+            "sat_frac": 0.7395833730697632
           },
           "densenet121": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.765625
+            "fr_all": 0.397,
+            "asr_correct": 0.3455964325529543,
+            "sat_frac": 0.7395833730697632
           },
           "resnet101": {
-            "fr_all": 0.8935,
-            "asr_correct": 0.0,
-            "sat_frac": 0.765625
+            "fr_all": 0.7835,
+            "asr_correct": 0.7761194029850746,
+            "sat_frac": 0.7395833730697632
           },
           "mobilenet_v2": {
-            "fr_all": 0.8995,
-            "asr_correct": 0.0,
-            "sat_frac": 0.765625
+            "fr_all": 0.6835,
+            "asr_correct": 0.6433313216656609,
+            "sat_frac": 0.7395833730697632
           },
           "shufflenet_v2_x1_0": {
-            "fr_all": 1.0,
-            "asr_correct": null,
-            "sat_frac": 0.765625
+            "fr_all": 0.8,
+            "asr_correct": 0.7801857585139319,
+            "sat_frac": 0.7395833730697632
           }
         },
         "scaleup": {
           "resnet18": {
-            "fr_all": 0.8985,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9166666865348816
+            "fr_all": 0.8425,
+            "asr_correct": 0.8363047001620746,
+            "sat_frac": 0.9947916865348816
           },
           "resnet34": {
-            "fr_all": 0.8875,
-            "asr_correct": 0.035398230088495575,
-            "sat_frac": 0.9166666865348816
+            "fr_all": 0.85,
+            "asr_correct": 0.8454935622317596,
+            "sat_frac": 0.9947916865348816
           },
           "resnet50": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9166666865348816
+            "fr_all": 0.815,
+            "asr_correct": 0.8120624663435649,
+            "sat_frac": 0.9947916865348816
           },
           "vgg16_bn": {
-            "fr_all": 0.9065,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9166666865348816
+            "fr_all": 0.8715,
+            "asr_correct": 0.869098712446352,
+            "sat_frac": 0.9947916865348816
           },
           "densenet121": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9166666865348816
+            "fr_all": 0.5735,
+            "asr_correct": 0.5351170568561873,
+            "sat_frac": 0.9947916865348816
           },
           "resnet101": {
-            "fr_all": 0.8935,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9166666865348816
+            "fr_all": 0.82,
+            "asr_correct": 0.8155650319829424,
+            "sat_frac": 0.9947916865348816
           },
           "mobilenet_v2": {
-            "fr_all": 0.8995,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9166666865348816
+            "fr_all": 0.8015,
+            "asr_correct": 0.7791188895594447,
+            "sat_frac": 0.9947916865348816
           },
           "shufflenet_v2_x1_0": {
-            "fr_all": 1.0,
-            "asr_correct": null,
-            "sat_frac": 0.9166666865348816
+            "fr_all": 0.757,
+            "asr_correct": 0.7312693498452012,
+            "sat_frac": 0.9947916865348816
           }
         }
       },
       "0.2": {
         "pereps": {
           "resnet18": {
-            "fr_all": 0.8985,
-            "asr_correct": 0.0,
-            "sat_frac": 0.5052083730697632
+            "fr_all": 0.8565,
+            "asr_correct": 0.8535926526202053,
+            "sat_frac": 0.640625
           },
           "resnet34": {
-            "fr_all": 0.8875,
-            "asr_correct": 0.03982300884955752,
-            "sat_frac": 0.5052083730697632
+            "fr_all": 0.8775,
+            "asr_correct": 0.8798283261802575,
+            "sat_frac": 0.640625
           },
           "resnet50": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.5052083730697632
+            "fr_all": 0.868,
+            "asr_correct": 0.8686052773290253,
+            "sat_frac": 0.640625
           },
           "vgg16_bn": {
-            "fr_all": 0.9065,
-            "asr_correct": 0.0,
-            "sat_frac": 0.5052083730697632
+            "fr_all": 0.8995,
+            "asr_correct": 0.9028969957081545,
+            "sat_frac": 0.640625
           },
           "densenet121": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.5052083730697632
+            "fr_all": 0.7465,
+            "asr_correct": 0.7324414715719063,
+            "sat_frac": 0.640625
           },
           "resnet101": {
-            "fr_all": 0.8935,
-            "asr_correct": 0.0,
-            "sat_frac": 0.5052083730697632
+            "fr_all": 0.858,
+            "asr_correct": 0.8539445628997868,
+            "sat_frac": 0.640625
           },
           "mobilenet_v2": {
-            "fr_all": 0.8995,
-            "asr_correct": 0.0,
-            "sat_frac": 0.5052083730697632
+            "fr_all": 0.8665,
+            "asr_correct": 0.8666264333132166,
+            "sat_frac": 0.640625
           },
           "shufflenet_v2_x1_0": {
-            "fr_all": 1.0,
-            "asr_correct": null,
-            "sat_frac": 0.5052083730697632
+            "fr_all": 0.8745,
+            "asr_correct": 0.8674922600619195,
+            "sat_frac": 0.640625
           }
         },
         "clipdown": {
           "resnet18": {
-            "fr_all": 0.8985,
-            "asr_correct": 0.0,
-            "sat_frac": 0.5572916865348816
+            "fr_all": 0.8775,
+            "asr_correct": 0.873581847649919,
+            "sat_frac": 0.4947916865348816
           },
           "resnet34": {
-            "fr_all": 0.8875,
-            "asr_correct": 0.048672566371681415,
-            "sat_frac": 0.5572916865348816
+            "fr_all": 0.8625,
+            "asr_correct": 0.8605150214592274,
+            "sat_frac": 0.4947916865348816
           },
           "resnet50": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.5572916865348816
+            "fr_all": 0.8665,
+            "asr_correct": 0.8675282714054927,
+            "sat_frac": 0.4947916865348816
           },
           "vgg16_bn": {
-            "fr_all": 0.9065,
-            "asr_correct": 0.0,
-            "sat_frac": 0.5572916865348816
+            "fr_all": 0.8985,
+            "asr_correct": 0.901824034334764,
+            "sat_frac": 0.4947916865348816
           },
           "densenet121": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.5572916865348816
+            "fr_all": 0.7825,
+            "asr_correct": 0.7675585284280937,
+            "sat_frac": 0.4947916865348816
           },
           "resnet101": {
-            "fr_all": 0.8935,
-            "asr_correct": 0.0,
-            "sat_frac": 0.5572916865348816
+            "fr_all": 0.8875,
+            "asr_correct": 0.8843283582089553,
+            "sat_frac": 0.4947916865348816
           },
           "mobilenet_v2": {
-            "fr_all": 0.8995,
-            "asr_correct": 0.0,
-            "sat_frac": 0.5572916865348816
+            "fr_all": 0.792,
+            "asr_correct": 0.7761013880506941,
+            "sat_frac": 0.4947916865348816
           },
           "shufflenet_v2_x1_0": {
-            "fr_all": 1.0,
-            "asr_correct": null,
-            "sat_frac": 0.5572916865348816
+            "fr_all": 0.885,
+            "asr_correct": 0.8773993808049536,
+            "sat_frac": 0.4947916865348816
           }
         },
         "scaleup": {
           "resnet18": {
-            "fr_all": 0.8985,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9166666865348816
+            "fr_all": 0.8885,
+            "asr_correct": 0.8843868179362506,
+            "sat_frac": 0.9947916865348816
           },
           "resnet34": {
             "fr_all": 0.886,
-            "asr_correct": 0.035398230088495575,
-            "sat_frac": 0.9166666865348816
+            "asr_correct": 0.8900214592274678,
+            "sat_frac": 0.9947916865348816
           },
           "resnet50": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9166666865348816
+            "fr_all": 0.8795,
+            "asr_correct": 0.8842218632202478,
+            "sat_frac": 0.9947916865348816
           },
           "vgg16_bn": {
-            "fr_all": 0.9065,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9166666865348816
+            "fr_all": 0.878,
+            "asr_correct": 0.878755364806867,
+            "sat_frac": 0.9947916865348816
           },
           "densenet121": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9166666865348816
+            "fr_all": 0.886,
+            "asr_correct": 0.8779264214046822,
+            "sat_frac": 0.9947916865348816
           },
           "resnet101": {
             "fr_all": 0.8935,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9166666865348816
+            "asr_correct": 0.8912579957356077,
+            "sat_frac": 0.9947916865348816
           },
           "mobilenet_v2": {
-            "fr_all": 0.8995,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9166666865348816
+            "fr_all": 0.857,
+            "asr_correct": 0.8436934218467109,
+            "sat_frac": 0.9947916865348816
           },
           "shufflenet_v2_x1_0": {
-            "fr_all": 1.0,
-            "asr_correct": null,
-            "sat_frac": 0.9166666865348816
+            "fr_all": 0.8785,
+            "asr_correct": 0.8755417956656347,
+            "sat_frac": 0.9947916865348816
           }
         }
       },
       "0.3": {
         "pereps": {
           "resnet18": {
-            "fr_all": 0.8985,
-            "asr_correct": 0.0,
-            "sat_frac": 0.421875
+            "fr_all": 0.88,
+            "asr_correct": 0.8762830902215019,
+            "sat_frac": 0.3020833432674408
           },
           "resnet34": {
-            "fr_all": 0.8885,
-            "asr_correct": 0.048672566371681415,
-            "sat_frac": 0.421875
+            "fr_all": 0.887,
+            "asr_correct": 0.8862660944206009,
+            "sat_frac": 0.3020833432674408
           },
           "resnet50": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.421875
+            "fr_all": 0.8845,
+            "asr_correct": 0.8890683898761443,
+            "sat_frac": 0.3020833432674408
           },
           "vgg16_bn": {
-            "fr_all": 0.9065,
-            "asr_correct": 0.0,
-            "sat_frac": 0.421875
+            "fr_all": 0.8995,
+            "asr_correct": 0.9028969957081545,
+            "sat_frac": 0.3020833432674408
           },
           "densenet121": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.421875
+            "fr_all": 0.8565,
+            "asr_correct": 0.8494983277591973,
+            "sat_frac": 0.3020833432674408
           },
           "resnet101": {
             "fr_all": 0.8935,
-            "asr_correct": 0.0,
-            "sat_frac": 0.421875
+            "asr_correct": 0.8907249466950959,
+            "sat_frac": 0.3020833432674408
           },
           "mobilenet_v2": {
-            "fr_all": 0.8995,
-            "asr_correct": 0.0,
-            "sat_frac": 0.421875
+            "fr_all": 0.8405,
+            "asr_correct": 0.832226916113458,
+            "sat_frac": 0.3020833432674408
           },
           "shufflenet_v2_x1_0": {
-            "fr_all": 1.0,
-            "asr_correct": null,
-            "sat_frac": 0.421875
+            "fr_all": 0.8925,
+            "asr_correct": 0.8854489164086687,
+            "sat_frac": 0.3020833432674408
           }
         },
         "clipdown": {
           "resnet18": {
-            "fr_all": 0.8985,
-            "asr_correct": 0.0,
-            "sat_frac": 0.421875
+            "fr_all": 0.88,
+            "asr_correct": 0.8762830902215019,
+            "sat_frac": 0.3020833432674408
           },
           "resnet34": {
-            "fr_all": 0.8885,
-            "asr_correct": 0.048672566371681415,
-            "sat_frac": 0.421875
+            "fr_all": 0.887,
+            "asr_correct": 0.8862660944206009,
+            "sat_frac": 0.3020833432674408
           },
           "resnet50": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.421875
+            "fr_all": 0.8845,
+            "asr_correct": 0.8890683898761443,
+            "sat_frac": 0.3020833432674408
           },
           "vgg16_bn": {
-            "fr_all": 0.9065,
-            "asr_correct": 0.0,
-            "sat_frac": 0.421875
+            "fr_all": 0.8995,
+            "asr_correct": 0.9028969957081545,
+            "sat_frac": 0.3020833432674408
           },
           "densenet121": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.421875
+            "fr_all": 0.8565,
+            "asr_correct": 0.8494983277591973,
+            "sat_frac": 0.3020833432674408
           },
           "resnet101": {
             "fr_all": 0.8935,
-            "asr_correct": 0.0,
-            "sat_frac": 0.421875
+            "asr_correct": 0.8907249466950959,
+            "sat_frac": 0.3020833432674408
           },
           "mobilenet_v2": {
-            "fr_all": 0.8995,
-            "asr_correct": 0.0,
-            "sat_frac": 0.421875
+            "fr_all": 0.8405,
+            "asr_correct": 0.832226916113458,
+            "sat_frac": 0.3020833432674408
           },
           "shufflenet_v2_x1_0": {
-            "fr_all": 1.0,
-            "asr_correct": null,
-            "sat_frac": 0.421875
+            "fr_all": 0.8925,
+            "asr_correct": 0.8854489164086687,
+            "sat_frac": 0.3020833432674408
           }
         },
         "scaleup": {
           "resnet18": {
-            "fr_all": 0.8985,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9166666865348816
+            "fr_all": 0.8735,
+            "asr_correct": 0.8703403565640194,
+            "sat_frac": 0.9947916865348816
           },
           "resnet34": {
-            "fr_all": 0.887,
-            "asr_correct": 0.04424778761061947,
-            "sat_frac": 0.9166666865348816
+            "fr_all": 0.8995,
+            "asr_correct": 0.9055793991416309,
+            "sat_frac": 0.9947916865348816
           },
           "resnet50": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9166666865348816
+            "fr_all": 0.9035,
+            "asr_correct": 0.9127625201938611,
+            "sat_frac": 0.9947916865348816
           },
           "vgg16_bn": {
-            "fr_all": 0.9065,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9166666865348816
+            "fr_all": 0.899,
+            "asr_correct": 0.9012875536480687,
+            "sat_frac": 0.9947916865348816
           },
           "densenet121": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9166666865348816
+            "fr_all": 0.893,
+            "asr_correct": 0.8851727982162765,
+            "sat_frac": 0.9947916865348816
           },
           "resnet101": {
             "fr_all": 0.8935,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9166666865348816
+            "asr_correct": 0.8912579957356077,
+            "sat_frac": 0.9947916865348816
           },
           "mobilenet_v2": {
-            "fr_all": 0.8995,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9166666865348816
+            "fr_all": 0.853,
+            "asr_correct": 0.8430899215449608,
+            "sat_frac": 0.9947916865348816
           },
           "shufflenet_v2_x1_0": {
-            "fr_all": 1.0,
-            "asr_correct": null,
-            "sat_frac": 0.9166666865348816
+            "fr_all": 0.895,
+            "asr_correct": 0.9021671826625387,
+            "sat_frac": 0.9947916865348816
           }
         }
       }
@@ -817,384 +817,384 @@
       "0.1": {
         "pereps": {
           "resnet18": {
-            "fr_all": 0.8985,
-            "asr_correct": 0.0,
-            "sat_frac": 0.5094401240348816
+            "fr_all": 0.5955,
+            "asr_correct": 0.5759049162614803,
+            "sat_frac": 0.1184895858168602
           },
           "resnet34": {
-            "fr_all": 0.8875,
-            "asr_correct": 0.022123893805309734,
-            "sat_frac": 0.5094401240348816
+            "fr_all": 0.542,
+            "asr_correct": 0.5209227467811158,
+            "sat_frac": 0.1184895858168602
           },
           "resnet50": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.5094401240348816
+            "fr_all": 0.6445,
+            "asr_correct": 0.630048465266559,
+            "sat_frac": 0.1184895858168602
           },
           "vgg16_bn": {
-            "fr_all": 0.9065,
-            "asr_correct": 0.0,
-            "sat_frac": 0.5094401240348816
+            "fr_all": 0.804,
+            "asr_correct": 0.8015021459227468,
+            "sat_frac": 0.1184895858168602
           },
           "densenet121": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.5094401240348816
+            "fr_all": 0.334,
+            "asr_correct": 0.27759197324414714,
+            "sat_frac": 0.1184895858168602
           },
           "resnet101": {
-            "fr_all": 0.8935,
-            "asr_correct": 0.0,
-            "sat_frac": 0.5094401240348816
+            "fr_all": 0.592,
+            "asr_correct": 0.5751599147121536,
+            "sat_frac": 0.1184895858168602
           },
           "mobilenet_v2": {
-            "fr_all": 0.8995,
-            "asr_correct": 0.0,
-            "sat_frac": 0.5094401240348816
+            "fr_all": 0.656,
+            "asr_correct": 0.6113458056729029,
+            "sat_frac": 0.1184895858168602
           },
           "shufflenet_v2_x1_0": {
-            "fr_all": 1.0,
-            "asr_correct": null,
-            "sat_frac": 0.5094401240348816
+            "fr_all": 0.598,
+            "asr_correct": 0.544891640866873,
+            "sat_frac": 0.1184895858168602
           }
         },
         "clipdown": {
           "resnet18": {
-            "fr_all": 0.8985,
-            "asr_correct": 0.0,
-            "sat_frac": 0.8046875
+            "fr_all": 0.5635,
+            "asr_correct": 0.5434900054024852,
+            "sat_frac": 0.1686197966337204
           },
           "resnet34": {
-            "fr_all": 0.89,
-            "asr_correct": 0.048672566371681415,
-            "sat_frac": 0.8046875
+            "fr_all": 0.529,
+            "asr_correct": 0.5080472103004292,
+            "sat_frac": 0.1686197966337204
           },
           "resnet50": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.8046875
+            "fr_all": 0.5855,
+            "asr_correct": 0.5702746365105008,
+            "sat_frac": 0.1686197966337204
           },
           "vgg16_bn": {
-            "fr_all": 0.9065,
-            "asr_correct": 0.0,
-            "sat_frac": 0.8046875
+            "fr_all": 0.79,
+            "asr_correct": 0.7870171673819742,
+            "sat_frac": 0.1686197966337204
           },
           "densenet121": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.8046875
+            "fr_all": 0.28,
+            "asr_correct": 0.21516164994425863,
+            "sat_frac": 0.1686197966337204
           },
           "resnet101": {
-            "fr_all": 0.8935,
-            "asr_correct": 0.0,
-            "sat_frac": 0.8046875
+            "fr_all": 0.5315,
+            "asr_correct": 0.5122601279317697,
+            "sat_frac": 0.1686197966337204
           },
           "mobilenet_v2": {
-            "fr_all": 0.8995,
-            "asr_correct": 0.0,
-            "sat_frac": 0.8046875
+            "fr_all": 0.5895,
+            "asr_correct": 0.5365117682558841,
+            "sat_frac": 0.1686197966337204
           },
           "shufflenet_v2_x1_0": {
-            "fr_all": 1.0,
-            "asr_correct": null,
-            "sat_frac": 0.8046875
+            "fr_all": 0.596,
+            "asr_correct": 0.5405572755417957,
+            "sat_frac": 0.1686197966337204
           }
         },
         "scaleup": {
           "resnet18": {
-            "fr_all": 0.8985,
-            "asr_correct": 0.0,
-            "sat_frac": 0.5784505605697632
+            "fr_all": 0.762,
+            "asr_correct": 0.7541869259859535,
+            "sat_frac": 0.3714192807674408
           },
           "resnet34": {
-            "fr_all": 0.89,
-            "asr_correct": 0.05752212389380531,
-            "sat_frac": 0.5784505605697632
+            "fr_all": 0.7375,
+            "asr_correct": 0.7296137339055794,
+            "sat_frac": 0.3714192807674408
           },
           "resnet50": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.5784505605697632
+            "fr_all": 0.77,
+            "asr_correct": 0.7641357027463651,
+            "sat_frac": 0.3714192807674408
           },
           "vgg16_bn": {
-            "fr_all": 0.9065,
-            "asr_correct": 0.0,
-            "sat_frac": 0.5784505605697632
+            "fr_all": 0.8805,
+            "asr_correct": 0.8835836909871244,
+            "sat_frac": 0.3714192807674408
           },
           "densenet121": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.5784505605697632
+            "fr_all": 0.4415,
+            "asr_correct": 0.39241917502787066,
+            "sat_frac": 0.3714192807674408
           },
           "resnet101": {
-            "fr_all": 0.8935,
-            "asr_correct": 0.0,
-            "sat_frac": 0.5784505605697632
+            "fr_all": 0.7555,
+            "asr_correct": 0.7494669509594882,
+            "sat_frac": 0.3714192807674408
           },
           "mobilenet_v2": {
-            "fr_all": 0.8995,
-            "asr_correct": 0.0,
-            "sat_frac": 0.5784505605697632
+            "fr_all": 0.7135,
+            "asr_correct": 0.6813518406759204,
+            "sat_frac": 0.3714192807674408
           },
           "shufflenet_v2_x1_0": {
-            "fr_all": 1.0,
-            "asr_correct": null,
-            "sat_frac": 0.5784505605697632
+            "fr_all": 0.746,
+            "asr_correct": 0.7157894736842105,
+            "sat_frac": 0.3714192807674408
           }
         }
       },
       "0.2": {
         "pereps": {
           "resnet18": {
-            "fr_all": 0.8985,
-            "asr_correct": 0.0,
-            "sat_frac": 0.453125
+            "fr_all": 0.7505,
+            "asr_correct": 0.7460831982712047,
+            "sat_frac": 0.0231119804084301
           },
           "resnet34": {
-            "fr_all": 0.8875,
-            "asr_correct": 0.03982300884955752,
-            "sat_frac": 0.453125
+            "fr_all": 0.7775,
+            "asr_correct": 0.773068669527897,
+            "sat_frac": 0.0231119804084301
           },
           "resnet50": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.453125
+            "fr_all": 0.7815,
+            "asr_correct": 0.7743672590199246,
+            "sat_frac": 0.0231119804084301
           },
           "vgg16_bn": {
-            "fr_all": 0.9065,
-            "asr_correct": 0.0,
-            "sat_frac": 0.453125
+            "fr_all": 0.877,
+            "asr_correct": 0.8771459227467812,
+            "sat_frac": 0.0231119804084301
           },
           "densenet121": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.453125
+            "fr_all": 0.529,
+            "asr_correct": 0.48885172798216275,
+            "sat_frac": 0.0231119804084301
           },
           "resnet101": {
-            "fr_all": 0.8935,
-            "asr_correct": 0.0,
-            "sat_frac": 0.453125
+            "fr_all": 0.7745,
+            "asr_correct": 0.7691897654584222,
+            "sat_frac": 0.0231119804084301
           },
           "mobilenet_v2": {
-            "fr_all": 0.8995,
-            "asr_correct": 0.0,
-            "sat_frac": 0.453125
+            "fr_all": 0.74,
+            "asr_correct": 0.712130356065178,
+            "sat_frac": 0.0231119804084301
           },
           "shufflenet_v2_x1_0": {
-            "fr_all": 1.0,
-            "asr_correct": null,
-            "sat_frac": 0.453125
+            "fr_all": 0.741,
+            "asr_correct": 0.7114551083591332,
+            "sat_frac": 0.0231119804084301
           }
         },
         "clipdown": {
           "resnet18": {
-            "fr_all": 0.8985,
-            "asr_correct": 0.0,
-            "sat_frac": 0.6246744990348816
+            "fr_all": 0.6515,
+            "asr_correct": 0.6369529983792545,
+            "sat_frac": 0.0035807292442768812
           },
           "resnet34": {
-            "fr_all": 0.8885,
-            "asr_correct": 0.05309734513274336,
-            "sat_frac": 0.6246744990348816
+            "fr_all": 0.6485,
+            "asr_correct": 0.6357296137339056,
+            "sat_frac": 0.0035807292442768812
           },
           "resnet50": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.6246744990348816
+            "fr_all": 0.68,
+            "asr_correct": 0.6677436725901993,
+            "sat_frac": 0.0035807292442768812
           },
           "vgg16_bn": {
-            "fr_all": 0.9065,
-            "asr_correct": 0.0,
-            "sat_frac": 0.6246744990348816
+            "fr_all": 0.836,
+            "asr_correct": 0.8336909871244635,
+            "sat_frac": 0.0035807292442768812
           },
           "densenet121": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.6246744990348816
+            "fr_all": 0.3375,
+            "asr_correct": 0.2792642140468227,
+            "sat_frac": 0.0035807292442768812
           },
           "resnet101": {
-            "fr_all": 0.8935,
-            "asr_correct": 0.0,
-            "sat_frac": 0.6246744990348816
+            "fr_all": 0.6375,
+            "asr_correct": 0.6257995735607675,
+            "sat_frac": 0.0035807292442768812
           },
           "mobilenet_v2": {
-            "fr_all": 0.8995,
-            "asr_correct": 0.0,
-            "sat_frac": 0.6246744990348816
+            "fr_all": 0.6575,
+            "asr_correct": 0.6155703077851539,
+            "sat_frac": 0.0035807292442768812
           },
           "shufflenet_v2_x1_0": {
-            "fr_all": 1.0,
-            "asr_correct": null,
-            "sat_frac": 0.6246744990348816
+            "fr_all": 0.66,
+            "asr_correct": 0.6173374613003096,
+            "sat_frac": 0.0035807292442768812
           }
         },
         "scaleup": {
           "resnet18": {
-            "fr_all": 0.8985,
-            "asr_correct": 0.0,
-            "sat_frac": 0.5784505605697632
+            "fr_all": 0.87,
+            "asr_correct": 0.8730415991356024,
+            "sat_frac": 0.3707682490348816
           },
           "resnet34": {
-            "fr_all": 0.8915,
-            "asr_correct": 0.05752212389380531,
-            "sat_frac": 0.5784505605697632
+            "fr_all": 0.87,
+            "asr_correct": 0.8648068669527897,
+            "sat_frac": 0.3707682490348816
           },
           "resnet50": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.5784505605697632
+            "fr_all": 0.875,
+            "asr_correct": 0.873451803984922,
+            "sat_frac": 0.3707682490348816
           },
           "vgg16_bn": {
-            "fr_all": 0.9065,
-            "asr_correct": 0.0,
-            "sat_frac": 0.5784505605697632
+            "fr_all": 0.8995,
+            "asr_correct": 0.9028969957081545,
+            "sat_frac": 0.3707682490348816
           },
           "densenet121": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.5784505605697632
+            "fr_all": 0.8495,
+            "asr_correct": 0.8400222965440357,
+            "sat_frac": 0.3707682490348816
           },
           "resnet101": {
-            "fr_all": 0.8935,
-            "asr_correct": 0.0,
-            "sat_frac": 0.5784505605697632
+            "fr_all": 0.883,
+            "asr_correct": 0.8800639658848614,
+            "sat_frac": 0.3707682490348816
           },
           "mobilenet_v2": {
-            "fr_all": 0.8995,
-            "asr_correct": 0.0,
-            "sat_frac": 0.5784505605697632
+            "fr_all": 0.864,
+            "asr_correct": 0.8533494266747134,
+            "sat_frac": 0.3707682490348816
           },
           "shufflenet_v2_x1_0": {
-            "fr_all": 1.0,
-            "asr_correct": null,
-            "sat_frac": 0.5784505605697632
+            "fr_all": 0.8775,
+            "asr_correct": 0.8662538699690403,
+            "sat_frac": 0.3707682490348816
           }
         }
       },
       "0.3": {
         "pereps": {
           "resnet18": {
-            "fr_all": 0.8985,
-            "asr_correct": 0.0,
-            "sat_frac": 0.3649088740348816
+            "fr_all": 0.654,
+            "asr_correct": 0.6391139924365208,
+            "sat_frac": 0.0
           },
           "resnet34": {
-            "fr_all": 0.8875,
-            "asr_correct": 0.04424778761061947,
-            "sat_frac": 0.3649088740348816
+            "fr_all": 0.6495,
+            "asr_correct": 0.6362660944206009,
+            "sat_frac": 0.0
           },
           "resnet50": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.3649088740348816
+            "fr_all": 0.6815,
+            "asr_correct": 0.6688206785137318,
+            "sat_frac": 0.0
           },
           "vgg16_bn": {
-            "fr_all": 0.9065,
-            "asr_correct": 0.0,
-            "sat_frac": 0.3649088740348816
+            "fr_all": 0.838,
+            "asr_correct": 0.8358369098712446,
+            "sat_frac": 0.0
           },
           "densenet121": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.3649088740348816
+            "fr_all": 0.3365,
+            "asr_correct": 0.27814938684503904,
+            "sat_frac": 0.0
           },
           "resnet101": {
-            "fr_all": 0.8935,
-            "asr_correct": 0.0,
-            "sat_frac": 0.3649088740348816
+            "fr_all": 0.638,
+            "asr_correct": 0.6263326226012793,
+            "sat_frac": 0.0
           },
           "mobilenet_v2": {
-            "fr_all": 0.8995,
-            "asr_correct": 0.0,
-            "sat_frac": 0.3649088740348816
+            "fr_all": 0.6585,
+            "asr_correct": 0.6167773083886542,
+            "sat_frac": 0.0
           },
           "shufflenet_v2_x1_0": {
-            "fr_all": 1.0,
-            "asr_correct": null,
-            "sat_frac": 0.3649088740348816
+            "fr_all": 0.663,
+            "asr_correct": 0.6204334365325077,
+            "sat_frac": 0.0
           }
         },
         "clipdown": {
           "resnet18": {
-            "fr_all": 0.8985,
-            "asr_correct": 0.0,
-            "sat_frac": 0.3649088740348816
+            "fr_all": 0.654,
+            "asr_correct": 0.6391139924365208,
+            "sat_frac": 0.0
           },
           "resnet34": {
-            "fr_all": 0.8875,
-            "asr_correct": 0.04424778761061947,
-            "sat_frac": 0.3649088740348816
+            "fr_all": 0.6495,
+            "asr_correct": 0.6362660944206009,
+            "sat_frac": 0.0
           },
           "resnet50": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.3649088740348816
+            "fr_all": 0.6815,
+            "asr_correct": 0.6688206785137318,
+            "sat_frac": 0.0
           },
           "vgg16_bn": {
-            "fr_all": 0.9065,
-            "asr_correct": 0.0,
-            "sat_frac": 0.3649088740348816
+            "fr_all": 0.838,
+            "asr_correct": 0.8358369098712446,
+            "sat_frac": 0.0
           },
           "densenet121": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.3649088740348816
+            "fr_all": 0.3365,
+            "asr_correct": 0.27814938684503904,
+            "sat_frac": 0.0
           },
           "resnet101": {
-            "fr_all": 0.8935,
-            "asr_correct": 0.0,
-            "sat_frac": 0.3649088740348816
+            "fr_all": 0.638,
+            "asr_correct": 0.6263326226012793,
+            "sat_frac": 0.0
           },
           "mobilenet_v2": {
-            "fr_all": 0.8995,
-            "asr_correct": 0.0,
-            "sat_frac": 0.3649088740348816
+            "fr_all": 0.6585,
+            "asr_correct": 0.6167773083886542,
+            "sat_frac": 0.0
           },
           "shufflenet_v2_x1_0": {
-            "fr_all": 1.0,
-            "asr_correct": null,
-            "sat_frac": 0.3649088740348816
+            "fr_all": 0.663,
+            "asr_correct": 0.6204334365325077,
+            "sat_frac": 0.0
           }
         },
         "scaleup": {
           "resnet18": {
-            "fr_all": 0.8985,
-            "asr_correct": 0.0,
-            "sat_frac": 0.5784505605697632
+            "fr_all": 0.893,
+            "asr_correct": 0.8978930307941653,
+            "sat_frac": 0.3704427182674408
           },
           "resnet34": {
-            "fr_all": 0.8885,
-            "asr_correct": 0.048672566371681415,
-            "sat_frac": 0.5784505605697632
+            "fr_all": 0.885,
+            "asr_correct": 0.8830472103004292,
+            "sat_frac": 0.3704427182674408
           },
           "resnet50": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.5784505605697632
+            "fr_all": 0.899,
+            "asr_correct": 0.9068389876144318,
+            "sat_frac": 0.3704427182674408
           },
           "vgg16_bn": {
-            "fr_all": 0.9065,
-            "asr_correct": 0.0,
-            "sat_frac": 0.5784505605697632
+            "fr_all": 0.899,
+            "asr_correct": 0.9023605150214592,
+            "sat_frac": 0.3704427182674408
           },
           "densenet121": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.5784505605697632
+            "fr_all": 0.881,
+            "asr_correct": 0.8734671125975474,
+            "sat_frac": 0.3704427182674408
           },
           "resnet101": {
-            "fr_all": 0.8935,
-            "asr_correct": 0.0,
-            "sat_frac": 0.5784505605697632
+            "fr_all": 0.893,
+            "asr_correct": 0.8901918976545842,
+            "sat_frac": 0.3704427182674408
           },
           "mobilenet_v2": {
-            "fr_all": 0.8995,
-            "asr_correct": 0.0,
-            "sat_frac": 0.5784505605697632
+            "fr_all": 0.8815,
+            "asr_correct": 0.8726614363307181,
+            "sat_frac": 0.3704427182674408
           },
           "shufflenet_v2_x1_0": {
-            "fr_all": 1.0,
-            "asr_correct": null,
-            "sat_frac": 0.5784505605697632
+            "fr_all": 0.8725,
+            "asr_correct": 0.8643962848297214,
+            "sat_frac": 0.3704427182674408
           }
         }
       }
@@ -1203,384 +1203,384 @@
       "0.1": {
         "pereps": {
           "resnet18": {
-            "fr_all": 0.8985,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9996744990348816
+            "fr_all": 0.8315,
+            "asr_correct": 0.8298217179902755,
+            "sat_frac": 0.970703125
           },
           "resnet34": {
-            "fr_all": 0.89,
-            "asr_correct": 0.04424778761061947,
-            "sat_frac": 0.9996744990348816
+            "fr_all": 0.844,
+            "asr_correct": 0.8444206008583691,
+            "sat_frac": 0.970703125
           },
           "resnet50": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9996744990348816
+            "fr_all": 0.841,
+            "asr_correct": 0.8406031233171782,
+            "sat_frac": 0.970703125
           },
           "vgg16_bn": {
-            "fr_all": 0.9065,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9996744990348816
+            "fr_all": 0.8995,
+            "asr_correct": 0.9028969957081545,
+            "sat_frac": 0.970703125
           },
           "densenet121": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9996744990348816
+            "fr_all": 0.5555,
+            "asr_correct": 0.5206243032329989,
+            "sat_frac": 0.970703125
           },
           "resnet101": {
-            "fr_all": 0.8935,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9996744990348816
+            "fr_all": 0.8195,
+            "asr_correct": 0.8187633262260128,
+            "sat_frac": 0.970703125
           },
           "mobilenet_v2": {
-            "fr_all": 0.8995,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9996744990348816
+            "fr_all": 0.7605,
+            "asr_correct": 0.7398913699456849,
+            "sat_frac": 0.970703125
           },
           "shufflenet_v2_x1_0": {
-            "fr_all": 1.0,
-            "asr_correct": null,
-            "sat_frac": 0.9996744990348816
+            "fr_all": 0.781,
+            "asr_correct": 0.7603715170278638,
+            "sat_frac": 0.970703125
           }
         },
         "clipdown": {
           "resnet18": {
-            "fr_all": 0.8985,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9505208730697632
+            "fr_all": 0.7615,
+            "asr_correct": 0.7541869259859535,
+            "sat_frac": 0.8932291865348816
           },
           "resnet34": {
-            "fr_all": 0.8885,
-            "asr_correct": 0.03982300884955752,
-            "sat_frac": 0.9505208730697632
+            "fr_all": 0.7955,
+            "asr_correct": 0.7902360515021459,
+            "sat_frac": 0.8932291865348816
           },
           "resnet50": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9505208730697632
+            "fr_all": 0.8,
+            "asr_correct": 0.7975228863758751,
+            "sat_frac": 0.8932291865348816
           },
           "vgg16_bn": {
-            "fr_all": 0.9065,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9505208730697632
+            "fr_all": 0.8945,
+            "asr_correct": 0.8969957081545065,
+            "sat_frac": 0.8932291865348816
           },
           "densenet121": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9505208730697632
+            "fr_all": 0.4675,
+            "asr_correct": 0.4236343366778149,
+            "sat_frac": 0.8932291865348816
           },
           "resnet101": {
-            "fr_all": 0.8935,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9505208730697632
+            "fr_all": 0.7945,
+            "asr_correct": 0.7878464818763327,
+            "sat_frac": 0.8932291865348816
           },
           "mobilenet_v2": {
-            "fr_all": 0.8995,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9505208730697632
+            "fr_all": 0.6975,
+            "asr_correct": 0.6656608328304164,
+            "sat_frac": 0.8932291865348816
           },
           "shufflenet_v2_x1_0": {
-            "fr_all": 1.0,
-            "asr_correct": null,
-            "sat_frac": 0.9505208730697632
+            "fr_all": 0.7455,
+            "asr_correct": 0.713312693498452,
+            "sat_frac": 0.8932291865348816
           }
         },
         "scaleup": {
           "resnet18": {
-            "fr_all": 0.8985,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9990234375
+            "fr_all": 0.8095,
+            "asr_correct": 0.8033495407887629,
+            "sat_frac": 0.9267578125
           },
           "resnet34": {
-            "fr_all": 0.8885,
-            "asr_correct": 0.04424778761061947,
-            "sat_frac": 0.9990234375
+            "fr_all": 0.8125,
+            "asr_correct": 0.8079399141630901,
+            "sat_frac": 0.9267578125
           },
           "resnet50": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9990234375
+            "fr_all": 0.814,
+            "asr_correct": 0.8109854604200323,
+            "sat_frac": 0.9267578125
           },
           "vgg16_bn": {
-            "fr_all": 0.9065,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9990234375
+            "fr_all": 0.8995,
+            "asr_correct": 0.9028969957081545,
+            "sat_frac": 0.9267578125
           },
           "densenet121": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9990234375
+            "fr_all": 0.532,
+            "asr_correct": 0.49052396878483834,
+            "sat_frac": 0.9267578125
           },
           "resnet101": {
-            "fr_all": 0.8935,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9990234375
+            "fr_all": 0.8135,
+            "asr_correct": 0.8097014925373134,
+            "sat_frac": 0.9267578125
           },
           "mobilenet_v2": {
-            "fr_all": 0.8995,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9990234375
+            "fr_all": 0.75,
+            "asr_correct": 0.7223898611949306,
+            "sat_frac": 0.9267578125
           },
           "shufflenet_v2_x1_0": {
-            "fr_all": 1.0,
-            "asr_correct": null,
-            "sat_frac": 0.9990234375
+            "fr_all": 0.7545,
+            "asr_correct": 0.7337461300309598,
+            "sat_frac": 0.9267578125
           }
         }
       },
       "0.2": {
         "pereps": {
           "resnet18": {
-            "fr_all": 0.8985,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9544271230697632
+            "fr_all": 0.8975,
+            "asr_correct": 0.9027552674230146,
+            "sat_frac": 0.8326823115348816
           },
           "resnet34": {
-            "fr_all": 0.888,
-            "asr_correct": 0.04424778761061947,
-            "sat_frac": 0.9544271230697632
+            "fr_all": 0.886,
+            "asr_correct": 0.8841201716738197,
+            "sat_frac": 0.8326823115348816
           },
           "resnet50": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9544271230697632
+            "fr_all": 0.8805,
+            "asr_correct": 0.8831448572967151,
+            "sat_frac": 0.8326823115348816
           },
           "vgg16_bn": {
-            "fr_all": 0.9065,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9544271230697632
+            "fr_all": 0.8995,
+            "asr_correct": 0.9028969957081545,
+            "sat_frac": 0.8326823115348816
           },
           "densenet121": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9544271230697632
+            "fr_all": 0.864,
+            "asr_correct": 0.855072463768116,
+            "sat_frac": 0.8326823115348816
           },
           "resnet101": {
-            "fr_all": 0.8935,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9544271230697632
+            "fr_all": 0.8735,
+            "asr_correct": 0.8726012793176973,
+            "sat_frac": 0.8326823115348816
           },
           "mobilenet_v2": {
-            "fr_all": 0.8995,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9544271230697632
+            "fr_all": 0.8465,
+            "asr_correct": 0.8364514182257091,
+            "sat_frac": 0.8326823115348816
           },
           "shufflenet_v2_x1_0": {
-            "fr_all": 1.0,
-            "asr_correct": null,
-            "sat_frac": 0.9544271230697632
+            "fr_all": 0.884,
+            "asr_correct": 0.8773993808049536,
+            "sat_frac": 0.8326823115348816
           }
         },
         "clipdown": {
           "resnet18": {
-            "fr_all": 0.8985,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9039713740348816
+            "fr_all": 0.883,
+            "asr_correct": 0.8849270664505673,
+            "sat_frac": 0.767578125
           },
           "resnet34": {
-            "fr_all": 0.8875,
-            "asr_correct": 0.03982300884955752,
-            "sat_frac": 0.9039713740348816
+            "fr_all": 0.8765,
+            "asr_correct": 0.8733905579399142,
+            "sat_frac": 0.767578125
           },
           "resnet50": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9039713740348816
+            "fr_all": 0.883,
+            "asr_correct": 0.8852988691437803,
+            "sat_frac": 0.767578125
           },
           "vgg16_bn": {
-            "fr_all": 0.9065,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9039713740348816
+            "fr_all": 0.8995,
+            "asr_correct": 0.9028969957081545,
+            "sat_frac": 0.767578125
           },
           "densenet121": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9039713740348816
+            "fr_all": 0.8435,
+            "asr_correct": 0.8333333333333334,
+            "sat_frac": 0.767578125
           },
           "resnet101": {
-            "fr_all": 0.8935,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9039713740348816
+            "fr_all": 0.882,
+            "asr_correct": 0.8795309168443497,
+            "sat_frac": 0.767578125
           },
           "mobilenet_v2": {
-            "fr_all": 0.8995,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9039713740348816
+            "fr_all": 0.813,
+            "asr_correct": 0.8098974049487024,
+            "sat_frac": 0.767578125
           },
           "shufflenet_v2_x1_0": {
-            "fr_all": 1.0,
-            "asr_correct": null,
-            "sat_frac": 0.9039713740348816
+            "fr_all": 0.8695,
+            "asr_correct": 0.8631578947368421,
+            "sat_frac": 0.767578125
           }
         },
         "scaleup": {
           "resnet18": {
-            "fr_all": 0.8985,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9990234375
+            "fr_all": 0.8755,
+            "asr_correct": 0.8779038357644516,
+            "sat_frac": 0.9261068105697632
           },
           "resnet34": {
-            "fr_all": 0.887,
-            "asr_correct": 0.04424778761061947,
-            "sat_frac": 0.9990234375
+            "fr_all": 0.8845,
+            "asr_correct": 0.8862660944206009,
+            "sat_frac": 0.9261068105697632
           },
           "resnet50": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9990234375
+            "fr_all": 0.8915,
+            "asr_correct": 0.8939149165320409,
+            "sat_frac": 0.9261068105697632
           },
           "vgg16_bn": {
-            "fr_all": 0.9065,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9990234375
+            "fr_all": 0.8995,
+            "asr_correct": 0.9028969957081545,
+            "sat_frac": 0.9261068105697632
           },
           "densenet121": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9990234375
+            "fr_all": 0.859,
+            "asr_correct": 0.850613154960981,
+            "sat_frac": 0.9261068105697632
           },
           "resnet101": {
-            "fr_all": 0.8935,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9990234375
+            "fr_all": 0.8705,
+            "asr_correct": 0.8678038379530917,
+            "sat_frac": 0.9261068105697632
           },
           "mobilenet_v2": {
-            "fr_all": 0.8995,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9990234375
+            "fr_all": 0.8585,
+            "asr_correct": 0.859987929993965,
+            "sat_frac": 0.9261068105697632
           },
           "shufflenet_v2_x1_0": {
-            "fr_all": 1.0,
-            "asr_correct": null,
-            "sat_frac": 0.9990234375
+            "fr_all": 0.852,
+            "asr_correct": 0.8520123839009288,
+            "sat_frac": 0.9261068105697632
           }
         }
       },
       "0.3": {
         "pereps": {
           "resnet18": {
-            "fr_all": 0.8985,
-            "asr_correct": 0.0,
-            "sat_frac": 0.8147786855697632
+            "fr_all": 0.9005,
+            "asr_correct": 0.9054565099945975,
+            "sat_frac": 0.5804036855697632
           },
           "resnet34": {
-            "fr_all": 0.887,
-            "asr_correct": 0.04424778761061947,
-            "sat_frac": 0.8147786855697632
+            "fr_all": 0.8925,
+            "asr_correct": 0.8959227467811158,
+            "sat_frac": 0.5804036855697632
           },
           "resnet50": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.8147786855697632
+            "fr_all": 0.91,
+            "asr_correct": 0.9143780290791599,
+            "sat_frac": 0.5804036855697632
           },
           "vgg16_bn": {
-            "fr_all": 0.9065,
-            "asr_correct": 0.0,
-            "sat_frac": 0.8147786855697632
+            "fr_all": 0.8995,
+            "asr_correct": 0.9028969957081545,
+            "sat_frac": 0.5804036855697632
           },
           "densenet121": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.8147786855697632
+            "fr_all": 0.885,
+            "asr_correct": 0.8773690078037905,
+            "sat_frac": 0.5804036855697632
           },
           "resnet101": {
-            "fr_all": 0.8935,
-            "asr_correct": 0.0,
-            "sat_frac": 0.8147786855697632
+            "fr_all": 0.8875,
+            "asr_correct": 0.8859275053304904,
+            "sat_frac": 0.5804036855697632
           },
           "mobilenet_v2": {
-            "fr_all": 0.8995,
-            "asr_correct": 0.0,
-            "sat_frac": 0.8147786855697632
+            "fr_all": 0.8555,
+            "asr_correct": 0.8605914302957152,
+            "sat_frac": 0.5804036855697632
           },
           "shufflenet_v2_x1_0": {
-            "fr_all": 1.0,
-            "asr_correct": null,
-            "sat_frac": 0.8147786855697632
+            "fr_all": 0.885,
+            "asr_correct": 0.8792569659442725,
+            "sat_frac": 0.5804036855697632
           }
         },
         "clipdown": {
           "resnet18": {
-            "fr_all": 0.8985,
-            "asr_correct": 0.0,
-            "sat_frac": 0.8147786855697632
+            "fr_all": 0.9005,
+            "asr_correct": 0.9054565099945975,
+            "sat_frac": 0.5804036855697632
           },
           "resnet34": {
-            "fr_all": 0.887,
-            "asr_correct": 0.04424778761061947,
-            "sat_frac": 0.8147786855697632
+            "fr_all": 0.8925,
+            "asr_correct": 0.8959227467811158,
+            "sat_frac": 0.5804036855697632
           },
           "resnet50": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.8147786855697632
+            "fr_all": 0.91,
+            "asr_correct": 0.9143780290791599,
+            "sat_frac": 0.5804036855697632
           },
           "vgg16_bn": {
-            "fr_all": 0.9065,
-            "asr_correct": 0.0,
-            "sat_frac": 0.8147786855697632
+            "fr_all": 0.8995,
+            "asr_correct": 0.9028969957081545,
+            "sat_frac": 0.5804036855697632
           },
           "densenet121": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.8147786855697632
+            "fr_all": 0.885,
+            "asr_correct": 0.8773690078037905,
+            "sat_frac": 0.5804036855697632
           },
           "resnet101": {
-            "fr_all": 0.8935,
-            "asr_correct": 0.0,
-            "sat_frac": 0.8147786855697632
+            "fr_all": 0.8875,
+            "asr_correct": 0.8859275053304904,
+            "sat_frac": 0.5804036855697632
           },
           "mobilenet_v2": {
-            "fr_all": 0.8995,
-            "asr_correct": 0.0,
-            "sat_frac": 0.8147786855697632
+            "fr_all": 0.8555,
+            "asr_correct": 0.8605914302957152,
+            "sat_frac": 0.5804036855697632
           },
           "shufflenet_v2_x1_0": {
-            "fr_all": 1.0,
-            "asr_correct": null,
-            "sat_frac": 0.8147786855697632
+            "fr_all": 0.885,
+            "asr_correct": 0.8792569659442725,
+            "sat_frac": 0.5804036855697632
           }
         },
         "scaleup": {
           "resnet18": {
-            "fr_all": 0.8985,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9990234375
+            "fr_all": 0.8955,
+            "asr_correct": 0.9000540248514317,
+            "sat_frac": 0.9261068105697632
           },
           "resnet34": {
-            "fr_all": 0.887,
-            "asr_correct": 0.04424778761061947,
-            "sat_frac": 0.9990234375
+            "fr_all": 0.891,
+            "asr_correct": 0.8916309012875536,
+            "sat_frac": 0.9261068105697632
           },
           "resnet50": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9990234375
+            "fr_all": 0.9055,
+            "asr_correct": 0.9154550350026925,
+            "sat_frac": 0.9261068105697632
           },
           "vgg16_bn": {
-            "fr_all": 0.9065,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9990234375
+            "fr_all": 0.8995,
+            "asr_correct": 0.9028969957081545,
+            "sat_frac": 0.9261068105697632
           },
           "densenet121": {
-            "fr_all": 0.887,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9990234375
+            "fr_all": 0.8795,
+            "asr_correct": 0.8740245261984393,
+            "sat_frac": 0.9261068105697632
           },
           "resnet101": {
-            "fr_all": 0.8935,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9990234375
+            "fr_all": 0.8765,
+            "asr_correct": 0.8763326226012793,
+            "sat_frac": 0.9261068105697632
           },
           "mobilenet_v2": {
-            "fr_all": 0.8995,
-            "asr_correct": 0.0,
-            "sat_frac": 0.9990234375
+            "fr_all": 0.8845,
+            "asr_correct": 0.8907664453832227,
+            "sat_frac": 0.9261068105697632
           },
           "shufflenet_v2_x1_0": {
-            "fr_all": 1.0,
-            "asr_correct": null,
-            "sat_frac": 0.9990234375
+            "fr_all": 0.855,
+            "asr_correct": 0.8613003095975232,
+            "sat_frac": 0.9261068105697632
           }
         }
       }
@@ -1588,118 +1588,118 @@
   },
   "delta_stats": {
     "direct@0.1": {
-      "clip_frac": 0.6907552480697632,
-      "sat_clipdown": 0.6910807490348816,
-      "sat_scaleup": 0.8863932490348816,
-      "sat_pereps": 0.6975911855697632,
-      "sat_train@eps_w": 0.8863932490348816,
-      "sat_train@eps_hi": 0.2747395932674408
+      "clip_frac": 0.8655599355697632,
+      "sat_clipdown": 0.8658854365348816,
+      "sat_scaleup": 0.9860026240348816,
+      "sat_pereps": 0.9013671875,
+      "sat_train@eps_w": 0.9860026240348816,
+      "sat_train@eps_hi": 0.6165364980697632
     },
     "direct@0.2": {
-      "clip_frac": 0.4293619990348816,
-      "sat_clipdown": 0.4293619990348816,
-      "sat_scaleup": 0.8863932490348816,
-      "sat_pereps": 0.453125,
-      "sat_train@eps_w": 0.8863932490348816,
-      "sat_train@eps_hi": 0.2747395932674408
+      "clip_frac": 0.7275390625,
+      "sat_clipdown": 0.7275390625,
+      "sat_scaleup": 0.9860026240348816,
+      "sat_pereps": 0.6588541865348816,
+      "sat_train@eps_w": 0.9860026240348816,
+      "sat_train@eps_hi": 0.6165364980697632
     },
     "direct@0.3": {
       "clip_frac": 0.0,
-      "sat_clipdown": 0.2747395932674408,
-      "sat_scaleup": 0.8863932490348816,
-      "sat_pereps": 0.2747395932674408,
-      "sat_train@eps_w": 0.8863932490348816,
-      "sat_train@eps_hi": 0.2747395932674408
+      "sat_clipdown": 0.6165364980697632,
+      "sat_scaleup": 0.9860026240348816,
+      "sat_pereps": 0.6165364980697632,
+      "sat_train@eps_w": 0.9860026240348816,
+      "sat_train@eps_hi": 0.6165364980697632
     },
     "tsc@0.1": {
-      "clip_frac": 0.765625,
-      "sat_clipdown": 0.765625,
-      "sat_scaleup": 0.9166666865348816,
-      "sat_pereps": 0.8229166865348816,
-      "sat_train@eps_w": 0.9166666865348816,
-      "sat_train@eps_hi": 0.421875
+      "clip_frac": 0.7395833730697632,
+      "sat_clipdown": 0.7395833730697632,
+      "sat_scaleup": 0.9947916865348816,
+      "sat_pereps": 0.9322916865348816,
+      "sat_train@eps_w": 0.9947916865348816,
+      "sat_train@eps_hi": 0.3020833432674408
     },
     "tsc@0.2": {
-      "clip_frac": 0.5572916865348816,
-      "sat_clipdown": 0.5572916865348816,
-      "sat_scaleup": 0.9166666865348816,
-      "sat_pereps": 0.5052083730697632,
-      "sat_train@eps_w": 0.9166666865348816,
-      "sat_train@eps_hi": 0.421875
+      "clip_frac": 0.4947916865348816,
+      "sat_clipdown": 0.4947916865348816,
+      "sat_scaleup": 0.9947916865348816,
+      "sat_pereps": 0.640625,
+      "sat_train@eps_w": 0.9947916865348816,
+      "sat_train@eps_hi": 0.3020833432674408
     },
     "tsc@0.3": {
       "clip_frac": 0.0,
-      "sat_clipdown": 0.421875,
-      "sat_scaleup": 0.9166666865348816,
-      "sat_pereps": 0.421875,
-      "sat_train@eps_w": 0.9166666865348816,
-      "sat_train@eps_hi": 0.421875
+      "sat_clipdown": 0.3020833432674408,
+      "sat_scaleup": 0.9947916865348816,
+      "sat_pereps": 0.3020833432674408,
+      "sat_train@eps_w": 0.9947916865348816,
+      "sat_train@eps_hi": 0.3020833432674408
     },
     "uap2017@0.1": {
-      "clip_frac": 0.8037109375,
-      "sat_clipdown": 0.8046875,
-      "sat_scaleup": 0.5784505605697632,
-      "sat_pereps": 0.5094401240348816,
-      "sat_train@eps_w": 0.5784505605697632,
-      "sat_train@eps_hi": 0.3649088740348816
+      "clip_frac": 0.1673177182674408,
+      "sat_clipdown": 0.1686197966337204,
+      "sat_scaleup": 0.3714192807674408,
+      "sat_pereps": 0.1184895858168602,
+      "sat_train@eps_w": 0.3723958432674408,
+      "sat_train@eps_hi": 0.0
     },
     "uap2017@0.2": {
-      "clip_frac": 0.6243489980697632,
-      "sat_clipdown": 0.6246744990348816,
-      "sat_scaleup": 0.5784505605697632,
-      "sat_pereps": 0.453125,
-      "sat_train@eps_w": 0.5784505605697632,
-      "sat_train@eps_hi": 0.3649088740348816
+      "clip_frac": 0.0035807292442768812,
+      "sat_clipdown": 0.0035807292442768812,
+      "sat_scaleup": 0.3707682490348816,
+      "sat_pereps": 0.0231119804084301,
+      "sat_train@eps_w": 0.3723958432674408,
+      "sat_train@eps_hi": 0.0
     },
     "uap2017@0.3": {
       "clip_frac": 0.0,
-      "sat_clipdown": 0.3649088740348816,
-      "sat_scaleup": 0.5784505605697632,
-      "sat_pereps": 0.3649088740348816,
-      "sat_train@eps_w": 0.5784505605697632,
-      "sat_train@eps_hi": 0.3649088740348816
+      "sat_clipdown": 0.0,
+      "sat_scaleup": 0.3704427182674408,
+      "sat_pereps": 0.0,
+      "sat_train@eps_w": 0.3723958432674408,
+      "sat_train@eps_hi": 0.0
     },
     "dmuap@0.1": {
-      "clip_frac": 0.9501953125,
-      "sat_clipdown": 0.9505208730697632,
-      "sat_scaleup": 0.9990234375,
-      "sat_pereps": 0.9996744990348816,
-      "sat_train@eps_w": 0.9990234375,
-      "sat_train@eps_hi": 0.8147786855697632
+      "clip_frac": 0.8929036855697632,
+      "sat_clipdown": 0.8932291865348816,
+      "sat_scaleup": 0.9267578125,
+      "sat_pereps": 0.970703125,
+      "sat_train@eps_w": 0.9283854365348816,
+      "sat_train@eps_hi": 0.5804036855697632
     },
     "dmuap@0.2": {
-      "clip_frac": 0.9036458730697632,
-      "sat_clipdown": 0.9039713740348816,
-      "sat_scaleup": 0.9990234375,
-      "sat_pereps": 0.9544271230697632,
-      "sat_train@eps_w": 0.9990234375,
-      "sat_train@eps_hi": 0.8147786855697632
+      "clip_frac": 0.767578125,
+      "sat_clipdown": 0.767578125,
+      "sat_scaleup": 0.9261068105697632,
+      "sat_pereps": 0.8326823115348816,
+      "sat_train@eps_w": 0.9283854365348816,
+      "sat_train@eps_hi": 0.5804036855697632
     },
     "dmuap@0.3": {
       "clip_frac": 0.0,
-      "sat_clipdown": 0.8147786855697632,
-      "sat_scaleup": 0.9990234375,
-      "sat_pereps": 0.8147786855697632,
-      "sat_train@eps_w": 0.9990234375,
-      "sat_train@eps_hi": 0.8147786855697632
+      "sat_clipdown": 0.5804036855697632,
+      "sat_scaleup": 0.9261068105697632,
+      "sat_pereps": 0.5804036855697632,
+      "sat_train@eps_w": 0.9283854365348816,
+      "sat_train@eps_hi": 0.5804036855697632
     }
   },
   "meta": {
-    "direct_train_time@0.05": 3.1223506927490234,
-    "direct_train_time@0.1": 3.098839044570923,
-    "direct_train_time@0.2": 3.101248025894165,
-    "direct_train_time@0.3": 3.1024930477142334,
-    "tsc_train_time@0.05": 3.246112108230591,
-    "tsc_train_time@0.1": 3.1587822437286377,
-    "tsc_train_time@0.2": 3.1580324172973633,
-    "tsc_train_time@0.3": 3.162752628326416,
-    "uap2017_train_time@0.05": 2.0735111236572266,
-    "uap2017_train_time@0.1": 1.738405704498291,
-    "uap2017_train_time@0.2": 1.739781379699707,
-    "uap2017_train_time@0.3": 1.7521488666534424,
-    "dmuap_train_time@0.05": 14.125829935073853,
-    "dmuap_train_time@0.1": 14.120796203613281,
-    "dmuap_train_time@0.2": 14.133182764053345,
-    "dmuap_train_time@0.3": 14.119337320327759
+    "direct_train_time@0.05": 3.1648504734039307,
+    "direct_train_time@0.1": 3.157255172729492,
+    "direct_train_time@0.2": 3.1592111587524414,
+    "direct_train_time@0.3": 3.1610121726989746,
+    "tsc_train_time@0.05": 3.237353801727295,
+    "tsc_train_time@0.1": 3.236342191696167,
+    "tsc_train_time@0.2": 3.238851308822632,
+    "tsc_train_time@0.3": 3.2375640869140625,
+    "uap2017_train_time@0.05": 2.019317150115967,
+    "uap2017_train_time@0.1": 1.4774105548858643,
+    "uap2017_train_time@0.2": 1.5074012279510498,
+    "uap2017_train_time@0.3": 1.3399531841278076,
+    "dmuap_train_time@0.05": 14.440307855606079,
+    "dmuap_train_time@0.1": 14.844292402267456,
+    "dmuap_train_time@0.2": 14.859723567962646,
+    "dmuap_train_time@0.3": 14.758648872375488
   }
 }

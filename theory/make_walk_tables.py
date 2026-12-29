@@ -11,7 +11,7 @@ Inputs (sibling result dirs of icml2027/):
   results_screen50, results_ste, results_unclamped,
   results_fewshot_sota + results_surr6 (archived T=200 sat for the screen)
 
-Run:  python theory/make_walk_tables.py            (from D:/paper/meta_uap)
+Run:  python theory/make_walk_tables.py            (from the artifact root)
 """
 import glob
 import json
@@ -21,7 +21,10 @@ from collections import defaultdict
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # .../meta_uap
-OUT = os.environ.get("WALK_OUT", os.path.join(ROOT, "icml2027", "tables"))
+_d = os.path.join(ROOT, "icml2027", "tables")
+if not os.path.isdir(_d) and os.path.isdir(os.path.join(ROOT, "paper", "tables")):
+    _d = os.path.join(ROOT, "paper", "tables")
+OUT = os.environ.get("WALK_OUT", _d)
 
 
 def r2(x, nd=3):

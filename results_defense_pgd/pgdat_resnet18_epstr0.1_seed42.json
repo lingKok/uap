@@ -1,0 +1,77 @@
+{
+  "dataset": "cifar10",
+  "arch": "resnet18",
+  "seed": 42,
+  "eps_tr": 0.1,
+  "config": {
+    "arch": "resnet18",
+    "eps_tr": 0.1,
+    "seed": 42,
+    "pgd_steps": 7,
+    "epochs": 15,
+    "at_lr": 0.01,
+    "eps_list": "0.05,0.1,0.2,0.3",
+    "steps": 200,
+    "lr": 0.01,
+    "batch": 128,
+    "batch_train": 256,
+    "few_k": 200,
+    "eval_n": 2000,
+    "eval_bs": 512,
+    "num_workers": 4,
+    "out_dir": "results_defense_pgd",
+    "smoke": false
+  },
+  "baseline": {
+    "0.05": {
+      "clean_acc": 0.9255,
+      "fr_all": 0.4565,
+      "asr_correct": 0.4273365748244192,
+      "sat": 0.9866536855697632
+    },
+    "0.1": {
+      "clean_acc": 0.9255,
+      "fr_all": 0.8855,
+      "asr_correct": 0.8811453268503512,
+      "sat": 0.9417318105697632
+    },
+    "0.2": {
+      "clean_acc": 0.9255,
+      "fr_all": 0.8935,
+      "asr_correct": 0.8897893030794165,
+      "sat": 0.7985026240348816
+    },
+    "0.3": {
+      "clean_acc": 0.9255,
+      "fr_all": 0.8935,
+      "asr_correct": 0.8897893030794165,
+      "sat": 0.552734375
+    }
+  },
+  "defended": {
+    "0.05": {
+      "clean_acc": 0.174,
+      "fr_all": 0.8645,
+      "asr_correct": 0.3850574712643678,
+      "sat": 0.9130859375
+    },
+    "0.1": {
+      "clean_acc": 0.174,
+      "fr_all": 0.878,
+      "asr_correct": 0.5689655172413793,
+      "sat": 0.66796875
+    },
+    "0.2": {
+      "clean_acc": 0.174,
+      "fr_all": 0.891,
+      "asr_correct": 0.6551724137931034,
+      "sat": 0.3102213740348816
+    },
+    "0.3": {
+      "clean_acc": 0.174,
+      "fr_all": 0.8845,
+      "asr_correct": 0.6867816091954023,
+      "sat": 0.1233723983168602
+    }
+  }
+}

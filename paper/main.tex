@@ -77,14 +77,12 @@ they are deployed at. We study budget-decoupled deployment: train once at a
 small warm-start budget $\eps_w$, rescale the perturbation by $\eps/\eps_w$,
 and measure the gap $\Delta$ to per-budget retraining with the same optimizer.
 Across six optimizers and three budgets $\Delta$ spans $-3.8$ to $+35.0$\,pp;
-its sign is set by the optimizer, not the budget, and follows a descriptive
-two-factor rule: the per-budget arm must be undersaturated in
-$\sat(\delta;\eps)$ and the fooling-rate ceiling must not bind. A cell being
-one optimizer $\times$ surrogate $\times$ budget averaged over three seeds, the
-rule holds in $100$ of $108$ cells ($101$ at the pre-registered $0.02$
-threshold; $292$ of $324$ runs), with the exceptions named. A CIFAR-10 control
-with a measured $2000$-shot ceiling orders as predicted, but is a consistency
-check, not an independent test. The protocol is a deployment convenience, not
+its sign is set by whether the per-budget arm is under-saturated in
+$\sat(\delta;\eps)$ at that budget. On cells that average one optimizer,
+surrogate and budget over three seeds, the deficit condition holds in $100$ of
+$108$ cells ($101$ at the pre-registered $0.02$ threshold; $292$ of $324$
+runs), with the exceptions named. The ceiling condition is checked only on CIFAR-10, as a
+consistency check, not an independent test. The protocol is a deployment convenience, not
 a better attack: against a per-budget baseline with a tuned step size the SGD
 instance loses by $9.2/5.4/2.4$\,pp. Its cost saving is arithmetic, one run
 instead of $B$; its accuracy is conditional on the optimizer undersaturating.
@@ -173,7 +171,7 @@ explicit boundaries in \S\ref{sec:limits} and Appendix~\ref{app:scope}.
   \item Two mechanistic quantities, $\sat$ and $\mathrm{clip\text{-}frac}$,
         that respectively explain budget-coupled failure and the
         optimizer-dependence of clip-down cost;
-  \item A complete evidence chain over seven baselines (2017--2025) with a
+  \item A complete evidence chain over the seven baseline rows of Table~\ref{tab:main-imagenet} (2017--2025) with a
         clip-down counterfactual and a CIFAR-10 control with a measured
         $2000$-shot ceiling, including negative results;
   \item On the defence side, no single-budget adversarial-training defence we
@@ -286,20 +284,22 @@ splits, seeds, and budgets.
 $\eps_w < \eps$: $\delta_w = \textsc{TrainOpt}(f, D_k, \eps_w)$; deploy
 $\delta(\eps) = (\eps/\eps_w)\,\delta_w$ (Algorithm~\ref{alg:scaleup}).
 Two properties (proved in Appendix~\ref{app:proof}):
-(i) \emph{shape preservation}: $\|\delta(\eps)\|_\infty = \eps$ and the
-per-coordinate boundary profile is invariant;
+(i) \emph{shape preservation}: $\|\delta(\eps)\|_\infty = \eps$ whenever
+$\sat(\delta_w;\eps_w)>0$ (else $\le\eps$), and the per-coordinate boundary
+profile is invariant;
 (ii) \emph{zero loss}: rescaling is an invertible radial bijection between
 the $\eps_w$-ball and the $\eps$-ball; no projection, no truncation.
-Empirically the invariance in (i) is visible in the CIFAR-10 control
-($\sat(\delta(\eps))\equiv\sat(\delta_w)$ across all deployment budgets;
-\S\ref{sec:exp}).
+The boundary-profile invariance in (i) is an algebraic identity; in the
+CIFAR-10 control it is also observed across all deployment budgets
+(\S\ref{sec:exp}).
 
 % The `algorithm` package provides no starred (full-width) float, so the
 % pseudocode is written to fit a single 3.3in column of the ICML two-column layout.
 \begin{algorithm}[t]
 \caption{Budget-decoupled deployment (scale-up). One training run covers all
 $B$ budgets; every deployed $\delta^{(j)}$ satisfies
-$\|\delta^{(j)}\|_\infty=\eps^{(j)}$ by construction.}\label{alg:scaleup}
+$\|\delta^{(j)}\|_\infty\le\eps^{(j)}$ by construction (equality when
+$\sat(\delta_w;\eps_w)>0$).}\label{alg:scaleup}
 \begin{algorithmic}[1]
 \REQUIRE $f$, pool $D_k$, warm start $\eps_w$,
   targets $\eps^{(1)}{<}\cdots{<}\eps^{(B)}$
@@ -336,7 +336,8 @@ each), while the three within $7$\,pp of it at $\eps{=}0.1$ gain at most
 $3.7$\,pp with surrogate-dependent sign and $\le1.8$\,pp once they reach the
 ceiling at $\eps\ge0.2$. Only one of the four optimizers leaves the ceiling
 here, so this is a consistency check rather than an independent test. Across
-the five architectures Pearson $r=0.807$ ($n{=}15$, sign-consistent $12/15$).
+the five CIFAR architectures and three budgets (n=15) Pearson $r=0.807$,
+sign-consistent $12/15$.
 
 \medskip
 \noindent\textbf{Interventional confirmation.}
@@ -362,7 +363,7 @@ the $1.2$\,pp floor ($11$ positive, $5$ negative). At the level of individual
 surrogates the spread is wider still---$-12.8$ to $+46.9$\,pp---and across
 seeds a row cell (three seed means, each a mean over six surrogates) has sd
 $0.1$--$2.0$\,pp (median $0.5$; the TSC row, whose cells decide ties,
-$0.6$--$0.8$). The $1.2$\,pp floor is a protocol rule (twice the largest same-process rerun
+$0.6$--$0.8$). The $1.2$\,pp floor is a protocol rule (about $1.7\times$ the largest same-process rerun
 deviation, $0.7$\,pp), not a confidence interval; a changed RNG policy moves
 cell means by up to $4.1$\,pp (Appendix~\ref{app:missing}); sub-floor cells are
 ties, not zeros.
@@ -374,12 +375,11 @@ three seeds. In $106$ of them the rule ``a cell gains more than the floor only i
 exceeds $0.05$'' holds; the two exceptions are both TSC-UAP at $\eps{=}0.1$, on
 the ResNet-50 ($+1.9$\,pp against a deficit of $0.045$) and MobileNet-V2
 ($+6.6$ against $0.040$) surrogates; and of the $34$ cells whose deficit is at
-most $0.02$ not one gains more than the floor. The converse fails six times,
-all at $\eps\le0.2$: cells with a deficit above $0.05$ that still lose by more
-than the floor, five of them on the three surrogates that are already saturated
-at that budget, while GDUAP and FFA---saturated at every budget---lose
-$1$--$4$\,pp throughout; so the two directions hold together in $100$ of the
-$108$ cells, the eight exceptions being the two above plus these six. At the run
+most $0.02$ not one gains more than the floor. Of the $69$ cells with $D>0.05$, $54$ gain, $9$ tie and $6$ lose beyond the
+floor, so the sufficient direction holds in $54/69$ (strict two-direction
+account $91/108$); $32$ cells are degenerate ($D<0.01$, both arms saturated). The six losses are all at
+$\eps\le0.2$, five on the surrogates already saturated there, while GDUAP and
+FFA lose $1$--$4$\,pp in row mean. At the run
 level---$324$ cells, no seed averaging---the same rule passes in $292$, the $32$
 exceptions being $11$ cells that gain beyond the floor with a deficit of at most
 $0.05$ (four of them UAP'17, whose $\eps{=}0.1$ mean hides seeds that fall on
@@ -452,9 +452,10 @@ the saturated fraction is non-increasing in $\eps$ and vanishes as $\eps$
 grows, at fixed $(\eta, T)$---enlarging the budget \emph{mechanically}
 produces an interior iterate (proof in Appendix~\ref{app:proof}). With
 drift noise the threshold shifts per coordinate by $\eta\sigma\sqrt{T}z$
-($z \sim \mathcal{N}(0,1)$), producing a noise floor. Figure~\ref{fig:theory}
-shows the closed form tracks simulated dynamics of this model
-(mean absolute error $0.004$ over $25$ budgets).
+($z \sim \mathcal{N}(0,1)$); under projection the event is a first exit, not a
+terminal sum, so the shift is only a leading-order approximation.
+Figure~\ref{fig:theory} checks the closed form against a simulation of this
+model (self-consistency; mean absolute error $0.004$ over $25$ budgets).
 
 \textbf{Proposition 2 (scale-up is exact).}
 For any $\eps \ge \eps_w$, the rescaled perturbation satisfies
@@ -468,16 +469,16 @@ Scale-up preserves every cross-coordinate ratio
 $\delta_i(\eps)/\delta_j(\eps) = \delta_{w,i}/\delta_{w,j}$; clip-down maps
 every clipped coordinate to $\pm\eps$, collapsing the ratio structure on the
 clipped set to a constant. Directional information therefore survives
-rescaling exactly and is destroyed by truncation in proportion to the
-clipped mass---the geometric content behind Mechanism~2
+rescaling exactly and is destroyed by truncation on the clipped set, whose
+size is the clipped mass---the geometric content behind Mechanism~2
 (proof in Appendix~\ref{app:proof}).
 
 \emph{Scope.} The model is deliberately minimal (decoupled coordinates; no
-coupling through the loss, network, or data). Its value is that the two
-empirical signatures---$\sat$ collapsing in $\eps$ at fixed $(\eta,T)$
-(Fig.~\ref{fig:theory}) and $\sat$ invariance under rescaling (observed
-exactly in the CIFAR-10 control)---follow from the model in the same form
-as observed, and that the data-size intervention of Table~\ref{tab:ksweep}
+coupling through the loss, network, or data). It is illustrative, not a fitted model: it names the two
+signatures---$\sat$ collapsing in $\eps$ at fixed $(\eta,T)$
+(Fig.~\ref{fig:theory}) and $\sat$ invariance under rescaling---in the
+qualitative form the data show, and the data-size intervention of
+Table~\ref{tab:ksweep}
 ($k \uparrow \Rightarrow \mu$-mass rises above threshold $\Rightarrow$
 advantage vanishes) manipulates precisely the quantity the model names.
 
@@ -542,7 +543,7 @@ Train / eval images & $k{=}200$ / 2{,}000 (disjoint, fixed seeds) \\
 Model matrix (ImageNet) & ResNet-50/101, VGG-16-BN, MobileNet-V2, ViT-B/16 \\
 Model matrix (CIFAR-10) & ResNet-18/34/50/101, VGG-16-BN, \\
  & DenseNet-121, MobileNet-V2, ShuffleNet-V2 \\
-Surrogates (ImageNet) & ResNet-50, ResNet-101, ViT-B/16 \\
+Surrogates (ImageNet) & ResNet-50, ResNet-101, ViT-B/16; 6-pool adds VGG-16-BN, MobileNet-V2, ConvNeXt-T \\
 Surrogates (CIFAR-10) & ResNet-50, VGG-16-BN, MobileNet-V2 \\
 Budgets $\eps$ & $0.1 / 0.2 / 0.3$ ($L_\infty$, $[0,1]$ pixels) \\
 Warm-start $\eps_w$ / clip source $\eps_{\max}$ & $0.05$ / $0.3$ \\
@@ -693,8 +694,7 @@ We equally report the negative result: at a single budget the primitive does
 not beat a tuned direct baseline, and on optimizers that are already saturated
 it loses by more than the measurement floor. Whether a short probe can predict
 the deficit without training the per-budget arm is the natural next
-experiment, and the one that would make the criterion actionable before any
-deployment sweep is run.
+experiment.
 
 % ----------------------------------------------------------------------------
 % Flush every pending float before the bibliography. With 13 full-width
@@ -774,15 +774,14 @@ $\mu_i \ge \eps/(\eta T)$, giving
 $\sat(\eps) = \Pr[\mu_i \ge \eps/(\eta T)] = 1 - F_\mu(\eps/(\eta T))$.
 This is non-increasing in $\eps$ and tends to
 $1 - F_\mu(\infty) = 0$ whenever $F_\mu$ has full support on
-$(0,\infty)$. With noise, coordinate $i$ saturates iff
-$\eta (T\mu_i + \sigma\textstyle\sum_t \xi_i^t) \ge \eps$; since
-$\sum_t \xi_i^t / \sqrt{T}$ is asymptotically $\mathcal{N}(0,1)$, the
-per-coordinate threshold becomes $\eps - \eta\sigma\sqrt{T} z$ with
-$z \sim \mathcal{N}(0,1)$ drawn once per coordinate, and
-$\sat(\eps) = \mathbb{E}_z\big[1 - F_\mu((\eps -
-\eta\sigma\sqrt{T}z)_+ / (\eta T))\big]$, the drift-noise curve in
-Figure~\ref{fig:theory}. (For adversarially aligned $\xi$ the bound holds
-whp. by sub-Gaussian concentration; we do not need that refinement.)
+$(0,\infty)$. With noise, the projected walk can cross and return, so saturation is a
+first-exit event and not the terminal-sum condition
+$\eta (T\mu_i + \sigma\textstyle\sum_t \xi_i^t) \ge \eps$; we use the Gaussian
+shift $\eps - \eta\sigma\sqrt{T} z$ only as the leading drift-dominated
+approximation, $\sat(\eps)\approx\mathbb{E}_z\big[1 - F_\mu((\eps -
+\eta\sigma\sqrt{T}z)_+ / (\eta T))\big]$ with $z\sim\mathcal{N}(0,1)$ (the
+approximation is not an identity under projection; in the plotted regime
+$\eta\sigma\sqrt{T}$ is $\lesssim 2\%$ of $\eps$).
 \hfill\openbox
 
 \textbf{Proof of Proposition 3 (profile distortion).}
@@ -798,8 +797,8 @@ set is therefore collapsed to a constant, and the fraction of coordinates
 affected is exactly the clipped mass $\mathrm{clip\text{-}frac}$; the
 interior (unclipped) coordinates are untouched, so their relative weight in
 the perturbation grows as the clipped set grows. This is the sense in which
-truncation destroys directional information in proportion to the clipped
-mass, while rescaling destroys none.
+truncation destroys directional information on the clipped coordinates, a
+fraction equal to the clipped mass, while rescaling destroys none.
 \hfill\openbox
 
 \section{Hyperparameters and Protocol Details}\label{app:hyper}
@@ -1091,7 +1090,7 @@ On $5$ optimizers $\times$ $2$ surrogates $\times$ $3$ budgets, the saturation
 after $50$ steps is the same run truncated (same seeds, optimizer and
 surrogate as the archived $T{=}200$ runs), and it rank-correlates with its
 $T{=}200$ value at $\rho_S{=}\WscrRho$ ($\WscrCell$ cells); the per-optimizer
-values rest on six points each, and UAP'17 and SSA pin to the floor and the
+values rest on six points each, and UAP'17 and GDUAP pin to the floor and the
 ceiling at both horizons and carry no rank. The correlation is therefore a
 monotonicity property of the first-passage statistic, not an out-of-sample
 prediction. The calibration is biased ($\sat_{200}\approx\WscrSlope\,\sat_{50}+\WscrInt$,
@@ -1127,9 +1126,13 @@ and, at the run level, $11$ runs, four of them UAP'17. Dropping ConvNeXt-T (the
 only surrogate whose runs average five targets rather than four) leaves $90$
 cells: at $\theta{=}0.05$ they give $83/90$ (the same two forward exceptions,
 five converse), and at $\theta{=}0.02$ $84/90$ (none forward, six converse)---the
-composition of the target pool does not drive the count. The opposite error
-(deficit above threshold, loss beyond the floor) is the smaller one at both
-levels: $6$ cells and $21$ runs at $\theta{=}0.05$.
+composition of the target pool does not drive the count. The odds ratio of
+the $2\times2$ table is $67$ (Fisher $p\approx8\times10^{-13}$), but the count
+is a descriptive statistic---an i.i.d.\ bootstrap over the $108$ cells gives a
+sampling sd of $\approx2.8$ cells, and $32$ cells are degenerate
+($D<0.01$, both arms saturated). The opposite error (deficit above threshold,
+loss beyond the floor) is the smaller one at both levels: $6$ cells and $21$
+runs at $\theta{=}0.05$.
 
 \paragraph{Budget-path dependence (remark).}
 $\sat(\theta)$ is read from the arm trained at $\theta$; it is not a function
@@ -1169,7 +1172,8 @@ $=+1.1/+11.1/+14.7$ equals scale-up $-$ direct $=+0.9/+9.8/+14.7$ within noise.
 \paragraph{Tuning both arms does not rescue scale-up.} Giving scale-up the
 tuned step size leaves it \emph{below} tuned direct by $4.7/5.1/1.8$\,pp
 ($t=-6.1/-7.2/-5.0$; only $1/0/3$ of $18$ runs positive, none by more than
-the floor), and slightly
+the floor; by surrogate, $6/6$, $6/6$ and $3/6$ negative at
+$\eps{=}0.1/0.2/0.3$), and slightly
 below \emph{untuned} scale-up ($-1.8/-2.5/-1.1$\,pp). The tuned per-budget arm
 is nearly saturated ($\sat=0.989/0.942/0.874$ against $0.735/0.394/0.214$ for
 direct), which is factor~(a) of the criterion; even the best arm here,
@@ -1178,14 +1182,17 @@ not an artefact of one-sided tuning, and we restate it with these arms
 (Appendix~\ref{app:scope}, item~4). Its deficit is positive in all $18$ cell
 means (above $0.05$ in $9$), yet the gap is negative in $17$ of the $18$ and
 beyond the floor in $7$ of the $9$ (worst: VGG-16-BN, $\eps{=}0.2$,
-$D{=}0.117$, $\Delta=-10.2$\,pp). With the ceiling restored this is not a
-counterexample but a confirmation: the $2000$-shot ceiling was archived for the
-three original surrogates only (pooled $81.7/94.9/98.9$), and on exactly those
+$D{=}0.117$, $\Delta=-10.2$\,pp). The ceiling check is partial. Archived $2000$-shot ceilings exist for the
+three original surrogates only (pooled $81.7/94.9/98.9$); on exactly those
 tuned direct is $72.4/93.3/98.8$---headroom $9.3/1.6/0.1$\,pp (per surrogate
-$8.1$--$11.6$ / $0.9$--$2.3$ / $0.1$--$0.2$). At $\eps{=}0.2$ and $0.3$
-factor~(b) binds, at $\eps{=}0.1$ factor~(a) fails ($D{=}0.011<0.02$), so the
-two-factor rule predicts no gain at any budget, as observed. What the arm does
-kill is the one-line reading that a positive deficit alone would pay.
+$8.1$--$11.6$ / $0.9$--$2.3$ / $0.1$--$0.2$). At $\eps{=}0.3$ that exempts two
+of the seven violating cells (ResNet-50/101, loss $2.3/1.7$\,pp against
+headroom $0.1$); at $\eps{=}0.2$ the three surrogates with a ceiling have
+$D\le0.045$ and are excluded by factor~(a) already, while the three without one
+(VGG-16-BN, MobileNet-V2, ConvNeXt-T) are exactly the three with $D>0.05$.
+Five of the seven violations therefore stand unexplained, so the arm is a
+partial, not a full, confirmation. What it does kill is the one-line reading
+that a positive deficit alone would pay.
 
 \paragraph{RNG-policy sensitivity.} The same run re-implements the diagonal's
 \texttt{reuse\_lws}, \texttt{direct} and \texttt{direct\_lr0.05} under a

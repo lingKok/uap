@@ -68,16 +68,17 @@ python theory/make_theory_fig.py      # Fig. 1/4, the minimal-model simulation
 
 Expected output: 12 table files plus `figs/clipfrac_scatter.pdf`,
 `figs/deploy_vs_retrain.pdf` and `figs/diag_heat.pdf` (each with a PNG twin).
-The remaining figure,
-`figs/theory_sat.pdf` (Figure 1), is not produced here: it is a simulation of
-the minimal model of Proposition 1 with the parameters stated in its caption
-(20,000 coordinates, lognormal drifts, T = 200), and it is a schematic, not a
-reported measurement. **This was verified on the
-shipped JSON: the 12 regenerated tables are byte-identical to the shipped ones**
-(`md5sum paper/tables/*.tex` before and after the run shows no change). The PDFs
-for the figures regenerate with identical content but different embedded
-timestamps, so byte comparison of PDFs will differ; compare the PNGs or the plots
-themselves.
+`theory/make_theory_fig.py` produces `figs/theory_sat.pdf`, a simulation of the
+minimal model of Proposition 1 with the parameters stated in its caption (it is
+an illustration, not a reported measurement).
+
+Regenerating the tables reproduces every number in them from the shipped JSON.
+Four of the generated files differ from the shipped ones only in layout or
+caption wording (float placement `[!htbp]`, `\setlength{\tabcolsep}`,
+`\resizebox`, and captions edited after the last generation): they are
+`cost_accounting.tex`, `suppl_bsweep.tex`, `suppl_ksweep.tex`, `suppl_l2.tex`.
+The remaining eight are byte-identical. PDFs regenerate with identical content
+but different timestamps, so compare the PNGs or the plots themselves.
 
 Table-to-data mapping:
 

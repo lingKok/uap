@@ -47,6 +47,12 @@
   "converse": 10,
   "both": 288
  },
+ "corr": {
+  "n": 108,
+  "pearson": 0.412,
+  "spearman": 0.667,
+  "t": 4.7
+ },
  "exceptions_005_108": [
   {
    "label": "TSC-UAP",

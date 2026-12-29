@@ -1,6 +1,6 @@
 # Checks report: numerical verification of `DERIVATION_v1.md`
 
-Run command (from `D:/paper/meta_uap/theory`):
+Run command (from `<repo>/theory`):
 
 ```text
 python adam_walk_sim.py > adam_walk_sim.log 2>&1

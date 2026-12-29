@@ -16,6 +16,8 @@ import os
 import sys
 from collections import defaultdict
 
+import math
+
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -124,6 +126,14 @@ def main():
             if theta == 0.02 and name == "108":
                 for c in q["conv"]:
                     print("   conv@0.02:", fmt(c))
+    # rank correlation of Delta with the deficit over the 108 cells
+    dl = np.array([c["delta"] for c in mean108]); de = np.array([c["deficit"] for c in mean108])
+    r = float(np.corrcoef(de, dl)[0, 1])
+    rk = lambda a: np.argsort(np.argsort(a)).astype(float)
+    rho = float(np.corrcoef(rk(de), rk(dl))[0, 1])
+    out["corr"] = dict(n=int(len(mean108)), pearson=round(r, 3), spearman=round(rho, 3),
+                       t=round(r * math.sqrt((len(dl) - 2) / (1 - r * r)), 1))
+    print(f"corr n={len(mean108)} pearson={r:.3f} spearman={rho:.3f}")
     q = counts(mean108, 0.05)
     out["exceptions_005_108"] = [dict(label=c["label"], surr=c["surr"], eps=c["eps"],
                                       delta=round(c["delta"], 2), deficit=round(c["deficit"], 3))
