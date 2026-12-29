@@ -77,8 +77,8 @@ def simulate(eps_list, sigma=SIGMA_DRIFT, sigma_ln=SIGMA_LN, seed=0, n=N):
 def main():
     ap = argparse.ArgumentParser()
     _figs = os.path.join(ROOT, "icml2027", "figs")
-if not os.path.isdir(_figs) and os.path.isdir(os.path.join(ROOT, "paper", "figs")):
-    _figs = os.path.join(ROOT, "paper", "figs")
+    if not os.path.isdir(_figs) and os.path.isdir(os.path.join(ROOT, "paper", "figs")):
+        _figs = os.path.join(ROOT, "paper", "figs")
     ap.add_argument("--out", default=_figs)
     ap.add_argument("--seed", type=int, default=0)
     a = ap.parse_args()

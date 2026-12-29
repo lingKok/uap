@@ -1,0 +1,37 @@
+% All arms computed from artifact/results_defense/, results_defense_pgd/, results_defense_mb/
+\begin{table}[!htbp]
+\centering
+\caption{All CIFAR-10 ResNet-18 adversarial-training arms shipped in the
+artifact, evaluated against the per-$\eps$ attacker at $\eps{=}0.3$ (mean
+$\pm$ sd over seeds; $n$ is the number of seeds). FR is over all $2{,}000$
+evaluation images; ASR is fooled among clean-correct. Undefended clean accuracy
+is $0.925$. The two arms beyond the original three UAP-AT levels have $n{=}2$;
+all arms use $15$ epochs and the defender sees the same $200$-image attacker
+pool, so this is an exploratory non-adaptive case study, not a robustness
+evaluation. Lower defended FR is better for the defender.}
+\label{tab:defenseall}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcccc}
+\toprule
+Defense & $\eps_{\rm tr}$ & $n$ & clean acc & FR@$0.3$ & ASR@$0.3$ \\
+\midrule
+None & -- & 3 & $0.925$ & $0.893$ & $0.890$ \\
+UAP-AT & $0.05$ & 3 & $0.832\pm0.005$ & $0.903\pm0.002$ & $0.901\pm0.006$ \\
+UAP-AT & $0.1$ & 3 & $0.690\pm0.021$ & $0.904\pm0.000$ & $0.897\pm0.002$ \\
+UAP-AT & $0.2$ & 3 & $0.574\pm0.069$ & $0.904\pm0.000$ & $0.890\pm0.004$ \\
+UAP-AT & $0.3$ & 2 & $0.329\pm0.078$ & $0.902\pm0.007$ & $0.772\pm0.003$ \\
+PGD-AT & $0.03$ & 2 & $0.747\pm0.005$ & $0.883\pm0.006$ & $0.882\pm0.029$ \\
+PGD-AT & $0.1$ & 2 & $0.210\pm0.051$ & $0.887\pm0.003$ & $0.659\pm0.039$ \\
+\midrule
+\multicolumn{6}{l}{\emph{Multi-budget AT banks} ($16$ rows, $3$ seeds; $K{=}4$ warm-start
+runs vs.\ $4$ per-budget runs)} \\
+Scale-up bank & -- & 3 & $0.680$ & $0.905$ & -- \\
+Per-budget bank & -- & 3 & $0.649$ & $0.904$ & -- \\
+\bottomrule
+\end{tabular}
+\\
+\footnotesize Bank defended FR at $\eps{=}0.1$: $0.538\pm0.056$ (scale-up) vs.\
+$0.695\pm0.001$ (per-budget); under the scale-up attacker the two banks give
+$0.397/0.618/0.779$ vs.\ $0.539/0.760/0.849$ at $\eps{=}0.1/0.2/0.3$.
+\end{table}
