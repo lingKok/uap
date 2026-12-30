@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering
+\caption{Summary of the experimental protocol.}
+\label{tab:protocol}
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}ll@{}}
+\toprule
+Datasets & ImageNet-mini; CIFAR-10 \\
+Attack / eval images & $k{=}200$ / $2{,}000$ (disjoint) \\
+Surrogates (ImageNet) & ResNet-50/101, ViT-B/16; \\
+ & 6-pool adds VGG-16-BN, MobileNet-V2, ConvNeXt-T \\
+Targets (ImageNet) & 5-model matrix; $+3$ modern \\
+Budgets $\eps$ & $0.1/0.2/0.3$ ($25.5$--$76.5/255$) \\
+Warm start $\eps_w$ & $0.05$ \\
+Optimizers & SGD, TSC-UAP, UAP'17, FFA, GDUAP, DM-UAP \\
+Steps / lr & $200$ / $0.01$ (tuned $0.05$) \\
+Seeds & $42,1342,2342$ \\
+Reproducibility floor & $1.2$\,pp (within: tie) \\
+\bottomrule
+\end{tabular}}
+\end{table}
